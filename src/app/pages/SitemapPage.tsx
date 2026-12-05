@@ -6,8 +6,6 @@ import {
   Layers,
   Building2,
   Factory,
-  BookOpen,
-  BarChart3,
   Handshake,
   ShieldCheck,
   Phone,
@@ -27,7 +25,7 @@ interface SitemapPageProps {
 const SITE_SECTIONS = [
   {
     category: "Main",
-    color: "#60c8ff",
+    color: "#0284c7",
     pages: [
       {
         icon: Home,
@@ -54,7 +52,7 @@ const SITE_SECTIONS = [
   },
   {
     category: "Solutions",
-    color: "#a78bfa",
+    color: "#7c3aed",
     pages: [
       {
         icon: Building2,
@@ -80,28 +78,8 @@ const SITE_SECTIONS = [
     ],
   },
   {
-    category: "Resources",
-    color: "#34d399",
-    pages: [
-      {
-        icon: BookOpen,
-        label: "Insights",
-        page: "insights",
-        url: "https://beprompter.services/insights",
-        desc: "Expert articles on AI automation, WhatsApp marketing, and CRM trends.",
-      },
-      {
-        icon: BarChart3,
-        label: "Case Studies",
-        page: "case-studies",
-        url: "https://beprompter.services/case-studies",
-        desc: "Real results: lead capture rates, revenue impact, and automation ROI.",
-      },
-    ],
-  },
-  {
     category: "Contact & Trust",
-    color: "#fb923c",
+    color: "#ea580c",
     pages: [
       {
         icon: Phone,
@@ -128,7 +106,7 @@ const SITE_SECTIONS = [
   },
   {
     category: "Legal",
-    color: "#94a3b8",
+    color: "#64748b",
     pages: [
       {
         icon: Lock,
@@ -144,9 +122,9 @@ const SITE_SECTIONS = [
 // Also list the four core services (sub-links within /services)
 const SERVICE_LINKS = [
   { label: "AI WhatsApp Customer Acquisition Bot", anchor: "whatsapp-bot", url: "https://beprompter.services/services#whatsapp-bot" },
-  { label: "WhatsApp-to-CRM Automation Engine",    anchor: "crm-engine",   url: "https://beprompter.services/services#crm-engine" },
-  { label: "AI Smart Landing Pages",               anchor: "landing-pages", url: "https://beprompter.services/services#landing-pages" },
-  { label: "Internal Brain AI Knowledge System",   anchor: "brain-ai",      url: "https://beprompter.services/services#brain-ai" },
+  { label: "WhatsApp-to-CRM Automation Engine", anchor: "crm-engine", url: "https://beprompter.services/services#crm-engine" },
+  { label: "AI Smart Landing Pages", anchor: "landing-pages", url: "https://beprompter.services/services#landing-pages" },
+  { label: "Internal Brain AI Knowledge System", anchor: "brain-ai", url: "https://beprompter.services/services#brain-ai" },
 ];
 
 // ─── Animation helpers ───────────────────────────────────────────────────────
@@ -184,39 +162,37 @@ export function SitemapPage({ onNavigate }: SitemapPageProps) {
   };
 
   return (
-    <div className="bg-black text-white min-h-screen">
+    <div className="bg-white text-neutral-900 min-h-screen">
 
       {/* ── HERO ── */}
-      <section className="relative pt-32 pb-20 px-6 border-b border-white/8 overflow-hidden">
-        {/* Grid lines */}
+      <section className="relative pt-32 pb-16 px-6 border-b border-neutral-100 overflow-hidden">
+        {/* Subtle dot/grid lines */}
         <div
-          className="absolute inset-0 z-0 opacity-10 pointer-events-none"
+          className="absolute inset-0 z-0 opacity-40 pointer-events-none"
           style={{
             backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.07) 1px, transparent 1px)",
+              "linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px)",
             backgroundSize: "48px 48px",
           }}
         />
-        {/* Glow */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[200px] bg-[#60c8ff] opacity-[0.04] blur-[80px] pointer-events-none" />
 
         <div className="relative z-10 max-w-5xl mx-auto">
           {/* Breadcrumb */}
           <FadeIn>
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-white/30 mb-8">
-              <button onClick={() => navigate("home")} className="hover:text-white/60 transition-colors">
+            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-neutral-400 mb-6">
+              <button onClick={() => navigate("home")} className="hover:text-black transition-colors">
                 Home
               </button>
               <ChevronRight size={12} />
-              <span className="text-white/50">Sitemap</span>
+              <span className="text-neutral-800 font-semibold">Sitemap</span>
             </div>
           </FadeIn>
 
           <FadeIn delay={0.05}>
-            <div className="flex items-center gap-4 mb-5">
-              <Globe size={28} strokeWidth={1.5} className="text-[#60c8ff]" />
+            <div className="flex items-center gap-4 mb-4">
+              <Globe size={32} strokeWidth={1.8} className="text-sky-600" />
               <h1
-                className="text-4xl md:text-6xl font-black tracking-tight"
+                className="text-4xl md:text-6xl font-black tracking-tight text-neutral-900"
                 style={{ fontFamily: "'Barlow Condensed', 'Barlow', sans-serif" }}
               >
                 SITE MAP
@@ -225,23 +201,15 @@ export function SitemapPage({ onNavigate }: SitemapPageProps) {
           </FadeIn>
 
           <FadeIn delay={0.1}>
-            <p className="text-white/40 text-base md:text-lg max-w-xl leading-relaxed" style={{ fontFamily: "'Inter', sans-serif" }}>
-              Every page on <span className="text-white/70">beprompter.services</span> — organised by section. Click any link to navigate directly.
+            <p className="text-neutral-600 text-base md:text-lg max-w-xl leading-relaxed" style={{ fontFamily: "'Inter', sans-serif" }}>
+              Every page on <span className="text-neutral-900 font-semibold">beprompter.services</span> — organised by section. Click any link to navigate directly.
             </p>
-          </FadeIn>
-
-          {/* Domain pill */}
-          <FadeIn delay={0.15}>
-            <div className="mt-8 inline-flex items-center gap-3 px-4 py-2 border border-white/10 rounded-full bg-white/5 backdrop-blur-md">
-              <span className="w-2 h-2 rounded-full bg-[#60c8ff] animate-pulse" />
-              <span className="text-xs font-mono text-white/50 tracking-widest">https://beprompter.services</span>
-            </div>
           </FadeIn>
         </div>
       </section>
 
       {/* ── SITEMAP GRID ── */}
-      <section className="py-20 px-6">
+      <section className="py-20 px-6 bg-[#fafafa]">
         <div className="max-w-5xl mx-auto space-y-16">
           {SITE_SECTIONS.map((section, si) => (
             <FadeIn key={section.category} delay={si * 0.06}>
@@ -253,7 +221,7 @@ export function SitemapPage({ onNavigate }: SitemapPageProps) {
                     style={{ backgroundColor: section.color }}
                   />
                   <h2
-                    className="text-xs font-mono uppercase tracking-[0.3em] text-white/40"
+                    className="text-xs font-mono uppercase tracking-[0.3em] text-neutral-500 font-bold"
                     style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
                   >
                     {section.category}
@@ -262,22 +230,21 @@ export function SitemapPage({ onNavigate }: SitemapPageProps) {
 
                 {/* Page cards */}
                 <div
-                  className={`grid gap-px bg-white/8 border border-white/8 rounded-xl overflow-hidden ${
-                    section.pages.length === 1
+                  className={`grid gap-px bg-neutral-200 border border-neutral-200 rounded-xl overflow-hidden shadow-xs ${section.pages.length === 1
                       ? "grid-cols-1"
                       : section.pages.length === 2
-                      ? "grid-cols-1 md:grid-cols-2"
-                      : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
-                  }`}
+                        ? "grid-cols-1 md:grid-cols-2"
+                        : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
+                    }`}
                 >
-                  {section.pages.map((p, pi) => {
+                  {section.pages.map((p) => {
                     const Icon = p.icon;
                     return (
                       <motion.div
                         key={p.label}
-                        className="bg-black group relative cursor-pointer"
-                        whileHover={{ backgroundColor: "rgba(255,255,255,0.03)" }}
-                        transition={{ duration: 0.2 }}
+                        className="bg-white group relative cursor-pointer"
+                        whileHover={{ backgroundColor: "#f8fafc" }}
+                        transition={{ duration: 0.15 }}
                         onClick={() => navigate(p.page)}
                       >
                         <div className="p-7 flex flex-col gap-4 h-full">
@@ -285,40 +252,40 @@ export function SitemapPage({ onNavigate }: SitemapPageProps) {
                           <div className="flex items-start justify-between gap-3">
                             <div className="flex items-center gap-3">
                               <div
-                                className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
-                                style={{ backgroundColor: `${section.color}15`, border: `1px solid ${section.color}30` }}
+                                className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 border"
+                                style={{ backgroundColor: `${section.color}12`, borderColor: `${section.color}30` }}
                               >
                                 <Icon
-                                  size={15}
+                                  size={16}
                                   strokeWidth={1.8}
                                   style={{ color: section.color }}
                                 />
                               </div>
                               <h3
-                                className="text-sm font-semibold text-white group-hover:text-white transition-colors"
+                                className="text-sm font-semibold text-neutral-900 group-hover:text-black transition-colors"
                                 style={{ fontFamily: "'Inter', sans-serif" }}
                               >
                                 {p.label}
                               </h3>
                             </div>
                             <ArrowUpRight
-                              size={14}
-                              className="text-white/20 group-hover:text-white/60 shrink-0 mt-0.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                              size={15}
+                              className="text-neutral-400 group-hover:text-black shrink-0 mt-0.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
                             />
                           </div>
 
                           {/* Description */}
                           <p
-                            className="text-white/35 text-xs leading-relaxed group-hover:text-white/55 transition-colors"
+                            className="text-neutral-600 text-xs leading-relaxed"
                             style={{ fontFamily: "'Inter', sans-serif" }}
                           >
                             {p.desc}
                           </p>
 
                           {/* URL */}
-                          <div className="mt-auto pt-3 border-t border-white/5">
+                          <div className="mt-auto pt-3 border-t border-neutral-100">
                             <span
-                              className="text-[10px] font-mono text-white/20 group-hover:text-white/40 transition-colors break-all"
+                              className="text-[10px] font-mono text-neutral-400 group-hover:text-neutral-600 transition-colors break-all"
                             >
                               {p.url}
                             </span>
@@ -336,44 +303,44 @@ export function SitemapPage({ onNavigate }: SitemapPageProps) {
           <FadeIn delay={0.3}>
             <div>
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-1.5 h-6 rounded-full bg-[#60c8ff]" />
+                <div className="w-1.5 h-6 rounded-full bg-sky-600" />
                 <h2
-                  className="text-xs font-mono uppercase tracking-[0.3em] text-white/40"
+                  className="text-xs font-mono uppercase tracking-[0.3em] text-neutral-500 font-bold"
                   style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
                 >
-                  Services — Individual Pages
+                  Services — Individual Offerings
                 </h2>
               </div>
 
-              <div className="border border-white/8 rounded-xl overflow-hidden divide-y divide-white/8">
+              <div className="border border-neutral-200 rounded-xl overflow-hidden divide-y divide-neutral-200 bg-white shadow-xs">
                 {SERVICE_LINKS.map((s, i) => (
                   <motion.div
                     key={s.label}
-                    className="bg-black group flex items-center justify-between gap-4 px-6 py-4 cursor-pointer"
-                    whileHover={{ backgroundColor: "rgba(255,255,255,0.025)" }}
+                    className="bg-white group flex items-center justify-between gap-4 px-6 py-4 cursor-pointer"
+                    whileHover={{ backgroundColor: "#f8fafc" }}
                     onClick={() => navigate(`services`)}
                   >
                     <div className="flex items-center gap-4">
                       <span
-                        className="text-xs font-mono text-white/20 w-5 shrink-0"
+                        className="text-xs font-mono text-neutral-400 w-5 shrink-0 font-bold"
                         style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
                       >
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <span
-                        className="text-sm text-white/60 group-hover:text-white transition-colors"
+                        className="text-sm text-neutral-800 font-medium group-hover:text-black transition-colors"
                         style={{ fontFamily: "'Inter', sans-serif" }}
                       >
                         {s.label}
                       </span>
                     </div>
                     <div className="flex items-center gap-3 shrink-0">
-                      <span className="text-[10px] font-mono text-white/20 hidden md:block">
+                      <span className="text-[11px] font-mono text-neutral-400 hidden md:block">
                         {s.url}
                       </span>
                       <ArrowUpRight
-                        size={13}
-                        className="text-white/20 group-hover:text-white/50 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                        size={14}
+                        className="text-neutral-400 group-hover:text-black group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
                       />
                     </div>
                   </motion.div>
@@ -384,16 +351,16 @@ export function SitemapPage({ onNavigate }: SitemapPageProps) {
 
           {/* ── XML Sitemap reference ── */}
           <FadeIn delay={0.35}>
-            <div className="border border-white/8 rounded-xl p-6 bg-white/[0.02] flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div className="border border-neutral-200 rounded-xl p-6 bg-white shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
               <div>
                 <p
-                  className="text-xs font-mono uppercase tracking-widest text-white/30 mb-1"
+                  className="text-xs font-mono uppercase tracking-widest text-neutral-400 mb-1 font-bold"
                   style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
                 >
                   For Search Engines
                 </p>
                 <p
-                  className="text-sm text-white/60"
+                  className="text-sm text-neutral-700"
                   style={{ fontFamily: "'Inter', sans-serif" }}
                 >
                   The machine-readable XML sitemap is available at:
@@ -402,7 +369,7 @@ export function SitemapPage({ onNavigate }: SitemapPageProps) {
                   href="https://beprompter.services/sitemap.xml"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#60c8ff] text-xs font-mono hover:underline mt-1 block"
+                  className="text-sky-600 text-xs font-mono hover:underline mt-1 block font-medium"
                 >
                   https://beprompter.services/sitemap.xml
                 </a>
@@ -411,7 +378,7 @@ export function SitemapPage({ onNavigate }: SitemapPageProps) {
                 href="https://beprompter.services/sitemap.xml"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="shrink-0 inline-flex items-center gap-2 border border-white/10 hover:border-white/30 px-5 py-2.5 text-xs font-mono uppercase tracking-widest text-white/50 hover:text-white transition-colors rounded"
+                className="shrink-0 inline-flex items-center gap-2 border border-neutral-300 hover:border-black px-5 py-2.5 text-xs font-mono uppercase tracking-widest text-neutral-800 hover:text-black transition-colors rounded-sm"
               >
                 View XML <ArrowUpRight size={12} />
               </a>
@@ -421,24 +388,24 @@ export function SitemapPage({ onNavigate }: SitemapPageProps) {
       </section>
 
       {/* ── CTA ── */}
-      <section className="border-t border-white/8 py-24 px-6">
+      <section className="border-t border-neutral-200 py-24 px-6 bg-white">
         <FadeIn>
           <div className="max-w-3xl mx-auto text-center">
             <h2
-              className="text-3xl md:text-5xl font-black tracking-tight mb-5"
+              className="text-3xl md:text-5xl font-black tracking-tight mb-5 text-neutral-900"
               style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
             >
               CAN'T FIND WHAT YOU NEED?
             </h2>
             <p
-              className="text-white/40 text-base mb-10"
+              className="text-neutral-600 text-base mb-10"
               style={{ fontFamily: "'Inter', sans-serif" }}
             >
               Talk to our team directly — we respond fast.
             </p>
             <button
               onClick={() => navigate("contact")}
-              className="inline-flex items-center gap-3 bg-white text-black px-8 py-4 text-sm font-bold tracking-wide hover:bg-white/90 transition-colors"
+              className="inline-flex items-center gap-3 bg-neutral-900 text-white px-8 py-4 text-sm font-bold tracking-wide hover:bg-black transition-colors rounded-sm shadow-sm"
               style={{ fontFamily: "'Inter', sans-serif" }}
             >
               Get in Touch

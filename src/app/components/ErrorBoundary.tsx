@@ -42,21 +42,21 @@ export class ErrorBoundary extends React.Component<Props, State> {
       }
 
       return (
-        <div className="min-h-screen bg-[#0A0A0A] text-white flex items-center justify-center p-6">
-          <div className="max-w-md w-full border border-white/10 rounded-xl p-8 bg-white/[0.02] backdrop-blur-md text-center space-y-6">
-            <div className="w-12 h-12 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center mx-auto text-red-400">
+        <div className="min-h-screen bg-white text-neutral-900 flex items-center justify-center p-6">
+          <div className="max-w-md w-full border border-neutral-200 rounded-2xl p-8 bg-neutral-50 shadow-sm text-center space-y-6">
+            <div className="w-12 h-12 rounded-full bg-red-50 border border-red-200 flex items-center justify-center mx-auto text-red-600">
               <AlertCircle size={24} />
             </div>
             
             <div className="space-y-2">
-              <h2 className="text-xl font-bold tracking-tight text-white" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
+              <h2 className="text-xl font-bold tracking-tight text-neutral-900">
                 SOMETHING WENT WRONG
               </h2>
-              <p className="text-xs text-white/50 leading-relaxed">
+              <p className="text-xs text-neutral-500 leading-relaxed">
                 An unexpected view error occurred while rendering this interface.
               </p>
               {this.state.error?.message && (
-                <div className="mt-3 p-3 bg-red-950/30 border border-red-500/20 rounded text-[11px] font-mono text-red-300 break-words text-left max-h-24 overflow-y-auto">
+                <div className="mt-3 p-3 bg-red-50 border border-red-200 rounded-lg text-[11px] font-mono text-red-700 break-words text-left max-h-24 overflow-y-auto">
                   {this.state.error.message}
                 </div>
               )}
@@ -65,13 +65,13 @@ export class ErrorBoundary extends React.Component<Props, State> {
             <div className="flex items-center justify-center gap-3 pt-2">
               <button
                 onClick={this.handleReset}
-                className="flex items-center gap-2 px-4 py-2 bg-white text-black text-xs font-bold uppercase tracking-wider rounded hover:bg-white/90 transition-colors"
+                className="flex items-center gap-2 px-4 py-2.5 bg-neutral-900 text-white text-xs font-semibold rounded-lg hover:bg-neutral-800 transition-colors shadow-sm"
               >
                 <RefreshCw size={13} /> Reload Page
               </button>
               <button
                 onClick={this.handleGoHome}
-                className="flex items-center gap-2 px-4 py-2 border border-white/15 text-white/70 hover:text-white text-xs font-bold uppercase tracking-wider rounded hover:bg-white/5 transition-colors"
+                className="flex items-center gap-2 px-4 py-2.5 border border-neutral-300 text-neutral-700 hover:text-neutral-900 text-xs font-semibold rounded-lg hover:bg-neutral-100 transition-colors"
               >
                 <Home size={13} /> Back to Home
               </button>

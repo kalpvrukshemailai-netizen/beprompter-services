@@ -86,18 +86,15 @@ export function ContactPage() {
   };
 
   return (
-    <div className="bg-white">
+    <div className="bg-white min-h-screen text-neutral-900">
       {/* Hero */}
-      <section className="bg-[#0a0a0a] pt-16">
-        <div className="max-w-7xl mx-auto px-6 py-20 lg:py-24">
-          <motion.div initial={{ opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9 }}>
-            <p className="text-white/50 text-xs font-bold tracking-[0.3em] uppercase mb-6 flex items-center gap-3" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
-              <span className="w-6 h-px bg-white/50" /> Get In Touch
-            </p>
-            <h1 className="text-white leading-[0.92] mb-6" style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "clamp(3rem, 7vw, 5.5rem)", fontWeight: 900 }}>
-              GET IN <br /><span className="text-white">TOUCH</span>
+      <section className="bg-white pt-24 pb-12 border-b border-neutral-100">
+        <div className="max-w-7xl mx-auto px-6 py-16 lg:py-20">
+          <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
+            <h1 className="text-neutral-900 leading-[0.92] mb-6 font-black" style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "clamp(3rem, 7vw, 5.5rem)" }}>
+              GET IN <br /><span style={{ color: "#0284c7" }}>TOUCH</span>
             </h1>
-            <p className="text-white/60 text-lg leading-relaxed max-w-xl" style={{ fontFamily: "'Inter', sans-serif" }}>
+            <p className="text-neutral-600 text-lg leading-relaxed max-w-xl" style={{ fontFamily: "'Inter', sans-serif" }}>
               Have questions about our automation services? Send us a message and we'll get back to you within one business day.
             </p>
           </motion.div>
@@ -105,10 +102,10 @@ export function ContactPage() {
       </section>
 
       {/* Form + Info */}
-      <section style={{ backgroundColor: "#f5f5f5" }} className="py-20">
+      <section className="py-20 bg-[#fafafa]">
         <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-[1fr_380px] gap-12">
           {/* Form — plain div, no animation wrapper so inputs are always interactive */}
-          <div className="bg-white p-8 lg:p-12 shadow-sm" style={{ position: "relative", zIndex: 1 }}>
+          <div className="bg-white p-8 lg:p-12 rounded-xl border border-neutral-200 shadow-xs" style={{ position: "relative", zIndex: 1 }}>
               {!sent ? (
                 <>
                   <h2 className="text-[#0a0a0a] font-black mb-2" style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "1.8rem" }}>CONTACT US</h2>
@@ -123,7 +120,7 @@ export function ContactPage() {
                           value={form.name}
                           onChange={(e) => setForm({ ...form, name: e.target.value })}
                           placeholder="Shaurya Pratap"
-                          className="w-full border border-[#e0e0e0] px-4 py-3 text-sm outline-none focus:border-black transition-colors bg-white text-black"
+                          className="w-full border border-[#e0e0e0] px-4 py-3 text-sm outline-none focus:border-black transition-colors bg-white text-black rounded-sm"
                           style={{ fontFamily: "'Inter', sans-serif" }}
                         />
                       </div>
@@ -135,7 +132,7 @@ export function ContactPage() {
                           value={form.email}
                           onChange={(e) => setForm({ ...form, email: e.target.value })}
                           placeholder="sales@beprompter.in"
-                          className="w-full border border-[#e0e0e0] px-4 py-3 text-sm outline-none focus:border-black transition-colors bg-white text-black"
+                          className="w-full border border-[#e0e0e0] px-4 py-3 text-sm outline-none focus:border-black transition-colors bg-white text-black rounded-sm"
                           style={{ fontFamily: "'Inter', sans-serif" }}
                         />
                       </div>
@@ -149,7 +146,7 @@ export function ContactPage() {
                           value={form.phone}
                           onChange={(e) => setForm({ ...form, phone: e.target.value })}
                           placeholder="+91 8200851975"
-                          className="w-full border border-[#e0e0e0] px-4 py-3 text-sm outline-none focus:border-black transition-colors bg-white text-black"
+                          className="w-full border border-[#e0e0e0] px-4 py-3 text-sm outline-none focus:border-black transition-colors bg-white text-black rounded-sm"
                           style={{ fontFamily: "'Inter', sans-serif" }}
                         />
                       </div>
@@ -159,7 +156,7 @@ export function ContactPage() {
                           value={form.company}
                           onChange={(e) => setForm({ ...form, company: e.target.value })}
                           placeholder="Acme Corp"
-                          className="w-full border border-[#e0e0e0] px-4 py-3 text-sm outline-none focus:border-black transition-colors bg-white text-black"
+                          className="w-full border border-[#e0e0e0] px-4 py-3 text-sm outline-none focus:border-black transition-colors bg-white text-black rounded-sm"
                           style={{ fontFamily: "'Inter', sans-serif" }}
                         />
                       </div>
@@ -173,7 +170,7 @@ export function ContactPage() {
                             key={s}
                             type="button"
                             onClick={() => setForm({ ...form, service: s })}
-                            className={`px-3 py-1.5 text-xs font-bold tracking-wider uppercase border transition-all ${
+                            className={`px-3 py-1.5 text-xs font-bold tracking-wider uppercase border rounded-sm transition-all ${
                               form.service === s ? "bg-black border-black text-white" : "border-[#e0e0e0] text-[#666] hover:border-black hover:text-black"
                             }`}
                             style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
@@ -184,8 +181,6 @@ export function ContactPage() {
                       </div>
                     </div>
 
-
-
                     <div>
                       <label className="block text-xs font-bold tracking-widests uppercase mb-2 text-[#333]" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>How can we help you? *</label>
                       <textarea
@@ -194,7 +189,7 @@ export function ContactPage() {
                         value={form.message}
                         onChange={(e) => setForm({ ...form, message: e.target.value })}
                         placeholder="Share your goals, challenges, and any details..."
-                        className="w-full border border-[#e0e0e0] px-4 py-3 text-sm outline-none focus:border-black transition-colors bg-white text-black resize-none"
+                        className="w-full border border-[#e0e0e0] px-4 py-3 text-sm outline-none focus:border-black transition-colors bg-white text-black resize-none rounded-sm"
                         style={{ fontFamily: "'Inter', sans-serif" }}
                       />
                     </div>
@@ -208,7 +203,7 @@ export function ContactPage() {
                     <motion.button
                       type="submit"
                       disabled={loading}
-                      className="bg-black hover:bg-black/90 disabled:opacity-50 text-white text-xs font-bold tracking-widest uppercase px-10 py-4 flex items-center gap-3 transition-colors group w-full justify-center"
+                      className="bg-neutral-900 hover:bg-black disabled:opacity-50 text-white text-xs font-bold tracking-widest uppercase px-10 py-4 flex items-center gap-3 transition-colors group w-full justify-center rounded-sm shadow-sm"
                       style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
                       whileHover={loading ? {} : { scale: 1.02 }} whileTap={loading ? {} : { scale: 0.97 }}
                     >
@@ -222,11 +217,11 @@ export function ContactPage() {
                   animate={{ opacity: 1, scale: 1 }}
                   className="text-center py-20"
                 >
-                  <div className="w-20 h-20 rounded-full bg-black flex items-center justify-center mx-auto mb-6">
+                  <div className="w-20 h-20 rounded-full bg-neutral-900 flex items-center justify-center mx-auto mb-6">
                     <span className="text-white text-3xl">✓</span>
                   </div>
                   <h2 className="text-[#0a0a0a] font-black mb-3" style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "2rem" }}>MESSAGE SENT!</h2>
-                  <p className="text-[#666] text-base" style={{ fontFamily: "'Inter', sans-serif" }}>
+                  <p className="text-neutral-600 text-base" style={{ fontFamily: "'Inter', sans-serif" }}>
                     Thank you! We'll be in touch within one business day.
                   </p>
                 </motion.div>
@@ -234,9 +229,9 @@ export function ContactPage() {
           </div>
 
           {/* Info sidebar */}
-          <AnimReveal delay={0.2} className="flex flex-col gap-4">
-            <div className="bg-[#0a0a0a] p-8">
-              <h3 className="text-white font-black mb-6 text-lg" style={{ fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.05em" }}>CONTACT INFO</h3>
+          <AnimReveal delay={0.2} className="flex flex-col gap-6">
+            <div className="bg-white border border-neutral-200 rounded-xl p-8 shadow-xs">
+              <h3 className="text-neutral-900 font-black mb-6 text-lg" style={{ fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.05em" }}>CONTACT INFO</h3>
               <div className="space-y-5">
                 {[
                   { icon: Mail, label: "Email", value: "support@beprompter.in" },
@@ -245,26 +240,26 @@ export function ContactPage() {
                   { icon: Clock, label: "Hours", value: "Mon–Fri, 9am–6pm IST" },
                 ].map((item) => (
                   <div key={item.label} className="flex items-start gap-4">
-                    <div className="w-8 h-8 bg-white rounded flex items-center justify-center shrink-0">
-                      <item.icon size={14} className="text-black" />
+                    <div className="w-8 h-8 bg-neutral-100 rounded flex items-center justify-center shrink-0 border border-neutral-200">
+                      <item.icon size={14} className="text-neutral-700" />
                     </div>
                     <div>
-                      <p className="text-white/40 text-xs uppercase tracking-wider mb-0.5" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>{item.label}</p>
-                      <p className="text-white text-sm" style={{ fontFamily: "'Inter', sans-serif" }}>{item.value}</p>
+                      <p className="text-neutral-400 text-xs uppercase tracking-wider mb-0.5" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>{item.label}</p>
+                      <p className="text-neutral-800 text-sm font-medium" style={{ fontFamily: "'Inter', sans-serif" }}>{item.value}</p>
                     </div>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="bg-black p-8">
+            <div className="bg-neutral-900 rounded-xl p-8 text-white shadow-sm">
               <h3 className="text-white font-black mb-3 text-lg" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>BOOK A STRATEGY CALL</h3>
-              <p className="text-white/80 text-sm mb-5" style={{ fontFamily: "'Inter', sans-serif" }}>
+              <p className="text-white/70 text-sm mb-5 leading-relaxed" style={{ fontFamily: "'Inter', sans-serif" }}>
                 Prefer to talk first? Book a free 30-minute strategy call with one of our experts.
               </p>
               <motion.button
                 onClick={() => window.open("https://cal.id/kalpvruksh-ai", "_blank")}
-                className="bg-white hover:bg-white/90 text-black text-xs font-bold tracking-widest uppercase px-6 py-3 transition-colors w-full"
+                className="bg-white hover:bg-neutral-100 text-black text-xs font-bold tracking-widest uppercase px-6 py-3.5 transition-colors w-full rounded-sm"
                 style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
                 whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}
               >
@@ -272,13 +267,13 @@ export function ContactPage() {
               </motion.button>
             </div>
 
-            <div className="bg-[#f0f0f0] p-8">
-              <h3 className="text-[#0a0a0a] font-black mb-4 text-base" style={{ fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.05em" }}>TYPICAL RESPONSE TIME</h3>
+            <div className="bg-white border border-neutral-200 rounded-xl p-8 shadow-xs">
+              <h3 className="text-neutral-900 font-black mb-4 text-base" style={{ fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.05em" }}>TYPICAL RESPONSE TIME</h3>
               <div className="space-y-3">
                 {[["Proposals", "Within 24 hours"], ["Strategy Calls", "Same week"], ["Project Kickoff", "Within 2 weeks"]].map(([k, v]) => (
-                  <div key={k} className="flex items-center justify-between">
-                    <span className="text-[#555] text-xs" style={{ fontFamily: "'Inter', sans-serif" }}>{k}</span>
-                    <span className="text-black text-xs font-bold uppercase tracking-wider" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>{v}</span>
+                  <div key={k} className="flex items-center justify-between border-b border-neutral-100 pb-2">
+                    <span className="text-neutral-500 text-xs" style={{ fontFamily: "'Inter', sans-serif" }}>{k}</span>
+                    <span className="text-neutral-900 text-xs font-bold uppercase tracking-wider" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>{v}</span>
                   </div>
                 ))}
               </div>
@@ -288,19 +283,19 @@ export function ContactPage() {
       </section>
 
       {/* Map placeholder */}
-      <section className="h-[300px] bg-[#111] relative overflow-hidden">
-        <div className="absolute inset-0 opacity-20" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.15) 1px, transparent 1px)", backgroundSize: "40px 40px" }} />
+      <section className="h-[240px] bg-neutral-100 border-t border-neutral-200 relative overflow-hidden">
+        <div className="absolute inset-0 opacity-40" style={{ backgroundImage: "linear-gradient(rgba(0,0,0,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.06) 1px, transparent 1px)", backgroundSize: "40px 40px" }} />
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="text-center">
             <motion.div
-              className="w-16 h-16 rounded-full bg-white flex items-center justify-center mx-auto mb-4"
-              animate={{ scale: [1, 1.2, 1] }}
+              className="w-14 h-14 rounded-full bg-white shadow-md border border-neutral-200 flex items-center justify-center mx-auto mb-3"
+              animate={{ scale: [1, 1.15, 1] }}
               transition={{ duration: 2, repeat: Infinity }}
             >
-              <MapPin size={24} className="text-black" />
+              <MapPin size={22} className="text-sky-600" />
             </motion.div>
-            <p className="text-white font-black text-lg mb-1" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>Ahmedabad, India</p>
-            <p className="text-white/40 text-sm" style={{ fontFamily: "'Inter', sans-serif" }}>Kalupur Chakla</p>
+            <p className="text-neutral-900 font-black text-lg mb-0.5" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>Ahmedabad, India</p>
+            <p className="text-neutral-500 text-xs" style={{ fontFamily: "'Inter', sans-serif" }}>Kalupur Chakla</p>
           </div>
         </div>
       </section>

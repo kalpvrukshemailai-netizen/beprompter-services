@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, LayoutGroup } from "motion/react";
-import { ChevronDown, ChevronLeft, User, Bot, Mic, Workflow, MessageSquare, Globe, Home, Heart, UtensilsCrossed, Factory, GraduationCap, Landmark, Scale, ShoppingBag, Megaphone, TrendingUp, Headphones, BookOpen, FileText, Mail, Users, Handshake, Database, Monitor } from "lucide-react";
+import { ChevronDown, ChevronLeft, User, Globe, Smartphone, Megaphone, Search, Users, Handshake, Shield, ArrowUpRight } from "lucide-react";
 import type { User as SupabaseUser } from "@supabase/supabase-js";
 import { resolveUserRole, isAdminEmail } from "@/lib/supabase";
 
@@ -33,69 +33,31 @@ interface NavSection {
 
 const NAV_SECTIONS: NavSection[] = [
   {
+    label: "About",
+    page: "about",
+    sub: [
+      { label: "Company Overview", page: "about", icon: Users },
+      { label: "Security & Trust", page: "trust", icon: Shield },
+      { label: "Agency Partners", page: "agency-partners", icon: Handshake },
+    ],
+  },
+  {
     label: "Services",
     page: "services",
     sub: [
-      { label: "AI WhatsApp Bot",      page: "services:0", icon: MessageSquare },
-      { label: "WhatsApp-to-CRM Engine", page: "services:1", icon: Database },
-      { label: "Smart Landing Pages",  page: "services:2", icon: Monitor },
-      { label: "Internal Brain AI",    page: "services:3", icon: Bot },
+      { label: "Web Development", page: "services:0", icon: Globe },
+      { label: "App Development", page: "services:1", icon: Smartphone },
+      { label: "Marketing", page: "services:2", icon: Megaphone },
+      { label: "SEO Services", page: "services:3", icon: Search },
     ],
   },
   {
-    label: "Use Cases",
+    label: "Industries",
     page: "industries",
-    mega: {
-      columns: [
-        {
-          heading: "By Industry",
-          items: [
-            { label: "Real Estate",    page: "real-estate",  icon: Home },
-            { label: "Healthcare",     page: "industries:healthcare",   icon: Heart },
-            { label: "Restaurants",    page: "industries:restaurants",   icon: UtensilsCrossed },
-            { label: "Manufacturing",  page: "industries:manufacturing",   icon: Factory },
-            { label: "Education",      page: "industries:education",   icon: GraduationCap },
-            { label: "Legal",          page: "industries:legal",   icon: Scale },
-          ],
-        },
-        {
-          heading: "By Function",
-          items: [
-            { label: "Sales & Marketing",  page: "industries:agencies", icon: TrendingUp },
-            { label: "Operations",         page: "industries:manufacturing", icon: Workflow },
-            { label: "Customer Support",   page: "services:0", icon: Headphones },
-          ],
-        },
-      ],
-      footerLabel: "View all use cases",
-      footerPage: "industries",
-    },
   },
   {
-    label: "Trust",
-    page: "trust",
-    highlight: true,
-  },
-  {
-    label: "Pricing",
-    page: "pricing",
-  },
-  {
-    label: "Resources",
-    page: "insights",
-    sub: [
-      { label: "Blog / Insights",   page: "insights",     icon: BookOpen },
-      { label: "Case Studies",      page: "case-studies",  icon: FileText },
-      { label: "Contact",           page: "contact",       icon: Mail },
-    ],
-  },
-  {
-    label: "Company",
-    page: "about",
-    sub: [
-      { label: "About Us",   page: "about",           icon: Users },
-      { label: "Partners",   page: "agency-partners",  icon: Handshake },
-    ],
+    label: "Portfolio",
+    page: "case-studies",
   },
 ];
 
@@ -170,9 +132,9 @@ function WheelItem({ x, y, label, page, slotIdx, renderCount, wheelDir, onGo }: 
   onGo: (page: string) => void;
 }) {
   const [hovered, setHovered] = useState(false);
-  const opacity = renderCount <= 5 ? 1 
+  const opacity = renderCount <= 5 ? 1
     : slotIdx === 0 || slotIdx === renderCount - 1 ? 0.4
-    : slotIdx === 1 || slotIdx === renderCount - 2 ? 0.65 : 1;
+      : slotIdx === 1 || slotIdx === renderCount - 2 ? 0.65 : 1;
 
   return (
     <motion.div
@@ -230,14 +192,13 @@ function DropdownPanel({ items, currentPage, onGo }: {
       exit={{ opacity: 0, y: -4 }}
       transition={{ duration: 0.18 }}
     >
-      <div className="border border-white/10 py-1.5" style={{ backgroundColor: "#0a0a0a", backdropFilter: "blur(20px)" }}>
+      <div className="border border-neutral-200 py-1.5 rounded-xl shadow-lg bg-white">
         {items.map((item) => {
           const Icon = item.icon;
           return (
             <button key={item.label} onClick={() => onGo(item.page)}
-              className={`flex items-center gap-3 w-full text-left px-5 py-2.5 text-xs hover:text-white hover:bg-white/5 transition-colors font-bold tracking-wider uppercase ${currentPage === item.page ? "text-white" : "text-white/40"}`}
-              style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
-              {Icon && <Icon size={14} className="opacity-50" />}
+              className={`flex items-center gap-3 w-full text-left px-5 py-2.5 text-xs hover:text-black hover:bg-neutral-100 transition-colors font-medium cursor-pointer ${currentPage === item.page ? "text-black bg-neutral-50 font-semibold" : "text-neutral-700"}`}>
+              {Icon && <Icon size={14} className="opacity-70 text-neutral-700" aria-hidden="true" />}
               {item.label}
             </button>
           );
@@ -264,12 +225,11 @@ function MegaMenuPanel({ mega, currentPage, onGo }: {
       exit={{ opacity: 0, y: -6 }}
       transition={{ duration: 0.2 }}
     >
-      <div className="border border-white/10 p-6" style={{ backgroundColor: "#0a0a0a", backdropFilter: "blur(20px)" }}>
+      <div className="border border-neutral-200 p-6 rounded-2xl shadow-lg bg-white">
         <div className="flex gap-10">
           {mega.columns.map((col) => (
             <div key={col.heading} className="flex-1 min-w-[180px]">
-              <span className="block text-[10px] font-black tracking-[0.22em] uppercase mb-3"
-                style={{ fontFamily: "'Barlow Condensed', sans-serif", color: "#60c8ff" }}>
+              <span className="block text-xs font-semibold text-neutral-500 mb-3">
                 {col.heading}
               </span>
               <div className="flex flex-col gap-0.5">
@@ -277,9 +237,8 @@ function MegaMenuPanel({ mega, currentPage, onGo }: {
                   const Icon = item.icon;
                   return (
                     <button key={item.label} onClick={() => onGo(item.page)}
-                      className={`flex items-center gap-3 w-full text-left px-3 py-2 text-xs hover:text-white hover:bg-white/5 transition-colors font-bold tracking-wider uppercase rounded ${currentPage === item.page ? "text-white" : "text-white/40"}`}
-                      style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
-                      {Icon && <Icon size={14} className="opacity-50" />}
+                      className={`flex items-center gap-3 w-full text-left px-3 py-2 text-xs hover:text-black hover:bg-neutral-100 transition-colors font-medium rounded-lg cursor-pointer ${currentPage === item.page ? "text-black bg-neutral-100 font-semibold" : "text-neutral-700"}`}>
+                      {Icon && <Icon size={14} className="opacity-70 text-neutral-700" aria-hidden="true" />}
                       {item.label}
                     </button>
                   );
@@ -289,12 +248,11 @@ function MegaMenuPanel({ mega, currentPage, onGo }: {
           ))}
         </div>
         {mega.footerLabel && (
-          <div className="mt-4 pt-3 border-t border-white/8">
+          <div className="mt-4 pt-3 border-t border-neutral-100">
             <button onClick={() => onGo(mega.footerPage ?? "industries")}
-              className="flex items-center gap-2 text-xs font-bold tracking-wider uppercase text-white/40 hover:text-white transition-colors px-3 py-1.5"
-              style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
-              {mega.footerLabel}
-              <span className="text-[10px]">→</span>
+              className="flex items-center gap-1.5 text-xs font-medium text-neutral-600 hover:text-black transition-colors px-3 py-1.5 cursor-pointer">
+              <span>{mega.footerLabel}</span>
+              <ArrowUpRight size={12} className="opacity-70" aria-hidden="true" />
             </button>
           </div>
         )}
@@ -312,9 +270,10 @@ interface NavProps {
   onNavigate: (page: string) => void;
   user?: SupabaseUser | null;
   userRole?: string | null;
+  navTint?: string | null;
 }
 
-export function Nav({ currentPage, onNavigate, user, userRole }: NavProps) {
+export function Nav({ currentPage, onNavigate, user, userRole, navTint }: NavProps) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [subOpen, setSubOpen] = useState(false);
@@ -462,9 +421,9 @@ export function Nav({ currentPage, onNavigate, user, userRole }: NavProps) {
   /* Helper: check if a section or its children is active */
   const isSectionActive = (section: NavSection): boolean => {
     if (currentPage === section.page) return true;
-    if (currentPage === "pricing" && section.page === "pricing") return true;
     if (currentPage.startsWith("services") && section.page === "services") return true;
     if (currentPage.startsWith("industries") && section.page === "industries") return true;
+    if (section.page === "case-studies" && (currentPage === "case-studies" || currentPage === "portfolio")) return true;
     if (section.sub?.some((s) => currentPage === s.page || (currentPage.startsWith("services") && s.page.startsWith("services")))) return true;
     if (section.mega) {
       for (const col of section.mega.columns) {
@@ -474,18 +433,39 @@ export function Nav({ currentPage, onNavigate, user, userRole }: NavProps) {
     return false;
   };
 
+  const isServicesHub = currentPage === "services";
+  const isServiceDetailHero = currentPage.startsWith("services/") && !scrolled;
+  const isDarkNav =
+    isServicesHub ||
+    isServiceDetailHero ||
+    ((currentPage === "home" || currentPage === "") && !scrolled);
+
   return (
     <>
       {/* ─── HEADER ─── */}
       <div
-        className="fixed top-0 left-0 right-0 z-50 border-b"
-        style={{ backgroundColor: scrolled ? "rgba(0,0,0,0.96)" : "rgba(0,0,0,0.85)", backdropFilter: "blur(16px)", borderColor: "rgba(255,255,255,0.08)" }}
+        className="fixed top-0 left-0 right-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-700"
+        style={{
+          backgroundColor: isDarkNav
+            ? (isServicesHub && navTint ? navTint : "rgba(0, 0, 0, 0.45)")
+            : scrolled
+              ? "rgba(255, 255, 255, 0.96)"
+              : "rgba(255, 255, 255, 0.90)",
+          backdropFilter: "blur(20px)",
+          borderColor: isDarkNav ? "rgba(255, 255, 255, 0.14)" : "rgba(0, 0, 0, 0.08)",
+          boxShadow: isDarkNav ? "none" : "0 1px 3px 0 rgba(0, 0, 0, 0.05)"
+        }}
       >
         <div className="max-w-7xl mx-auto px-6 flex items-center justify-between h-16">
           {/* Logo */}
-          <button onClick={() => go("home")} className="flex items-center gap-3 shrink-0 hover:opacity-80 transition-opacity">
-            <img src={beLogo} alt="BePrompter" className="h-8 w-8 object-cover" style={{ borderRadius: 0 }} />
-            <span className="text-white font-black tracking-widest text-xs uppercase" style={{ fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.22em" }}>BePrompter</span>
+          <button onClick={() => go("home")} className="flex items-center gap-3 shrink-0 hover:opacity-80 transition-opacity cursor-pointer">
+            <img src={beLogo} alt="BePrompter" className="h-8 w-8 object-cover rounded-md" />
+            <span
+              className={`${isDarkNav ? "text-white" : "text-black"} font-black tracking-widest text-xs uppercase transition-colors duration-200`}
+              style={{ fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.22em" }}
+            >
+              BePrompter
+            </span>
           </button>
 
           {/* ─── Desktop Nav ─── */}
@@ -509,22 +489,17 @@ export function Nav({ currentPage, onNavigate, user, userRole }: NavProps) {
                         go(section.page);
                       }
                     }}
-                    className={`px-4 py-5 text-xs font-bold tracking-widest uppercase flex items-center gap-1 transition-colors border-b-2 ${
-                      section.highlight
+                    className={`px-4 py-5 text-xs font-bold tracking-widest uppercase flex items-center gap-1 transition-colors border-b-2 cursor-pointer ${
+                      isDarkNav
                         ? active
-                          ? "border-[#60c8ff]"
-                          : "border-transparent hover:border-[#60c8ff]/50"
+                          ? "text-white border-white font-black"
+                          : "text-white/80 hover:text-white border-transparent"
                         : active
-                          ? "text-white border-white"
-                          : "text-white/40 hover:text-white border-transparent"
+                          ? "text-black border-black font-black"
+                          : "text-neutral-600 hover:text-black border-transparent"
                     }`}
                     style={{
                       fontFamily: "'Barlow Condensed', sans-serif",
-                      ...(section.highlight ? {
-                        color: active ? "#60c8ff" : undefined,
-                        textShadow: "0 0 20px rgba(96,200,255,0.4)",
-                        background: "linear-gradient(180deg, transparent 0%, rgba(96,200,255,0.04) 100%)",
-                      } : {}),
                     }}
                   >
                     {section.label}
@@ -534,7 +509,7 @@ export function Nav({ currentPage, onNavigate, user, userRole }: NavProps) {
                         transition={{ duration: 0.2 }}
                         style={{ display: "inline-flex" }}
                       >
-                        <ChevronDown size={9} className="opacity-50" />
+                        <ChevronDown size={9} className={isDarkNav ? "text-white/80" : "opacity-60 text-neutral-800"} />
                       </motion.span>
                     )}
                   </button>
@@ -564,37 +539,48 @@ export function Nav({ currentPage, onNavigate, user, userRole }: NavProps) {
                   else if (role === "sales") go("sales-dashboard");
                   else go("client-dashboard");
                 }}
-                className="flex items-center gap-2 border border-white/15 hover:border-white/40 px-3 py-2 transition-colors"
+                className={`flex items-center gap-2 border px-3.5 py-1.5 rounded-full transition-colors cursor-pointer ${
+                  isDarkNav
+                    ? "border-white/30 hover:border-white bg-white/10 hover:bg-white/20 text-white"
+                    : "border-neutral-300 hover:border-black bg-neutral-50 text-black"
+                }`}
                 style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
                 whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
               >
-                <div className="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center">
-                  <User size={10} className="text-white/60" />
+                <div className={`w-5 h-5 rounded-full flex items-center justify-center ${isDarkNav ? "bg-white/20 text-white" : "bg-neutral-200 text-neutral-800"}`}>
+                  <User size={10} className={isDarkNav ? "text-white" : "text-neutral-800"} />
                 </div>
-                <span className="text-white/60 text-xs font-bold uppercase tracking-widest">Dashboard</span>
+                <span className={`${isDarkNav ? "text-white" : "text-black"} text-xs font-bold uppercase tracking-widest`}>Dashboard</span>
               </motion.button>
             ) : (
               <motion.button
                 onClick={() => go("auth")}
-                className="text-white/40 hover:text-white text-xs font-black tracking-widest uppercase px-3 py-2.5 transition-colors border border-white/10 hover:border-white/30"
+                className={`text-xs font-bold tracking-widest uppercase px-4 py-2 transition-colors border rounded-full cursor-pointer ${
+                  isDarkNav
+                    ? "text-white hover:text-white border-white/30 hover:border-white bg-white/10 hover:bg-white/20"
+                    : "text-neutral-700 hover:text-black border-neutral-300 hover:border-black bg-neutral-50"
+                }`}
                 style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
                 whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
               >
                 Sign In
               </motion.button>
             )}
-            <motion.button onClick={() => go("lets-talk")}
-              className="bg-white text-black text-xs font-black tracking-widest uppercase px-5 py-2.5 hover:bg-white/90 transition-colors"
+            <motion.button onClick={() => go("contact")}
+              className="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold tracking-widest uppercase px-6 py-2.5 rounded-full shadow-md transition-colors cursor-pointer flex items-center gap-1.5"
               style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
-              whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>{"Let's Talk"}</motion.button>
+              whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>
+              <span>Contact Us</span>
+              <ArrowUpRight size={13} />
+            </motion.button>
           </div>
 
           {/* ─── Mobile Hamburger ─── */}
-          <button className="lg:hidden relative z-[60] w-8 h-6 flex flex-col justify-between items-end"
+          <button className="lg:hidden relative z-[60] w-8 h-6 flex flex-col justify-between items-end cursor-pointer"
             onClick={() => { setMenuOpen(!menuOpen); setSubOpen(false); setActiveMobileSection(null); setOffset(0); }} aria-label="Toggle menu">
-            <motion.span className="block h-px bg-white w-full" animate={menuOpen ? { rotate: 45, y: 10 } : { rotate: 0, y: 0 }} transition={{ duration: 0.3 }} />
-            <motion.span className="block h-px bg-white" style={{ width: "66%" }} animate={menuOpen ? { opacity: 0 } : { opacity: 1 }} transition={{ duration: 0.15 }} />
-            <motion.span className="block h-px bg-white" style={{ width: "45%" }} animate={menuOpen ? { width: "100%", rotate: -45, y: -10 } : { rotate: 0, y: 0 }} transition={{ duration: 0.3 }} />
+            <motion.span className={`block h-0.5 w-full ${isDarkNav && !menuOpen ? "bg-white" : "bg-black"}`} animate={menuOpen ? { rotate: 45, y: 10 } : { rotate: 0, y: 0 }} transition={{ duration: 0.3 }} />
+            <motion.span className={`block h-0.5 ${isDarkNav && !menuOpen ? "bg-white" : "bg-black"}`} style={{ width: "66%" }} animate={menuOpen ? { opacity: 0 } : { opacity: 1 }} transition={{ duration: 0.15 }} />
+            <motion.span className={`block h-0.5 ${isDarkNav && !menuOpen ? "bg-white" : "bg-black"}`} style={{ width: "45%" }} animate={menuOpen ? { width: "100%", rotate: -45, y: -10 } : { rotate: 0, y: 0 }} transition={{ duration: 0.3 }} />
           </button>
         </div>
       </div>
@@ -637,7 +623,7 @@ export function Nav({ currentPage, onNavigate, user, userRole }: NavProps) {
             />
 
             {/* Spoke lines */}
-            <svg className="absolute inset-0 pointer-events-none" width={vp.w} height={vp.h} style={{ overflow: "visible" }}>
+            <svg className="absolute inset-0 pointer-events-none" width={vp.w} height={vp.h} style={{ overflow: "visible" }} aria-hidden="true">
               {(subOpen ? arcPositions : mobileNavItems).map((pos, i) => (
                 <motion.line key={i} x1={cx} y1={cy} x2={pos.x} y2={pos.y}
                   stroke="rgba(255,255,255,0.08)" strokeWidth={1}

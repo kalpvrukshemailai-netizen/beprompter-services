@@ -65,7 +65,7 @@ const websiteSchema = {
     "@type": "SearchAction",
     target: {
       "@type": "EntryPoint",
-      urlTemplate: `${BASE_URL}/insights?q={search_term_string}`,
+      urlTemplate: `${BASE_URL}/services?q={search_term_string}`,
     },
     "query-input": "required name=search_term_string",
   },
@@ -220,8 +220,6 @@ const PAGE_LABELS: Record<string, string> = {
   services: "Services",
   "real-estate": "Real Estate AI",
   industries: "Industries",
-  insights: "Insights",
-  "case-studies": "Case Studies",
   "agency-partners": "Agency Partners",
   trust: "Security & Trust",
   contact: "Contact",

@@ -1,11 +1,10 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowRight, Eye, EyeOff, Loader2, CheckCircle, AlertCircle, Mail } from "lucide-react";
-import { supabase, UserRole, Profile, resolveUserRole, isAdminEmail } from "@/lib/supabase";
+import { supabase, UserRole, resolveUserRole, isAdminEmail } from "@/lib/supabase";
 
 type Mode = "signin" | "signup";
 
-const AGENCY_TYPES = ["Marketing Agency", "Web Agency", "Branding Studio", "Software Consultancy", "Freelance Developer", "Digital Consultant", "IT Firm", "Other"];
 const INDUSTRIES = ["Healthcare", "Real Estate", "Restaurants", "Manufacturing", "Education", "Finance", "Legal", "E-Commerce", "Other"];
 const PROJECT_TYPES = ["AI Chatbot", "AI Voice Agent", "Workflow Automation", "WhatsApp Automation", "CRM Automation", "Custom AI Agent", "Custom Software", "Web Application", "Mobile App", "Other"];
 
@@ -17,8 +16,8 @@ function Field({ label, type = "text", value, onChange, placeholder, required = 
   const isPass = type === "password";
   return (
     <div>
-      <label className="block text-white/50 text-xs font-bold uppercase tracking-wider mb-1.5" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
-        {label}{required && <span className="text-white/30 ml-1">*</span>}
+      <label className="block text-neutral-700 text-xs font-bold uppercase tracking-wider mb-1.5" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
+        {label}{required && <span className="text-red-500 ml-1">*</span>}
       </label>
       <div className="relative">
         <input
@@ -27,12 +26,12 @@ function Field({ label, type = "text", value, onChange, placeholder, required = 
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
           required={required}
-          className="w-full bg-white/5 border border-white/10 text-white text-sm px-4 py-3 outline-none focus:border-white/40 transition-colors placeholder:text-white/20"
+          className="w-full bg-white border border-neutral-300 text-neutral-900 text-sm px-4 py-3 outline-none focus:border-neutral-900 transition-colors placeholder:text-neutral-400 rounded-sm"
           style={{ fontFamily: "'Inter', sans-serif" }}
         />
         {isPass && (
-          <button type="button" onClick={() => setShow(!show)} className="absolute right-3 top-1/2 -translate-y-1/2 text-white/30 hover:text-white/60 transition-colors">
-            {show ? <EyeOff size={14} /> : <Eye size={14} />}
+          <button type="button" onClick={() => setShow(!show)} className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-700 transition-colors">
+            {show ? <EyeOff size={16} /> : <Eye size={16} />}
           </button>
         )}
       </div>
@@ -46,18 +45,18 @@ function Select({ label, value, onChange, options, placeholder }: {
 }) {
   return (
     <div>
-      <label className="block text-white/50 text-xs font-bold uppercase tracking-wider mb-1.5" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
-        {label} <span className="text-white/30">*</span>
+      <label className="block text-neutral-700 text-xs font-bold uppercase tracking-wider mb-1.5" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
+        {label} <span className="text-red-500">*</span>
       </label>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
         required
-        className="w-full bg-white/5 border border-white/10 text-white text-sm px-4 py-3 outline-none focus:border-white/40 transition-colors appearance-none"
-        style={{ fontFamily: "'Inter', sans-serif", backgroundColor: "#0d0d0d" }}
+        className="w-full bg-white border border-neutral-300 text-neutral-900 text-sm px-4 py-3 outline-none focus:border-neutral-900 transition-colors appearance-none rounded-sm"
+        style={{ fontFamily: "'Inter', sans-serif" }}
       >
         <option value="" disabled>{placeholder ?? "Select…"}</option>
-        {options.map((o) => <option key={o} value={o} style={{ backgroundColor: "#0d0d0d" }}>{o}</option>)}
+        {options.map((o) => <option key={o} value={o}>{o}</option>)}
       </select>
     </div>
   );
@@ -71,9 +70,9 @@ interface AuthFormType {
 function ErrorBox({ message, email, onResend }: { message: string; email?: string; onResend?: () => void }) {
   const isUnconfirmed = message.toLowerCase().includes("not confirmed") || message.toLowerCase().includes("email");
   return (
-    <div className="p-4 bg-red-400/8 border border-red-400/20 space-y-2">
-      <div className="flex items-start gap-2 text-red-400 text-xs">
-        <AlertCircle size={14} className="shrink-0 mt-0.5" />
+    <div className="p-4 bg-red-50 border border-red-200 rounded-sm space-y-2">
+      <div className="flex items-start gap-2 text-red-700 text-xs">
+        <AlertCircle size={15} className="shrink-0 mt-0.5" />
         <span style={{ fontFamily: "'Inter', sans-serif" }}>
           {isUnconfirmed && email
             ? `Please confirm your email address before signing in. We sent a confirmation link to ${email}.`
@@ -84,7 +83,7 @@ function ErrorBox({ message, email, onResend }: { message: string; email?: strin
         <button
           type="button"
           onClick={onResend}
-          className="text-white/50 hover:text-white text-xs underline underline-offset-2 transition-colors ml-5"
+          className="text-neutral-700 hover:text-black text-xs underline underline-offset-2 transition-colors ml-5 font-semibold"
           style={{ fontFamily: "'Inter', sans-serif" }}
         >
           Resend confirmation email
@@ -180,7 +179,7 @@ function AuthForm({ mode, onSuccess, onVerificationNeeded }: {
         />
       )}
       {resent && (
-        <div className="flex items-center gap-2 text-green-400 text-xs p-3 bg-green-400/8 border border-green-400/20">
+        <div className="flex items-center gap-2 text-emerald-700 text-xs p-3 bg-emerald-50 border border-emerald-200 rounded-sm">
           <CheckCircle size={14} />
           <span style={{ fontFamily: "'Inter', sans-serif" }}>Confirmation email resent.</span>
         </div>
@@ -188,7 +187,7 @@ function AuthForm({ mode, onSuccess, onVerificationNeeded }: {
 
       <motion.button
         type="submit" disabled={loading}
-        className="w-full flex items-center justify-center gap-3 bg-white text-black text-xs font-black tracking-widest uppercase py-4 hover:bg-white/90 transition-colors disabled:opacity-50"
+        className="w-full flex items-center justify-center gap-3 bg-neutral-900 text-white text-xs font-black tracking-widest uppercase py-4 hover:bg-black transition-colors disabled:opacity-50 rounded-sm shadow-sm"
         style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
         whileHover={{ scale: loading ? 1 : 1.01 }} whileTap={{ scale: 0.98 }}
       >
@@ -198,7 +197,6 @@ function AuthForm({ mode, onSuccess, onVerificationNeeded }: {
     </form>
   );
 }
-
 
 function VerifyEmailScreen({ email, onBack }: { email: string; onBack: () => void }) {
   const [resending, setResending] = useState(false);
@@ -213,33 +211,32 @@ function VerifyEmailScreen({ email, onBack }: { email: string; onBack: () => voi
   };
 
   return (
-    <div className="min-h-screen pt-16 flex items-center justify-center px-4 py-12" style={{ backgroundColor: "#0a0a0a" }}>
+    <div className="min-h-screen pt-24 pb-16 flex items-center justify-center px-4 bg-[#fafafa]">
       <motion.div
-        className="w-full max-w-md text-center"
+        className="w-full max-w-md text-center bg-white border border-neutral-200 p-8 rounded-2xl shadow-md"
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       >
-        <div className="w-16 h-16 rounded-full border border-white/10 flex items-center justify-center mx-auto mb-6" style={{ backgroundColor: "rgba(96,200,255,0.08)" }}>
-          <Mail size={28} style={{ color: "#60c8ff" }} />
+        <div className="w-16 h-16 rounded-full border border-sky-200 flex items-center justify-center mx-auto mb-6 bg-sky-50">
+          <Mail size={28} className="text-sky-600" />
         </div>
-        <p className="text-white/30 text-xs font-bold tracking-[0.3em] uppercase mb-3" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>Check your inbox</p>
-        <h1 className="text-white font-black mb-4" style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "clamp(1.8rem, 5vw, 2.5rem)" }}>
+        <h1 className="text-neutral-900 font-black mb-4" style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "clamp(1.8rem, 5vw, 2.5rem)" }}>
           CONFIRM YOUR EMAIL
         </h1>
-        <p className="text-white/40 text-sm leading-relaxed mb-2" style={{ fontFamily: "'Inter', sans-serif" }}>
+        <p className="text-neutral-600 text-sm leading-relaxed mb-2" style={{ fontFamily: "'Inter', sans-serif" }}>
           We sent a confirmation link to
         </p>
-        <p className="text-white/80 text-sm font-semibold mb-8" style={{ fontFamily: "'Inter', sans-serif" }}>
+        <p className="text-neutral-900 text-sm font-semibold mb-6" style={{ fontFamily: "'Inter', sans-serif" }}>
           {email}
         </p>
-        <p className="text-white/30 text-xs leading-relaxed mb-8" style={{ fontFamily: "'Inter', sans-serif" }}>
+        <p className="text-neutral-500 text-xs leading-relaxed mb-8" style={{ fontFamily: "'Inter', sans-serif" }}>
           Click the link in that email to activate your account. Check your spam folder if you don't see it within a minute.
         </p>
 
         <div className="space-y-3">
           {resent ? (
-            <div className="flex items-center justify-center gap-2 text-green-400 text-xs py-3">
+            <div className="flex items-center justify-center gap-2 text-emerald-700 text-xs py-3 bg-emerald-50 border border-emerald-200 rounded-sm">
               <CheckCircle size={14} />
               <span style={{ fontFamily: "'Inter', sans-serif" }}>Confirmation email resent.</span>
             </div>
@@ -247,7 +244,7 @@ function VerifyEmailScreen({ email, onBack }: { email: string; onBack: () => voi
             <motion.button
               onClick={resend}
               disabled={resending}
-              className="w-full flex items-center justify-center gap-2 border border-white/15 text-white/50 hover:text-white hover:border-white/30 text-xs font-bold tracking-widest uppercase py-3 transition-colors disabled:opacity-40"
+              className="w-full flex items-center justify-center gap-2 border border-neutral-300 text-neutral-800 hover:border-black text-xs font-bold tracking-widest uppercase py-3 transition-colors disabled:opacity-40 rounded-sm"
               style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
               whileTap={{ scale: 0.97 }}
             >
@@ -256,7 +253,7 @@ function VerifyEmailScreen({ email, onBack }: { email: string; onBack: () => voi
           )}
           <button
             onClick={onBack}
-            className="w-full text-white/25 hover:text-white/60 text-xs font-bold uppercase tracking-wider py-2 transition-colors"
+            className="w-full text-neutral-500 hover:text-black text-xs font-bold uppercase tracking-wider py-2 transition-colors"
             style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
           >
             ← Back to sign in
@@ -272,7 +269,7 @@ export function AuthPage({ onNavigate, defaultRole = "client", defaultMode = "si
   defaultRole?: UserRole;
   defaultMode?: Mode;
 }) {
-  const [role, setRole] = useState<UserRole>(defaultRole);
+  const [role] = useState<UserRole>(defaultRole);
   const [mode, setMode] = useState<Mode>(defaultMode);
   const [done, setDone] = useState(false);
   const [verifyEmail, setVerifyEmail] = useState<string | null>(null);
@@ -306,49 +303,48 @@ export function AuthPage({ onNavigate, defaultRole = "client", defaultMode = "si
 
   if (done) {
     return (
-      <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: "#0a0a0a" }}>
-        <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="text-center">
-          <CheckCircle size={48} className="mx-auto mb-4" style={{ color: "#60c8ff" }} />
-          <p className="text-white font-black text-2xl mb-2" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
+      <div className="min-h-screen flex items-center justify-center bg-[#fafafa]">
+        <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="text-center bg-white p-10 border border-neutral-200 rounded-2xl shadow-md">
+          <CheckCircle size={48} className="mx-auto mb-4 text-emerald-600" />
+          <p className="text-neutral-900 font-black text-2xl mb-2" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
             {mode === "signup" ? "ACCOUNT CREATED" : "WELCOME BACK"}
           </p>
-          <p className="text-white/40 text-sm" style={{ fontFamily: "'Inter', sans-serif" }}>Redirecting to your dashboard…</p>
+          <p className="text-neutral-500 text-sm" style={{ fontFamily: "'Inter', sans-serif" }}>Redirecting to your dashboard…</p>
         </motion.div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen pt-16 flex items-center justify-center px-4 py-12" style={{ backgroundColor: "#0a0a0a" }}>
+    <div className="min-h-screen pt-28 pb-16 flex items-center justify-center px-4 bg-[#fafafa]">
       <motion.div
         className="w-full max-w-lg"
-        initial={{ opacity: 0, y: 40 }}
+        initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       >
         {/* Header */}
         <div className="mb-8 text-center">
-          <p className="text-white/30 text-xs font-bold tracking-[0.3em] uppercase mb-3" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>BePrompter</p>
-          <h1 className="text-white font-black leading-tight" style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "clamp(2rem, 5vw, 3rem)" }}>
+          <h1 className="text-neutral-900 font-black leading-tight" style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "clamp(2rem, 5vw, 3rem)" }}>
             {mode === "signup" ? "CREATE YOUR ACCOUNT" : "WELCOME BACK"}
           </h1>
         </div>
 
-
-
         {/* Form card */}
-        <div className="border border-white/10 p-8" style={{ backgroundColor: "rgba(255,255,255,0.02)" }}>
+        <div className="border border-neutral-200 bg-white p-8 sm:p-10 rounded-2xl shadow-sm">
           {/* Sign in / Sign up toggle */}
-          <div className="flex items-center gap-6 mb-8 pb-6 border-b border-white/8">
+          <div className="flex items-center gap-8 mb-8 pb-4 border-b border-neutral-200">
             {(["signin", "signup"] as Mode[]).map((m) => (
               <button
                 key={m}
                 onClick={() => setMode(m)}
-                className="text-xs font-black tracking-widest uppercase transition-colors"
-                style={{ fontFamily: "'Barlow Condensed', sans-serif", color: mode === m ? "#fff" : "rgba(255,255,255,0.25)" }}
+                className={`text-xs font-black tracking-widest uppercase transition-colors relative pb-2 ${
+                  mode === m ? "text-neutral-900" : "text-neutral-400 hover:text-neutral-700"
+                }`}
+                style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
               >
                 {m === "signin" ? "Sign In" : "Sign Up"}
-                {mode === m && <div className="mt-1 h-px bg-white w-full" />}
+                {mode === m && <div className="absolute bottom-[-17px] inset-x-0 h-0.5 bg-neutral-900" />}
               </button>
             ))}
           </div>
@@ -367,14 +363,14 @@ export function AuthPage({ onNavigate, defaultRole = "client", defaultMode = "si
         </div>
 
         {/* Bottom link */}
-        <p className="text-center text-white/25 text-xs mt-6" style={{ fontFamily: "'Inter', sans-serif" }}>
+        <p className="text-center text-neutral-500 text-xs mt-6" style={{ fontFamily: "'Inter', sans-serif" }}>
           {mode === "signup" ? "Already have an account? " : "No account yet? "}
-          <button onClick={() => setMode(mode === "signup" ? "signin" : "signup")} className="text-white/60 hover:text-white underline underline-offset-2 transition-colors">
+          <button onClick={() => setMode(mode === "signup" ? "signin" : "signup")} className="text-neutral-900 font-semibold underline underline-offset-2 transition-colors">
             {mode === "signup" ? "Sign in" : "Sign up"}
           </button>
         </p>
 
-        <p className="text-center text-white/15 text-xs mt-4" style={{ fontFamily: "'Inter', sans-serif" }}>
+        <p className="text-center text-neutral-400 text-xs mt-3" style={{ fontFamily: "'Inter', sans-serif" }}>
           By continuing you agree to our{" "}
           <button className="underline underline-offset-2">Privacy Policy</button> and{" "}
           <button className="underline underline-offset-2">Terms of Service</button>

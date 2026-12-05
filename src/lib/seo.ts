@@ -8,6 +8,7 @@
  */
 
 import { useEffect } from "react";
+import { getCategoryBySlug, getServiceBySlug } from "@/app/data/servicesCatalog";
 
 const SITE_NAME = "BePrompter";
 const BASE_URL = "https://beprompter.services";
@@ -67,22 +68,6 @@ export const PAGE_SEO: Record<string, PageSEO> = {
     canonical: `${BASE_URL}/industries`,
     keywords:
       "AI for real estate, AI for retail, AI for healthcare, industry AI automation, BePrompter industries",
-  },
-  insights: {
-    title: "AI Insights & Industry Reports — BePrompter",
-    description:
-      "Stay ahead of the curve with BePrompter's expert insights on AI automation, WhatsApp marketing strategies, CRM best practices, and lead generation tactics.",
-    canonical: `${BASE_URL}/insights`,
-    keywords:
-      "AI insights, WhatsApp marketing, CRM best practices, AI automation blog, lead generation tips",
-  },
-  "case-studies": {
-    title: "Case Studies | Real AI Automation Results — BePrompter",
-    description:
-      "Real results from real businesses. See how BePrompter's AI systems have transformed lead capture rates, automated sales, and streamlined operations for clients.",
-    canonical: `${BASE_URL}/case-studies`,
-    keywords:
-      "AI case studies, automation results, AI ROI, BePrompter case studies, lead capture results",
   },
   "agency-partners": {
     title: "Agency Partners | White-Label AI Automation — BePrompter",
@@ -201,7 +186,28 @@ function setLinkCanonical(href: string) {
  */
 export function useSEO(page: string) {
   useEffect(() => {
-    const seo: PageSEO = PAGE_SEO[page] ?? DEFAULT_SEO;
+    let seo: PageSEO = PAGE_SEO[page] ?? DEFAULT_SEO;
+
+    if (page.startsWith("services/")) {
+      const slug = page.slice("services/".length).replace(/\/+$/, "");
+      const cat = getCategoryBySlug(slug);
+      const sub = getServiceBySlug(slug);
+      if (sub) {
+        seo = {
+          title: `${sub.service.title} | ${sub.category.title} — ${SITE_NAME}`,
+          description: sub.service.description,
+          canonical: `${BASE_URL}/services/${sub.service.slug}`,
+          keywords: `${sub.service.title}, ${sub.category.title}, ${sub.service.techStack.join(", ")}, BePrompter`,
+        };
+      } else if (cat) {
+        seo = {
+          title: `${cat.title} Services — ${SITE_NAME}`,
+          description: cat.overviewBody,
+          canonical: `${BASE_URL}/services/${cat.slug}`,
+          keywords: `${cat.title}, ${cat.services.map((s) => s.title).join(", ")}, BePrompter`,
+        };
+      }
+    }
 
     const title = seo.title;
     const description = seo.description;

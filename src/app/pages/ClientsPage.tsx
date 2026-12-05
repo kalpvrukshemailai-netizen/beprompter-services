@@ -2,7 +2,6 @@ import { useRef } from "react";
 import { motion, useInView } from "motion/react";
 import { ArrowRight } from "lucide-react";
 
-
 function AnimReveal({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
@@ -57,18 +56,15 @@ const TESTIMONIALS = [
 
 export function ClientsPage({ onNavigate }: { onNavigate: (p: string) => void }) {
   return (
-    <div className="bg-white">
+    <div className="bg-white min-h-screen text-neutral-900">
       {/* Hero */}
-      <section className="bg-[#0a0a0a] pt-16">
-        <div className="max-w-7xl mx-auto px-6 py-20 lg:py-24">
-          <motion.div initial={{ opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9 }} className="max-w-3xl">
-            <p className="text-white/50 text-xs font-bold tracking-[0.3em] uppercase mb-6 flex items-center gap-3" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
-              <span className="w-6 h-px bg-white/50" /> Our Clients
-            </p>
-            <h1 className="text-white leading-[0.92] mb-6" style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "clamp(3rem, 7vw, 5.5rem)", fontWeight: 900 }}>
-              BRANDS WE'VE<br /><span className="text-white">HELPED GROW</span>
+      <section className="bg-white pt-24 pb-12 border-b border-neutral-100">
+        <div className="max-w-7xl mx-auto px-6 py-16 lg:py-20">
+          <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="max-w-3xl">
+            <h1 className="text-neutral-900 leading-[0.92] mb-6 font-black" style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "clamp(3rem, 7vw, 5.5rem)" }}>
+              BRANDS WE'VE<br /><span style={{ color: "#0284c7" }}>HELPED GROW</span>
             </h1>
-            <p className="text-white/60 text-lg leading-relaxed" style={{ fontFamily: "'Inter', sans-serif" }}>
+            <p className="text-neutral-600 text-lg leading-relaxed" style={{ fontFamily: "'Inter', sans-serif" }}>
               From startups to enterprises across 15+ industries — we partner with ambitious brands that want transformative results, not incremental improvements.
             </p>
           </motion.div>
@@ -76,18 +72,17 @@ export function ClientsPage({ onNavigate }: { onNavigate: (p: string) => void })
       </section>
 
       {/* Client grid */}
-      <section className="bg-white py-20">
+      <section className="bg-[#fbfbfb] py-20 border-b border-neutral-200">
         <div className="max-w-7xl mx-auto px-6">
           <AnimReveal className="mb-12">
-            <p className="text-black/50 text-xs font-bold tracking-[0.25em] uppercase mb-3" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>Trusted By</p>
             <h2 className="text-[#0a0a0a]" style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 900, lineHeight: 1 }}>OUR CLIENT ROSTER</h2>
           </AnimReveal>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-px bg-[#f0f0f0]">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-px bg-neutral-200 border border-neutral-200 rounded-xl overflow-hidden shadow-xs">
             {CLIENTS.map((client, i) => (
               <motion.div
                 key={client.name}
-                className="bg-white p-8 flex flex-col items-center group hover:bg-[#0a0a0a] transition-colors cursor-pointer"
+                className="bg-white p-8 flex flex-col items-center group hover:bg-neutral-50 transition-colors cursor-pointer"
                 initial={{ opacity: 0, scale: 0.9 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
@@ -95,15 +90,15 @@ export function ClientsPage({ onNavigate }: { onNavigate: (p: string) => void })
                 whileHover={{ scale: 1.01 }}
               >
                 <div
-                  className="w-16 h-16 rounded-xl flex items-center justify-center mb-4 text-white font-black text-lg group-hover:bg-white group-hover:text-black transition-colors"
+                  className="w-16 h-16 rounded-xl flex items-center justify-center mb-4 text-white font-black text-lg shadow-sm"
                   style={{ backgroundColor: client.color, fontFamily: "'Barlow Condensed', sans-serif" }}
                 >
                   {client.logo}
                 </div>
-                <p className="text-[#0a0a0a] group-hover:text-white font-black text-sm text-center mb-1 transition-colors" style={{ fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.05em" }}>
+                <p className="text-[#0a0a0a] font-black text-base text-center mb-1 transition-colors" style={{ fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.05em" }}>
                   {client.name}
                 </p>
-                <p className="text-[#999] group-hover:text-white/50 text-xs transition-colors" style={{ fontFamily: "'Inter', sans-serif" }}>
+                <p className="text-neutral-500 text-xs transition-colors" style={{ fontFamily: "'Inter', sans-serif" }}>
                   {client.industry}
                 </p>
               </motion.div>
@@ -113,20 +108,19 @@ export function ClientsPage({ onNavigate }: { onNavigate: (p: string) => void })
       </section>
 
       {/* Testimonials */}
-      <section className="bg-[#0a0a0a] py-20">
+      <section className="bg-white py-20">
         <div className="max-w-7xl mx-auto px-6">
           <AnimReveal className="mb-14">
-            <p className="text-white/50 text-xs font-bold tracking-[0.25em] uppercase mb-3" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>Client Voices</p>
-            <h2 className="text-white" style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "clamp(2rem, 4vw, 3.2rem)", fontWeight: 900, lineHeight: 1 }}>
+            <h2 className="text-neutral-900" style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "clamp(2rem, 4vw, 3.2rem)", fontWeight: 900, lineHeight: 1 }}>
               WHAT CLIENTS SAY<br />ABOUT US
             </h2>
           </AnimReveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {TESTIMONIALS.map((t, i) => (
               <motion.div
                 key={t.name}
-                className="bg-[#111] border border-white/10 p-8 group hover:border-white transition-colors"
+                className="bg-[#fafafa] border border-neutral-200 rounded-xl p-8 group hover:border-neutral-300 hover:shadow-sm transition-all"
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -136,19 +130,19 @@ export function ClientsPage({ onNavigate }: { onNavigate: (p: string) => void })
                 {/* Stars */}
                 <div className="flex gap-1 mb-4">
                   {Array(t.rating).fill(0).map((_, si) => (
-                    <span key={si} className="text-white text-sm">★</span>
+                    <span key={si} className="text-amber-500 text-sm">★</span>
                   ))}
                 </div>
-                <p className="text-white/70 text-base leading-relaxed mb-6 italic" style={{ fontFamily: "'Inter', sans-serif" }}>
+                <p className="text-neutral-700 text-base leading-relaxed mb-6 italic" style={{ fontFamily: "'Inter', sans-serif" }}>
                   "{t.quote}"
                 </p>
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full overflow-hidden bg-[#222] shrink-0">
+                  <div className="w-12 h-12 rounded-full overflow-hidden bg-neutral-200 shrink-0 border border-neutral-200">
                     <img src={t.img} alt={t.name} className="w-full h-full object-cover" />
                   </div>
                   <div>
-                    <p className="text-white font-black text-sm uppercase tracking-wider" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>{t.name}</p>
-                    <p className="text-white/40 text-xs" style={{ fontFamily: "'Inter', sans-serif" }}>{t.role}</p>
+                    <p className="text-neutral-900 font-black text-sm uppercase tracking-wider" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>{t.name}</p>
+                    <p className="text-neutral-500 text-xs" style={{ fontFamily: "'Inter', sans-serif" }}>{t.role}</p>
                   </div>
                 </div>
               </motion.div>
@@ -158,13 +152,13 @@ export function ClientsPage({ onNavigate }: { onNavigate: (p: string) => void })
       </section>
 
       {/* Stats */}
-      <section className="bg-black py-16">
+      <section className="bg-neutral-50 border-t border-neutral-200 py-16">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
             {[["200+", "Clients Served"], ["98%", "Retention Rate"], ["15+", "Industries"], ["$50M+", "Revenue Generated"]].map(([v, l]) => (
               <AnimReveal key={l}>
-                <p className="text-white font-black leading-none mb-2" style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "3rem" }}>{v}</p>
-                <p className="text-white/70 text-xs uppercase tracking-widest" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>{l}</p>
+                <p className="text-neutral-900 font-black leading-none mb-2" style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "3rem" }}>{v}</p>
+                <p className="text-neutral-500 text-xs uppercase tracking-widest font-semibold" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>{l}</p>
               </AnimReveal>
             ))}
           </div>

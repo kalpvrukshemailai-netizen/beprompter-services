@@ -8,6 +8,7 @@ import { HomePage } from "@/app/pages/HomePage";
 import { RealEstateIndustryPage } from "@/app/pages/RealEstateIndustryPage";
 import { AboutPage } from "@/app/pages/AboutPage";
 import { ServicesPage } from "@/app/pages/ServicesPage";
+import { ServiceDetailPage } from "@/app/pages/ServiceDetailPage";
 import { ContactPage } from "@/app/pages/ContactPage";
 import { AuthPage } from "@/app/pages/AuthPage";
 import { ClientDashboard } from "@/app/pages/ClientDashboard";
@@ -15,8 +16,6 @@ import { DeveloperDashboard } from "@/app/pages/DeveloperDashboard";
 import { SalesDashboard } from "@/app/pages/SalesDashboard";
 import { AdminDashboard } from "@/app/pages/AdminDashboard";
 import { IndustriesPage } from "@/app/pages/IndustriesPage";
-import { InsightsPage } from "@/app/pages/InsightsPage";
-import { CaseStudiesPage } from "@/app/pages/CaseStudiesPage";
 import { AgencyPartnersPage } from "@/app/pages/AgencyPartnersPage";
 import { TrustPage } from "@/app/pages/TrustPage";
 import { PrivacyPolicyPage } from "@/app/pages/PrivacyPolicyPage";
@@ -30,16 +29,15 @@ import { GrievancePage } from "@/app/pages/GrievancePage";
 import { IntellectualPropertyPage } from "@/app/pages/IntellectualPropertyPage";
 import { LetsTalkPage } from "@/app/pages/LetsTalkPage";
 import { SitemapPage } from "@/app/pages/SitemapPage";
-import { PricingPage } from "@/app/pages/PricingPage";
 import { supabase, resolveUserRole, isAdminEmail, UserRole } from "@/lib/supabase";
 import type { User } from "@supabase/supabase-js";
 import { useSEO } from "@/lib/seo";
 import { StructuredData } from "@/app/components/StructuredData";
 
 type Page =
-  | "home" | "about" | "services" | "pricing"
+  | "home" | "about" | "services" | `services/${string}`
   | "contact" | "real-estate"
-  | "industries" | "insights" | "case-studies" | "agency-partners" | "trust" | "privacy-policy" | "lets-talk"
+  | "industries" | "agency-partners" | "trust" | "privacy-policy" | "lets-talk"
   | "terms" | "refund-policy" | "cookie-policy" | "acceptable-use" | "ai-disclaimer" | "security" | "grievance" | "intellectual-property"
   | "sitemap"
   | "auth" | "client-dashboard" | "developer-dashboard" | "sales-dashboard" | "admin-dashboard";
@@ -61,11 +59,23 @@ export default function App() {
   const [scrollToDetail, setScrollToDetail] = useState(false);
   const [user, setUser] = useState<User | null>(null);
   const [profileRole, setProfileRole] = useState<string | null>(null);
+  const [navTint, setNavTint] = useState<string | null>(null);
 
   // Sync page state with current route
   useEffect(() => {
     let path = location.pathname.replace(/^\//, "");
     if (!path) path = "home";
+    if (
+      path === "pricing" ||
+      path === "insights" ||
+      path === "case-studies" ||
+      path.startsWith("pricing") ||
+      path.startsWith("insights") ||
+      path.startsWith("case-studies")
+    ) {
+      routeNavigate("/", { replace: true });
+      return;
+    }
     setPage(path as Page);
   }, [location.pathname]);
 
@@ -147,9 +157,6 @@ export default function App() {
     } else if (p === "industries") {
       setSelectedIndustry(null);
       routeNavigate("/industries");
-    } else if (p === "pricing") {
-      routeNavigate("/pricing");
-      window.scrollTo({ top: 0, behavior: "smooth" });
     } else if (p.startsWith("home:")) {
       routeNavigate("/");
       setTimeout(() => {
@@ -184,39 +191,40 @@ export default function App() {
       if (dp === "sales-dashboard") return <SalesDashboard onNavigate={navigate} />;
       return <ClientDashboard onNavigate={navigate} />;
     }
+    if (page.startsWith("services/")) {
+      const slug = page.slice("services/".length).replace(/\/+$/, "");
+      return <ServiceDetailPage slug={slug} onNavigate={navigate} />;
+    }
     switch (page) {
-      case "home":             return <HomePage onNavigate={navigate} />;
-      case "real-estate":      return <RealEstateIndustryPage onNavigate={navigate} />;
-      case "about":            return <AboutPage onNavigate={navigate} />;
-      case "services":         return <ServicesPage onNavigate={navigate} initialServiceIndex={serviceIndex} scrollToDetail={scrollToDetail} />;
-      case "pricing":          return <PricingPage onNavigate={navigate} />;
-      case "contact":          return <ContactPage />;
-      case "industries":       return <IndustriesPage onNavigate={navigate} initialIndustry={selectedIndustry || undefined} />;
-      case "insights":         return <InsightsPage onNavigate={navigate} />;
-      case "case-studies":     return <CaseStudiesPage onNavigate={navigate} />;
-      case "agency-partners":  return <AgencyPartnersPage onNavigate={navigate} />;
-      case "trust":            return <TrustPage onNavigate={navigate} />;
-      case "privacy-policy":   return <PrivacyPolicyPage />;
-      case "terms":            return <TermsPage />;
-      case "refund-policy":    return <RefundPolicyPage />;
-      case "cookie-policy":    return <CookiePolicyPage />;
-      case "acceptable-use":   return <AcceptableUsePage />;
-      case "ai-disclaimer":    return <AIDisclaimerPage />;
-      case "security":         return <SecurityPage />;
-      case "grievance":        return <GrievancePage />;
+      case "home": return <HomePage onNavigate={navigate} />;
+      case "real-estate": return <RealEstateIndustryPage onNavigate={navigate} />;
+      case "about": return <AboutPage onNavigate={navigate} />;
+      case "services": return <ServicesPage onNavigate={navigate} initialServiceIndex={serviceIndex} scrollToDetail={scrollToDetail} onNavTintChange={setNavTint} />;
+      case "contact": return <ContactPage />;
+      case "industries": return <IndustriesPage onNavigate={navigate} initialIndustry={selectedIndustry || undefined} />;
+      case "agency-partners": return <AgencyPartnersPage onNavigate={navigate} />;
+      case "trust": return <TrustPage onNavigate={navigate} />;
+      case "privacy-policy": return <PrivacyPolicyPage />;
+      case "terms": return <TermsPage />;
+      case "refund-policy": return <RefundPolicyPage />;
+      case "cookie-policy": return <CookiePolicyPage />;
+      case "acceptable-use": return <AcceptableUsePage />;
+      case "ai-disclaimer": return <AIDisclaimerPage />;
+      case "security": return <SecurityPage />;
+      case "grievance": return <GrievancePage />;
       case "intellectual-property": return <IntellectualPropertyPage />;
-      case "lets-talk":        return <LetsTalkPage />;
-      case "sitemap":          return <SitemapPage onNavigate={navigate} />;
-      case "auth":             return <AuthPage onNavigate={navigate} />;
+      case "lets-talk": return <LetsTalkPage />;
+      case "sitemap": return <SitemapPage onNavigate={navigate} />;
+      case "auth": return <AuthPage onNavigate={navigate} />;
       case "client-dashboard": {
         const role = resolveUserRole(user?.email, profileRole, user?.user_metadata?.role);
         if (role === "admin" || isAdminEmail(user?.email)) return <AdminDashboard onNavigate={navigate} />;
         return <ClientDashboard onNavigate={navigate} />;
       }
-      case "developer-dashboard":return <DeveloperDashboard onNavigate={navigate} />;
-      case "sales-dashboard":  return <SalesDashboard onNavigate={navigate} />;
-      case "admin-dashboard":  return <AdminDashboard onNavigate={navigate} />;
-      default:                 return <HomePage onNavigate={navigate} />;
+      case "developer-dashboard": return <DeveloperDashboard onNavigate={navigate} />;
+      case "sales-dashboard": return <SalesDashboard onNavigate={navigate} />;
+      case "admin-dashboard": return <AdminDashboard onNavigate={navigate} />;
+      default: return <HomePage onNavigate={navigate} />;
     }
   };
 
@@ -225,7 +233,7 @@ export default function App() {
       {/* ── JSON-LD Structured Data (injected into <head> via dangerouslySetInnerHTML) ── */}
       <StructuredData page={page} />
 
-      {!isDashboard && <Nav currentPage={page} onNavigate={navigate} user={user} userRole={profileRole} />}
+      {!isDashboard && <Nav currentPage={page} onNavigate={navigate} user={user} userRole={profileRole} navTint={navTint} />}
 
       <AnimatePresence mode="wait">
         <motion.main
