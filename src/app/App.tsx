@@ -9,6 +9,7 @@ import { RealEstateIndustryPage } from "@/app/pages/RealEstateIndustryPage";
 import { AboutPage } from "@/app/pages/AboutPage";
 import { ServicesPage } from "@/app/pages/ServicesPage";
 import { ServiceDetailPage } from "@/app/pages/ServiceDetailPage";
+import { PortfolioPage } from "@/app/pages/PortfolioPage";
 import { ContactPage } from "@/app/pages/ContactPage";
 import { AuthPage } from "@/app/pages/AuthPage";
 import { ClientDashboard } from "@/app/pages/ClientDashboard";
@@ -36,6 +37,7 @@ import { StructuredData } from "@/app/components/StructuredData";
 
 type Page =
   | "home" | "about" | "services" | `services/${string}`
+  | "portfolio" | `portfolio/${string}`
   | "contact" | "real-estate"
   | "industries" | "agency-partners" | "trust" | "privacy-policy" | "lets-talk"
   | "terms" | "refund-policy" | "cookie-policy" | "acceptable-use" | "ai-disclaimer" | "security" | "grievance" | "intellectual-property"
@@ -68,12 +70,23 @@ export default function App() {
     if (
       path === "pricing" ||
       path === "insights" ||
-      path === "case-studies" ||
       path.startsWith("pricing") ||
-      path.startsWith("insights") ||
-      path.startsWith("case-studies")
+      path.startsWith("insights")
     ) {
       routeNavigate("/", { replace: true });
+      return;
+    }
+    if (path === "case-studies" || path.startsWith("case-studies/")) {
+      routeNavigate("/portfolio", { replace: true });
+      return;
+    }
+    if (path === "work") {
+      routeNavigate("/portfolio", { replace: true });
+      return;
+    }
+    if (path.startsWith("work/")) {
+      const workSlug = path.slice("work/".length).replace(/\/+$/, "");
+      routeNavigate(workSlug ? `/portfolio/${workSlug}` : "/portfolio", { replace: true });
       return;
     }
     setPage(path as Page);
@@ -165,6 +178,9 @@ export default function App() {
           element.scrollIntoView({ behavior: "smooth" });
         }
       }, 100);
+    } else if (p === "case-studies" || p.startsWith("case-studies/")) {
+      routeNavigate("/portfolio");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     } else {
       if (p === "services") setScrollToDetail(false);
       routeNavigate(p === "home" ? "/" : `/${p}`);
@@ -194,6 +210,12 @@ export default function App() {
     if (page.startsWith("services/")) {
       const slug = page.slice("services/".length).replace(/\/+$/, "");
       return <ServiceDetailPage slug={slug} onNavigate={navigate} />;
+    }
+    if (page === "portfolio" || page.startsWith("portfolio/")) {
+      const slug = page.startsWith("portfolio/")
+        ? page.slice("portfolio/".length).replace(/\/+$/, "")
+        : null;
+      return <PortfolioPage initialSlug={slug} onNavigate={navigate} />;
     }
     switch (page) {
       case "home": return <HomePage onNavigate={navigate} />;

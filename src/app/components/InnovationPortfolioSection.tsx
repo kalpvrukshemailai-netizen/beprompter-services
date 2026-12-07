@@ -13,21 +13,19 @@ import {
   ChevronLeft,
   ChevronRight,
   ArrowUpRight,
-  CheckCircle2,
-  ShieldCheck,
-  TrendingUp,
-  Layers,
-  Cpu,
-  Plane,
-  Truck,
-  Hotel,
-  UtensilsCrossed,
   Sparkles,
-  ExternalLink
+  Layers,
+  Globe,
+  Building2,
+  HeartPulse,
+  Cpu,
+  Smartphone,
+  Share2
 } from "lucide-react";
 
 export interface PortfolioProject {
   id: string;
+  slug: string;
   tabLabel: string;
   clientName: string;
   logoBadge: string;
@@ -37,231 +35,202 @@ export interface PortfolioProject {
   textColor: string;
   subtextColor: string;
   badgeBg: string;
+  categoryLabel: string;
+  domain: string;
   summary: string;
+  previewImage: string;
+  previewAlt: string;
   metrics: {
     stat?: string;
     label: string;
     icon?: React.ComponentType<{ size?: number; className?: string }>;
   }[];
-  visualType: "phone" | "plane" | "hotel" | "logistics" | "iot";
-  phoneMockup?: {
-    appName: string;
-    screenTitle: string;
-    screenSubtitle: string;
-    activeMetric: string;
-    cardItems: string[];
-    tag?: string;
-  };
 }
 
 const PROJECTS: PortfolioProject[] = [
   {
-    id: "americana",
-    tabLabel: "Americana Group",
-    clientName: "Americana Group",
-    logoBadge: "Americana",
-    logoBadgeBg: "#dc2626",
-    logoBadgeColor: "#ffffff",
-    bgColor: "#ffffff",
-    textColor: "#111827",
-    subtextColor: "#4b5563",
-    badgeBg: "rgba(0, 0, 0, 0.06)",
-    summary: "Engineered a predictive logistics intelligence core for the QSR giant.",
+    id: "veer-elegance",
+    slug: "veer-elegance",
+    tabLabel: "Veer Elegance",
+    clientName: "Veer Elegance",
+    logoBadge: "VEER",
+    logoBadgeBg: "#4d2813",
+    logoBadgeColor: "#fbf5ef",
+    bgColor: "#fbf5ef",
+    textColor: "#211a16",
+    subtextColor: "#5c4a3e",
+    badgeBg: "rgba(113, 60, 27, 0.10)",
+    categoryLabel: "E-Commerce Experience",
+    domain: "veerelegance.com",
+    summary:
+      "A modern jewellery storefront designed around everyday elegance, collection discovery, and a refined mobile shopping experience.",
+    previewImage: "/assets/veer-home-desktop.webp",
+    previewAlt: "Veer Elegance desktop storefront preview",
     metrics: [
-      { stat: "100%", label: "increase in dispatch automation" },
-      { stat: "4X", label: "improvement in operational standards" }
-    ],
-    visualType: "logistics",
-    phoneMockup: {
-      appName: "Americana Logistics",
-      screenTitle: "Order #8491 Dispatched",
-      screenSubtitle: "KFC & Pizza Hut Hubs • 142 Kitchens Active",
-      activeMetric: "14 Min Avg Fleet Delivery",
-      cardItems: ["AI Predictive Route Dispatched", "Live Cold-Chain Temperature 4°C", "Dynamic Hub Rebalancing Active"],
-      tag: "REAL-TIME DISPATCH"
-    }
+      { label: "Custom online jewellery storefront & checkout", icon: Globe },
+      { label: "Fast mobile collections & product discovery", icon: Smartphone }
+    ]
   },
   {
-    id: "flynas",
-    tabLabel: "Flynas",
-    clientName: "Flynas",
-    logoBadge: "flynas",
-    logoBadgeBg: "#0d9488",
-    logoBadgeColor: "#ffffff",
-    bgColor: "#cbf2eb",
-    textColor: "#083344",
-    subtextColor: "#164e63",
-    badgeBg: "rgba(8, 51, 68, 0.08)",
-    summary: "Re-engineered the digital passenger journey with an AI-native mobile ecosystem to recover market edge.",
+    id: "kvatam",
+    slug: "kvatam",
+    tabLabel: "Kvatam & Co",
+    clientName: "Kvatam & Co",
+    logoBadge: "KVATAM",
+    logoBadgeBg: "#d4af7a",
+    logoBadgeColor: "#0c1424",
+    bgColor: "#0c1424",
+    textColor: "#f8fafc",
+    subtextColor: "rgba(226, 232, 240, 0.82)",
+    badgeBg: "rgba(212, 175, 122, 0.20)",
+    categoryLabel: "Diamond Trade Experience",
+    domain: "kvatam.vercel.app",
+    summary:
+      "A focused digital presence for rough and polished diamond trading, unifying the showroom, stone specifications, and trade enquiries.",
+    previewImage: "/assets/kvatam-home-desktop.webp",
+    previewAlt: "Kvatam & Co diamond showroom desktop preview",
     metrics: [
-      { label: "AI-driven booking & smart itinerary management", icon: Sparkles },
-      { label: "Seamless UX restoring digital competitiveness", icon: TrendingUp }
-    ],
-    visualType: "plane",
-    phoneMockup: {
-      appName: "flynas Flight Suite",
-      screenTitle: "Boarding Flight XY-204",
-      screenSubtitle: "Riyadh (RUH) ✈ Dubai (DXB) • Gate 14B",
-      activeMetric: "Seat 4A • Priority Boarding",
-      cardItems: ["Digital Biometric Pass Issued", "Smart Baggage Tracking: On Aircraft", "In-flight Meal AI Selected"],
-      tag: "AI PASSENGER UX"
-    }
+      { label: "Rough & polished diamond showroom showcase", icon: Sparkles },
+      { label: "Direct stone inspection & trade enquiry flow", icon: Layers }
+    ]
   },
   {
-    id: "empire-hotels",
-    tabLabel: "Empire Hotels",
-    clientName: "Empire Hotels",
-    logoBadge: "Empire",
-    logoBadgeBg: "#171717",
-    logoBadgeColor: "#facc15",
-    bgColor: "#facc15",
-    textColor: "#000000",
-    subtextColor: "rgba(0, 0, 0, 0.75)",
-    badgeBg: "rgba(0, 0, 0, 0.08)",
-    summary: "Developed a blockchain-powered hospitality platform to enable transparent, verified, and intermediary-free hotel bookings.",
-    metrics: [
-      { label: "Blockchain-secured reservation management", icon: ShieldCheck },
-      { label: "Reduced dependency on third-party booking channels", icon: TrendingUp }
-    ],
-    visualType: "hotel",
-    phoneMockup: {
-      appName: "Empire VIP Concierge",
-      screenTitle: "Suite 1402 Reserved",
-      screenSubtitle: "Encrypted Ledger Key: Confirmed",
-      activeMetric: "$240 Saved vs OTAs",
-      cardItems: ["Touchless Smart Check-in", "Dining Credit: $150 USD", "Private Spa Reserved 4:00 PM"],
-      tag: "BLOCKCHAIN RESERVATIONS"
-    }
-  },
-  {
-    id: "sonny",
-    tabLabel: "Sonny's Enterprises",
-    clientName: "Sonny's Enterprises",
-    logoBadge: "SONNY'S",
-    logoBadgeBg: "#1e3a8a",
-    logoBadgeColor: "#60a5fa",
-    bgColor: "#2563eb",
-    textColor: "#ffffff",
-    subtextColor: "rgba(255, 255, 255, 0.8)",
-    badgeBg: "rgba(255, 255, 255, 0.15)",
-    summary: "Architected an IoT telemetry cloud platform connecting 10,000+ commercial automated wash locations in real-time.",
-    metrics: [
-      { stat: "99.99%", label: "Telemetry Uptime Across Distributed Sensors" },
-      { stat: "<200ms", label: "Sensor-to-Cloud Command Response" }
-    ],
-    visualType: "iot",
-    phoneMockup: {
-      appName: "Sonny's IoT Core",
-      screenTitle: "Tunnel #4 Telemetry Active",
-      screenSubtitle: "Water Recycling Efficiency: 94.8%",
-      activeMetric: "12,400 Washes Today",
-      cardItems: ["Predictive Motor Maintenance OK", "Chemical Dosing Calibrated", "Zero Pressure Drop Detected"],
-      tag: "INDUSTRIAL IOT"
-    }
-  },
-  {
-    id: "kfc",
-    tabLabel: "KFC",
-    clientName: "KFC Global",
-    logoBadge: "KFC",
+    id: "up-away",
+    slug: "up-away",
+    tabLabel: "Up& Away",
+    clientName: "Up& Away",
+    logoBadge: "UP&AWAY",
     logoBadgeBg: "#be123c",
     logoBadgeColor: "#ffffff",
-    bgColor: "#e11d48",
-    textColor: "#ffffff",
-    subtextColor: "rgba(255, 255, 255, 0.85)",
-    badgeBg: "rgba(255, 255, 255, 0.15)",
-    summary: "Designed and rolled out next-gen self-ordering kiosks and real-time kitchen display orchestration for 2,400+ locations.",
+    bgColor: "#fff1f2",
+    textColor: "#4c0519",
+    subtextColor: "#881337",
+    badgeBg: "rgba(190, 18, 60, 0.12)",
+    categoryLabel: "Celebration E-Commerce",
+    domain: "balloon.beprompter.services",
+    summary:
+      "A playful luxury storefront for curated balloon bouquets, occasion collections, custom bouquet building, and celebration enquiries.",
+    previewImage: "/assets/upaway-home-desktop.webp",
+    previewAlt: "Up& Away celebration storefront preview",
     metrics: [
-      { stat: "+28%", label: "Average Order Value via AI Recommendations" },
-      { stat: "3.2M", label: "Peak Daily Transactions Processed" }
-    ],
-    visualType: "phone",
-    phoneMockup: {
-      appName: "KFC Express Kiosk",
-      screenTitle: "Zinger Box Meal Added",
-      screenSubtitle: "Smart Upsell: Peri-Peri Fries & Krusher",
-      activeMetric: "38s Total Checkout Time",
-      cardItems: ["Kitchen Display Orchestrated", "Contactless NFC Payment", "Loyalty Points Multiplied 2X"],
-      tag: "DIGITAL QSR"
-    }
+      { label: "Curated bouquet collections & occasion filtering", icon: Sparkles },
+      { label: "Custom celebration builder & order enquiries", icon: Globe }
+    ]
   },
   {
-    id: "diabeticu",
-    tabLabel: "DiabeticU",
-    clientName: "DiabeticU",
-    logoBadge: "DiabeticU",
-    logoBadgeBg: "#ffffff",
-    logoBadgeColor: "#4338ca",
-    bgColor: "#4338ca",
-    textColor: "#ffffff",
-    subtextColor: "rgba(255, 255, 255, 0.8)",
-    badgeBg: "rgba(255, 255, 255, 0.15)",
-    summary: "Modernized a diabetes management platform with secure cloud infrastructure and compliance-ready operations, connecting customers, doctors, and medical providers in a single ecosystem.",
+    id: "hsk-builders",
+    slug: "hsk-builders",
+    tabLabel: "HSK Builders",
+    clientName: "HSK Builders",
+    logoBadge: "HSK",
+    logoBadgeBg: "#f59e0b",
+    logoBadgeColor: "#111827",
+    bgColor: "#171717",
+    textColor: "#fafafa",
+    subtextColor: "rgba(212, 212, 216, 0.85)",
+    badgeBg: "rgba(255, 255, 255, 0.14)",
+    categoryLabel: "Architectural Real Estate",
+    domain: "hsk.beprompter.services",
+    summary:
+      "A restrained digital residence showcase for HSK Builder Group in Ahmedabad, pairing architectural precision and RERA property comparison.",
+    previewImage: "/assets/hsk-home-desktop.webp",
+    previewAlt: "HSK Builders architectural residence preview",
     metrics: [
-      { stat: "30%", label: "reduction in infrastructure costs" },
-      { stat: "30-min", label: "environment provisioning with integrated storage" }
-    ],
-    visualType: "phone",
-    phoneMockup: {
-      appName: "DiabeticU Care",
-      screenTitle: "Daily Glucose Log",
-      screenSubtitle: "Real-time CGM Sync: Normal (108 mg/dL)",
-      activeMetric: "99.4% Health Score",
-      cardItems: ["Insulin Dosage Auto-logged", "Dietary Intake Analysis", "Specialist Connected"],
-      tag: "HEALTH CLOUD"
-    }
+      { label: "Interactive RERA project comparison matrix", icon: Building2 },
+      { label: "Private client architectural consultation flow", icon: Layers }
+    ]
   },
   {
-    id: "honda",
-    tabLabel: "Honda",
-    clientName: "Honda",
-    logoBadge: "HONDA",
-    logoBadgeBg: "#dc2626",
+    id: "aaroh",
+    slug: "aaroh",
+    tabLabel: "Aaroh",
+    clientName: "Aaroh",
+    logoBadge: "AAROH",
+    logoBadgeBg: "#ea580c",
     logoBadgeColor: "#ffffff",
-    bgColor: "#18181b",
-    textColor: "#ffffff",
-    subtextColor: "rgba(255, 255, 255, 0.7)",
-    badgeBg: "rgba(255, 255, 255, 0.12)",
-    summary: "Built a unified mobility engagement platform connecting customers, dealers, retailers, and employees in a single high-availability ecosystem.",
+    bgColor: "#ffedd5",
+    textColor: "#431407",
+    subtextColor: "#7c2d12",
+    badgeBg: "rgba(234, 88, 12, 0.14)",
+    categoryLabel: "Connected Hardware & D2C",
+    domain: "aarohs.com",
+    summary:
+      "A warm, tactile launch experience for Aaroh One — an ultrasonic home height-tracking device with 0.1 cm precision and OLED clarity.",
+    previewImage: "/assets/aaroh-home-desktop.webp",
+    previewAlt: "Aaroh One hardware product launch preview",
     metrics: [
-      { label: "Various stakeholder groups connected through one platform", icon: Layers },
-      { label: "Centralized engagement and service management", icon: Cpu }
-    ],
-    visualType: "phone",
-    phoneMockup: {
-      appName: "Honda Connect",
-      screenTitle: "Smart Fleet Telematics",
-      screenSubtitle: "Live Vehicle Diagnostics: 100% Operational",
-      activeMetric: "1.4M+ Connected Drivers",
-      cardItems: ["Scheduled Service Express", "EV Charging Station Map", "Digital Key Authenticated"],
-      tag: "SMART MOBILITY"
-    }
+      { stat: "0.1 cm", label: "Ultrasonic hardware measurement precision" },
+      { label: "Interactive CAD explorer & direct D2C launch", icon: Cpu }
+    ]
   },
   {
-    id: "ikea",
-    tabLabel: "IKEA",
-    clientName: "IKEA",
-    logoBadge: "IKEA",
-    logoBadgeBg: "#facc15",
-    logoBadgeColor: "#0038cc",
-    bgColor: "#1d4ed8",
-    textColor: "#ffffff",
-    subtextColor: "rgba(255, 255, 255, 0.8)",
-    badgeBg: "rgba(255, 255, 255, 0.18)",
-    summary: "Engineered next-gen 3D spatial commerce and AR furniture visualization for 20M+ global app sessions with sub-second asset streaming.",
+    id: "advait-clinic",
+    slug: "advait-clinic",
+    tabLabel: "Advait Clinic",
+    clientName: "Advait Clinic",
+    logoBadge: "ADVAIT",
+    logoBadgeBg: "#047857",
+    logoBadgeColor: "#ecfdf5",
+    bgColor: "#ecfdf5",
+    textColor: "#064e3b",
+    subtextColor: "#047857",
+    badgeBg: "rgba(4, 120, 87, 0.12)",
+    categoryLabel: "Holistic Healthcare",
+    domain: "the-advait-clinico.netlify.app",
+    summary:
+      "A serene digital wellness presence integrating bilingual Ayurvedic storytelling, treatment discovery, and instant WhatsApp & clinic booking.",
+    previewImage: "/assets/advait-home-desktop.webp",
+    previewAlt: "Advait Clinic healthcare platform preview",
     metrics: [
-      { stat: "+38%", label: "Increase in AR Checkout Conversion" },
-      { stat: "4.8★", label: "Global App Store rating with 1M+ reviews" }
-    ],
-    visualType: "phone",
-    phoneMockup: {
-      appName: "IKEA Studio 3D",
-      screenTitle: "Living Room AR Scan",
-      screenSubtitle: "KIVIK Sofa (Anthracite) Placed",
-      activeMetric: "100% Scale Accuracy",
-      cardItems: ["Spatial Dimensions Validated", "In-Stock Nearby Store", "Direct 1-Click Checkout"],
-      tag: "SPATIAL AR COMMERCE"
-    }
+      { stat: "5,000+", label: "Patients treated via integrated clinic workflows" },
+      { label: "Bilingual EN/HI care & instant WhatsApp booking", icon: HeartPulse }
+    ]
+  },
+  {
+    id: "beprompter-ai",
+    slug: "beprompter-ai",
+    tabLabel: "BePrompter AI",
+    clientName: "BePrompter AI",
+    logoBadge: "BE AI",
+    logoBadgeBg: "#ffffff",
+    logoBadgeColor: "#0b5cff",
+    bgColor: "#0b5cff",
+    textColor: "#ffffff",
+    subtextColor: "rgba(239, 246, 255, 0.88)",
+    badgeBg: "rgba(255, 255, 255, 0.18)",
+    categoryLabel: "AI Creator Platform",
+    domain: "beprompter.in",
+    summary:
+      "An integrated AI workspace combining multi-model prompt orchestration, persistent Project Brain memory, BE-Coin economy, and creator publishing.",
+    previewImage: "/assets/beprompter-feed-desktop.webp",
+    previewAlt: "BePrompter AI creator platform preview",
+    metrics: [
+      { label: "Fusion multi-model AI workspace & studio", icon: Cpu },
+      { label: "Project Brain persistent memory & BE-Coin system", icon: Sparkles }
+    ]
+  },
+  {
+    id: "social-media-management",
+    slug: "social-media-management",
+    tabLabel: "Social Media",
+    clientName: "Social Growth",
+    logoBadge: "4 BRANDS",
+    logoBadgeBg: "#f5f5f4",
+    logoBadgeColor: "#171717",
+    bgColor: "#1c1917",
+    textColor: "#fafaf9",
+    subtextColor: "rgba(231, 229, 228, 0.82)",
+    badgeBg: "rgba(255, 255, 255, 0.14)",
+    categoryLabel: "Creative & Social Direction",
+    domain: "4 managed Instagram accounts",
+    summary:
+      "Content strategy, reel production, and cohesive visual grids across Veer Elegance, Veer Arts, Maruti Super Store, and Kvatam & Co.",
+    previewImage: "/assets/social-veer-elegance-grid.webp",
+    previewAlt: "Managed Instagram brand grids preview",
+    metrics: [
+      { stat: "4", label: "Distinct brand identities & visual grids" },
+      { label: "Editorial campaigns, bilingual flyers & reels", icon: Share2 }
+    ]
   }
 ];
 
@@ -482,7 +451,7 @@ export function InnovationPortfolioSection({ onNavigate }: { onNavigate: (page: 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-8 shrink-0">
               <button
                 onClick={() => {
-                  onNavigate("case-studies");
+                  onNavigate("portfolio");
                   window.scrollTo({ top: 0, behavior: "smooth" });
                 }}
                 className="inline-flex items-center gap-3 bg-white text-black hover:bg-neutral-100 text-sm font-semibold px-7 py-3 rounded-full shadow-lg transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
@@ -558,11 +527,11 @@ function ScrollDeckCard({
     <motion.div
       role="button"
       tabIndex={isInteractive ? 0 : -1}
-      aria-label={isCenter ? `Open ${project.clientName} case study` : `Focus ${project.clientName}`}
+      aria-label={isCenter ? `Open ${project.clientName} project` : `Focus ${project.clientName}`}
       onClick={() => {
         if (!isInteractive) return;
         if (isCenter) {
-          onNavigate("case-studies");
+          onNavigate(`portfolio/${project.slug}`);
           window.scrollTo({ top: 0, behavior: "smooth" });
         } else {
           onSelectIndex(Math.max(0, Math.min(total - 1, index)));
@@ -572,7 +541,7 @@ function ScrollDeckCard({
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           if (isCenter) {
-            onNavigate("case-studies");
+            onNavigate(`portfolio/${project.slug}`);
             window.scrollTo({ top: 0, behavior: "smooth" });
           } else {
             onSelectIndex(index);
@@ -647,31 +616,31 @@ function FannedCardContent({
         <button
           onClick={(e) => {
             e.stopPropagation();
-            onNavigate("case-studies");
+            onNavigate(`portfolio/${project.slug}`);
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 motion-safe:transition-transform motion-safe:hover:scale-105 motion-safe:active:scale-95 motion-reduce:transform-none cursor-pointer shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900"
           style={{ backgroundColor: project.badgeBg }}
-          title={`View ${project.clientName} Case Study`}
+          title={`Open ${project.clientName} Showcase`}
         >
-          <span>View case study</span>
+          <span>View project</span>
           <ArrowUpRight size={13} />
         </button>
       </div>
 
       {/* Summary Narrative */}
-      <div className="relative z-10 mb-5">
+      <div className="relative z-10 mb-3.5">
         <p
-          className="text-sm sm:text-base font-medium leading-relaxed font-sans"
+          className="text-sm sm:text-base font-medium leading-relaxed font-sans line-clamp-3"
           style={{ color: project.subtextColor }}
         >
           {project.summary}
         </p>
       </div>
 
-      {/* Key Metrics / Features Grid */}
+      {/* Key Highlights / Metrics Grid */}
       <div
-        className="relative z-10 grid grid-cols-2 gap-4 mb-5 pt-4 border-t"
+        className="relative z-10 grid grid-cols-2 gap-4 mb-4 pt-3.5 border-t"
         style={{ borderColor: project.badgeBg }}
       >
         {project.metrics.map((m, i) => {
@@ -704,75 +673,31 @@ function FannedCardContent({
         })}
       </div>
 
-      {/* Visual Component: Phone Frame or Dynamic Illustration */}
-      <div className="relative z-10 mt-auto pt-2 flex justify-center">
-        {project.visualType === "plane" ? (
-          /* Flynas Ascending Plane Visual */
-          <div className="w-full relative h-[175px] rounded-2xl overflow-hidden flex flex-col justify-end items-center bg-white/40 border border-white/60 p-4 shadow-inner">
-            <div className="absolute top-3 left-4 text-xs font-semibold text-cyan-950 bg-white/80 px-2.5 py-0.5 rounded-full">
-              Live fleet operations
+      {/* Real Portfolio Showcase Frame */}
+      <div className="relative z-10 mt-auto pt-2">
+        <div className="w-full rounded-t-2xl overflow-hidden border border-black/15 bg-neutral-950 shadow-2xl">
+          <div className="flex items-center justify-between px-3 py-1.5 bg-neutral-900/95 border-b border-white/10">
+            <div className="flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-white/30" />
+              <span className="w-2 h-2 rounded-full bg-white/20" />
+              <span className="w-2 h-2 rounded-full bg-white/15" />
+              <span className="ml-2 text-[10px] font-mono text-neutral-300 truncate max-w-[165px]">
+                {project.domain}
+              </span>
             </div>
-
-            {/* Airplane Graphic Illustration */}
-            <motion.div
-              initial={{ x: -30, y: 20 }}
-              animate={{ x: [0, 6, 0], y: [0, -6, 0] }}
-              transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
-              className="relative flex items-center justify-center"
-            >
-              <Plane size={68} className="text-cyan-900 drop-shadow-lg transform -rotate-12" />
-            </motion.div>
-
-            {/* Flight telemetry bar */}
-            <div className="w-full bg-white/95 rounded-xl p-2.5 flex items-center justify-between text-xs text-neutral-800 shadow-xs mt-1">
-              <span className="font-semibold">RUH ✈ DXB</span>
-              <span className="text-teal-700 font-semibold">On schedule • 99.8% CSAT</span>
-            </div>
+            <span className="text-[9px] font-mono uppercase tracking-wider text-neutral-400">
+              {project.categoryLabel}
+            </span>
           </div>
-        ) : (
-          /* Realistic Curved Smartphone Cutout */
-          <div className="w-full max-w-[280px] bg-neutral-950 border-4 border-neutral-900 rounded-t-[32px] pt-2 px-3 pb-0 shadow-2xl overflow-hidden">
-            {/* Dynamic Island / Speaker Pill */}
-            <div className="w-20 h-3.5 bg-black rounded-full mx-auto mb-2 flex items-center justify-center">
-              <div className="w-2.5 h-2.5 rounded-full bg-neutral-800" />
-            </div>
-
-            {/* Screen View */}
-            <div className="bg-white rounded-t-2xl p-3.5 text-black text-left min-h-[152px] shadow-inner">
-              <div className="flex items-center justify-between text-xs font-medium text-neutral-600 mb-1.5">
-                <span className="truncate">{project.phoneMockup?.appName || "BePrompter Core"}</span>
-                <span className="text-emerald-700 font-semibold bg-emerald-50 px-1.5 py-0.5 rounded shrink-0">
-                  {project.phoneMockup?.tag || "Active"}
-                </span>
-              </div>
-
-              <div className="text-xs sm:text-sm font-black text-neutral-900 mb-0.5 leading-snug truncate">
-                {project.phoneMockup?.screenTitle}
-              </div>
-              <div className="text-xs text-neutral-500 mb-2 font-normal line-clamp-1">
-                {project.phoneMockup?.screenSubtitle}
-              </div>
-
-              {/* Metric pill */}
-              <div className="inline-block bg-neutral-100 border border-neutral-200 text-neutral-800 px-2 py-0.5 rounded-md text-xs font-medium mb-2">
-                {project.phoneMockup?.activeMetric}
-              </div>
-
-              {/* Micro Status Items */}
-              <div className="space-y-1">
-                {project.phoneMockup?.cardItems.slice(0, 2).map((item, idx) => (
-                  <div
-                    key={idx}
-                    className="flex items-center gap-1.5 text-[10px] text-neutral-700 bg-neutral-50 p-1 rounded-md border border-neutral-100 font-medium"
-                  >
-                    <CheckCircle2 size={11} className="text-emerald-600 shrink-0" />
-                    <span className="truncate">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
+          <div className="h-[168px] sm:h-[192px] w-full overflow-hidden bg-neutral-900">
+            <img
+              src={project.previewImage}
+              alt={project.previewAlt}
+              loading="lazy"
+              className="w-full h-full object-cover object-top"
+            />
           </div>
-        )}
+        </div>
       </div>
     </div>
   );

@@ -44,6 +44,7 @@ const COLUMNS: readonly FooterColumn[] = [
     page: "about",
     links: [
       { label: "About", href: "#about", page: "about" },
+      { label: "Portfolio", href: "#portfolio", page: "portfolio" },
       { label: "Industries", href: "#industries", page: "industries" },
       { label: "Trust & Guarantees", href: "#trust", page: "trust" },
       { label: "Security & Compliance", href: "#security", page: "security" },

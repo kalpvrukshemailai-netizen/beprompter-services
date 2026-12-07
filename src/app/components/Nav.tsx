@@ -57,7 +57,7 @@ const NAV_SECTIONS: NavSection[] = [
   },
   {
     label: "Portfolio",
-    page: "case-studies",
+    page: "portfolio",
   },
 ];
 
@@ -423,7 +423,7 @@ export function Nav({ currentPage, onNavigate, user, userRole, navTint }: NavPro
     if (currentPage === section.page) return true;
     if (currentPage.startsWith("services") && section.page === "services") return true;
     if (currentPage.startsWith("industries") && section.page === "industries") return true;
-    if (section.page === "case-studies" && (currentPage === "case-studies" || currentPage === "portfolio")) return true;
+    if ((section.page === "portfolio" || section.page === "case-studies") && (currentPage === "case-studies" || currentPage === "portfolio" || currentPage.startsWith("portfolio/"))) return true;
     if (section.sub?.some((s) => currentPage === s.page || (currentPage.startsWith("services") && s.page.startsWith("services")))) return true;
     if (section.mega) {
       for (const col of section.mega.columns) {

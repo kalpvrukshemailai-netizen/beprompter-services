@@ -48,6 +48,13 @@ const SITE_SECTIONS = [
         url: "https://beprompter.services/services",
         desc: "Full suite of AI services: WhatsApp Bots, CRM, Smart Pages, Brain AI.",
       },
+      {
+        icon: Globe,
+        label: "Portfolio",
+        page: "portfolio",
+        url: "https://beprompter.services/portfolio",
+        desc: "Selected digital experiences, e-commerce platforms, apps, and brand growth work.",
+      },
     ],
   },
   {

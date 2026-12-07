@@ -1,26 +1,28 @@
-import React, { useRef, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence, useInView } from "motion/react";
 import {
   ArrowRight,
   ArrowUpRight,
+  BarChart3,
+  Bot,
+  Camera,
   Code2,
   Cpu,
+  Film,
+  Flame,
   Globe,
+  Headphones,
+  Instagram,
   Layers,
-  Lock,
   Megaphone,
-  Search,
+  Radio,
   ShieldCheck,
   Smartphone,
-  Terminal,
-  Zap
+  Sparkles,
+  Users
 } from "lucide-react";
 import { Mascot } from "@/app/components/Mascot";
-import {
-  AnimatedContainer,
-  FeatureCard,
-  type FeatureType
-} from "@/app/components/ui/grid-feature-cards";
+import { Hero } from "@/app/components/ui/hero-1";
 import { AsciiDissolveComparison } from "@/app/components/ui/ascii-dissolve-comparison";
 import TextRevealFAQs from "@/app/components/ui/text-reveal-faqs";
 
@@ -48,159 +50,268 @@ function FadeIn({
   );
 }
 
-const STUDIO_MILESTONES = [
+interface TeamMember {
+  id: string;
+  initials: string;
+  name: string;
+  role: string;
+  department: "engineering" | "growth";
+  bio: string;
+  skills: string[];
+  accentBg: string;
+  accentText: string;
+}
+
+const LEADERSHIP = [
   {
-    id: "origin",
-    year: "2015",
-    label: "01 · Engineering Roots",
-    headline: "Built custom commerce and web architecture before the AI wave.",
-    summary:
-      "We started by fixing slow websites and fragile checkout systems for growing retail brands. Instead of relying on bloated templates, we engineered lean codebases that loaded in under a second and converted reliably under peak campaign traffic.",
-    highlights: [
-      "Custom storefront architecture & payment bridge integrations",
-      "First high-volume multi-warehouse inventory sync pipelines",
-      "Established direct founder-to-engineer sprint delivery"
+    id: "shaurya",
+    initials: "SP",
+    name: "Shaurya Pratap",
+    title: "Co-Founder · CEO & CTO",
+    badge: "Engineering & Systems Architect",
+    bio: "Architected BePrompter's core engineering infrastructure and designed over 15+ production systems spanning beprompter.in, beprompter.services, and BePrompter AI. Documents live engineering builds, product launches, and company insights on his founder vlogging channel.",
+    stats: [
+      { value: "15+", label: "Projects Designed & Shipped" },
+      { value: "10K", label: "Peak MAU · beprompter.in" }
     ],
-    image:
-      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80",
-    imageAlt: "Software engineering workspace running code and architecture benchmarks"
+    highlights: [
+      "Core Architecture · beprompter.in & beprompter.services",
+      "BePrompter AI Multi-Model Platform",
+      "Founder Vlogging Channel & Live Build Logs"
+    ],
+    featuredImage: "/images/mascot/creator.png"
   },
   {
-    id: "scale",
-    year: "2020",
-    label: "02 · Mobile & Cloud Expansion",
-    headline: "Expanded into cross-platform apps, ERP connectors, and enterprise cloud.",
-    summary:
-      "As clients grew past storefronts into full ecosystems, disconnected contractors became their biggest bottleneck. We unified iOS/Android app teams with backend infrastructure specialists so mobile releases, APIs, and CRM automation moved together.",
-    highlights: [
-      "Flutter & React Native production apps across retail & logistics",
-      "Real-time ERP, courier, and CRM webhook orchestration",
-      "99.98% execution reliability across high-concurrency rollouts"
+    id: "kavya",
+    initials: "KS",
+    name: "Kavya Shah",
+    title: "Co-Founder · CSO & CFO",
+    badge: "Sales, Marketing & AI Media Lead",
+    bio: "Leads BePrompter's overall sales strategy, finance, and high-reach marketing operations. Directed and built 50+ AI videos and shorts, scaling BePrompter's organic campaigns to over 20M+ impressions across Reddit communities.",
+    stats: [
+      { value: "20M+", label: "Reddit Impressions Led" },
+      { value: "50+", label: "AI Videos & Shorts Built" }
     ],
-    image:
-      "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80",
-    imageAlt: "Cross-functional engineering and strategy collaboration around laptops"
-  },
-  {
-    id: "unified",
-    year: "2024+",
-    label: "03 · Connected AI & Growth Studio",
-    headline: "Combined software engineering, AI creative, paid acquisition, and SEO under one roof.",
-    summary:
-      "Today, BePrompter operates as one connected execution partner. The engineers optimizing your checkout speed sit alongside the AI video strategists running Meta CAPI and technical SEO—turning scattered channels into one measurable revenue engine.",
     highlights: [
-      "Unified Web, App, Paid Social & Technical SEO execution pods",
-      "AI commercial video pipelines & server-side conversion attribution",
-      "150+ applied AI & automation deployments shipped in production"
+      "Sales & Marketing Leadership Across BePrompter",
+      "20M+ Impressions Organic Reddit Distribution",
+      "50+ High-Impact AI Videos & Animation Shorts"
     ],
-    image:
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
-    imageAlt: "Live telemetry and acquisition growth analytics screen"
+    featuredImage: "/images/mascot/businessman.png"
   }
 ];
 
-const CORE_PRINCIPLES: FeatureType[] = [
+const TEAM_MEMBERS: TeamMember[] = [
   {
-    title: "Weekly Working Software",
-    icon: Terminal,
-    description:
-      "No months-long black-box retainers. Every Friday brings deployed staging builds, live commits, and clear telemetry you can inspect."
+    id: "ranjeet",
+    initials: "RP",
+    name: "Ranjeet Prajapati",
+    role: "Executive Engineer",
+    department: "engineering",
+    bio: "Engineers high-converting Shopify storefronts and builds responsive Flutter interface architectures tailored for speed and clean commerce experiences.",
+    skills: ["Shopify Architecture", "Flutter Design", "Frontend Systems"],
+    accentBg: "bg-blue-50 text-[#0B5CFF]",
+    accentText: "text-[#0B5CFF]"
   },
   {
-    title: "Zero Agency Handoff Gaps",
-    icon: Layers,
-    description:
-      "Your frontend developers, backend architects, ad buyers, and SEO leads plan inside the same sprint cycle—so pixels, schemas, and speed never break."
+    id: "hemaksh",
+    initials: "HS",
+    name: "Hemaksh Soni",
+    role: "App Developer Executive",
+    department: "engineering",
+    bio: "Specializes in cross-platform mobile engineering across React Native and Flutter paired with scalable backend database architecture and API management.",
+    skills: ["React Native", "Flutter", "Backend DB Management"],
+    accentBg: "bg-indigo-50 text-indigo-700",
+    accentText: "text-indigo-700"
   },
   {
-    title: "Full Repo & Account Ownership",
-    icon: Lock,
-    description:
-      "Every line of source code, cloud environment, Meta ad account, and analytics property stays 100% under your legal and technical control."
+    id: "priyanshu",
+    initials: "PP",
+    name: "Priyanshu Patel",
+    role: "Sales & Distribution Lead",
+    department: "growth",
+    bio: "Drives outbound and partner sales execution while expanding BePrompter's owned media and organic distribution channels across target markets.",
+    skills: ["Sales Execution", "Marketing Ops", "Distribution Channels"],
+    accentBg: "bg-emerald-50 text-emerald-700",
+    accentText: "text-emerald-700"
   },
   {
-    title: "Measured in Margin & Speed",
-    icon: Zap,
-    description:
-      "We evaluate launches by checkout conversion, sub-second TTFB, ROAS stability, and reduced manual operations—never vanity impressions."
+    id: "himanshu",
+    initials: "HT",
+    name: "Himanshu Tiwari",
+    role: "Executive Sales Rep & Engineer",
+    department: "growth",
+    bio: "Bridges technical engineering knowledge directly into client consultations—helping founders scope actionable web, app, and AI automation plans.",
+    skills: ["Technical Sales", "Client Scoping", "Solution Engineering"],
+    accentBg: "bg-sky-50 text-sky-700",
+    accentText: "text-sky-700"
+  },
+  {
+    id: "suraj",
+    initials: "SS",
+    name: "Suraj Suthar",
+    role: "Executive Sales Rep & Engineer",
+    department: "growth",
+    bio: "Combines hands-on engineering fluency with consultative sales execution to guide clients smoothly from architecture discovery to live launch.",
+    skills: ["Technical Sales", "Pipeline Conversion", "Systems Engineering"],
+    accentBg: "bg-amber-50 text-amber-800",
+    accentText: "text-amber-700"
+  },
+  {
+    id: "sanjay",
+    initials: "SB",
+    name: "Sanjay Bansal",
+    role: "Research Executive",
+    department: "growth",
+    bio: "Provides critical service and sales market research across verticals—equipping the sales and leadership teams with precise, high-converting intelligence.",
+    skills: ["Market Research", "Sales Intelligence", "Service Strategy"],
+    accentBg: "bg-violet-50 text-violet-700",
+    accentText: "text-violet-700"
   }
 ];
 
-const EXECUTION_PODS = [
+const DIVISIONS = [
   {
-    id: "web",
-    name: "Web & Commerce Pod",
-    tag: "STOREFRONTS · PLATFORMS · API",
-    route: "services/web-development",
-    icon: Globe,
+    id: "be-ai",
+    num: "01",
+    tag: "AI WORKSPACE & PROMPT NETWORK",
+    name: "BePrompter AI & beprompter.in",
+    metric: "10K Peak MAU",
     summary:
-      "High-converting Shopify, WooCommerce, and custom React/Next.js builds engineered for fast loads and frictionless checkout.",
-    stack: ["Next.js", "Shopify Liquid", "WooCommerce", "Stripe / Razorpay"]
+      "Our flagship AI workspace and prompt social media platform where creators discover prompts, collaborate with Project Brain persistent memory, and publish workflows — reaching a peak of 10,000 monthly active users.",
+    points: [
+      "Prompt social media feed & creator discovery community",
+      "Multi-model AI orchestration & persistent Project Brain",
+      "Built in-house as proof of our own consumer-scale engineering"
+    ],
+    image: "/assets/beprompter-feed-desktop.webp",
+    imageAlt: "BePrompter AI prompt social platform interface",
+    actionLabel: "Visit beprompter.in",
+    href: "https://www.beprompter.in/",
+    route: "portfolio/beprompter-ai"
   },
   {
-    id: "app",
-    name: "Mobile App Pod",
-    tag: "IOS · ANDROID · REALTIME SYNC",
-    route: "services/app-development",
-    icon: Smartphone,
+    id: "be-services",
+    num: "02",
+    tag: "CLIENT ENGINEERING & GROWTH STUDIO",
+    name: "BePrompter Services",
+    metric: "15+ Core Builds",
     summary:
-      "Smooth 60fps cross-platform iOS and Android applications wired straight into push engagement, wallets, and ERP inventory.",
-    stack: ["Flutter", "React Native", "Supabase", "Push & Deep Links"]
+      "Our B2B execution arm engineering Shopify and custom storefronts, Flutter & React Native mobile applications, Meta CAPI & AI video campaigns, and technical SEO architectures for ambitious brands.",
+    points: [
+      "Web Development (Shopify, WooCommerce & Custom Stacks)",
+      "Cross-platform iOS & Android Apps + Backend Databases",
+      "AI Video Creative, Meta Ads & Technical SEO Growth"
+    ],
+    image: "/assets/beprompter-studio-desktop.webp",
+    imageAlt: "BePrompter studio engineering showcase",
+    actionLabel: "Explore Service Divisions",
+    route: "services"
   },
   {
-    id: "growth",
-    name: "Marketing & AI Video Pod",
-    tag: "META CAPI · AI REELS · CRO",
-    route: "services/marketing-and-ai-video",
-    icon: Megaphone,
+    id: "be-media",
+    num: "03",
+    tag: "OWNED MEDIA & ORGANIC ENGINE",
+    name: "Distribution & Media Wing",
+    metric: "20M+ Impressions",
     summary:
-      "Data-backed Meta & paid acquisition campaigns fueled by rapid AI video hook production and accurate server-side conversion events.",
-    stack: ["Meta Ads", "AI Video Hooks", "Server CAPI", "Landing CRO"]
+      "We do not rely solely on cold outreach — BePrompter runs its own content distribution ecosystem spanning Instagram animations, AI short films, our podcast, Shaurya Pratap's founder vlog, and viral Reddit launches.",
+    points: [
+      "50+ custom AI videos & animated Instagram reels",
+      "20M+ impressions generated organically across Reddit",
+      "Founder vlogging & podcast conversations building trust in public"
+    ],
+    image: "/assets/social-veer-elegance-grid.webp",
+    imageAlt: "BePrompter Instagram & content distribution showcase",
+    actionLabel: "View Social Showcase",
+    route: "portfolio/social-media-management"
+  }
+];
+
+const DISTRIBUTION_CHANNELS = [
+  {
+    id: "instagram",
+    icon: Instagram,
+    eyebrow: "Animation & AI Reels",
+    title: "BePrompter Instagram Channel",
+    stat: "50+ AI Videos",
+    description:
+      "Animated storytelling, visual experiments, and 50+ custom AI shorts showcasing what modern creative engineering looks like.",
+    cta: "Follow @beprompter.ai",
+    href: "https://www.instagram.com/beprompter.ai/"
   },
   {
-    id: "seo",
-    name: "Technical SEO & Search Pod",
-    tag: "INDEXING · SCHEMA · GEO",
-    route: "services/seo-services",
-    icon: Search,
-    summary:
-      "Clean URL topology, automated JSON-LD schema, Core Web Vitals optimization, and AI-search readiness that builds compounding traffic.",
-    stack: ["Technical Audits", "JSON-LD Schema", "Core Web Vitals", "Programmatic SEO"]
+    id: "reddit",
+    icon: Flame,
+    eyebrow: "Organic Viral Distribution",
+    title: "Reddit Launch Engine",
+    stat: "20M+ Impressions",
+    description:
+      "Deep community-led launches and product breakdowns spearheaded by Kavya Shah, earning over 20 million organic impressions.",
+    cta: "See BePrompter AI",
+    route: "portfolio/beprompter-ai"
+  },
+  {
+    id: "podcast",
+    icon: Headphones,
+    eyebrow: "Long-Form Conversations",
+    title: "The BePrompter Podcast",
+    stat: "Engineering & Growth",
+    description:
+      "Candid episodes unpacking AI workflows, software architecture, growth experiments, and building digital products that convert.",
+    cta: "Connect with Host",
+    route: "contact"
+  },
+  {
+    id: "vlog",
+    icon: Camera,
+    eyebrow: "Founder Build Logs",
+    title: "Shaurya Pratap Vlogging Channel",
+    stat: "15+ Projects Documented",
+    description:
+      "Unfiltered behind-the-scenes vlogs from our CEO & CTO covering architecture decisions, live product coding, and team milestones.",
+    cta: "Follow Build Journey",
+    route: "portfolio"
   }
 ];
 
 const ABOUT_FAQS = [
   {
-    id: "why-one-team",
-    question: "Why combine software engineering, AI marketing, and SEO inside one firm?",
+    id: "divisions",
+    question: "How do BePrompter's three divisions work together?",
     answer:
-      "Most growth stalls live in the cracks between vendors: marketers blame slow landing pages, developers break tracking tags during releases, and SEO asks wait six months for engineering bandwidth. Having one team own the code and acquisition stack eliminates those delays."
+      "BePrompter AI & beprompter.in (our 10K MAU AI prompt platform) pushes our internal R&D daily; BePrompter Services brings that exact production speed to client websites, mobile apps, and AI video marketing; and our Distribution Wing proves our marketing frameworks in the real world across Instagram, Reddit (20M+ impressions), podcasts, and founder vlogs."
+  },
+  {
+    id: "team-structure",
+    question: "Who works directly on client projects?",
+    answer:
+      "You collaborate directly with BePrompter's founders (Shaurya Pratap for architecture and Kavya Shah for growth/strategy) alongside our specialized executive engineers, mobile developers, research analyst, and sales engineers — never disconnected outsourced contractors."
   },
   {
     id: "ownership",
-    question: "Do we keep 100% ownership of code, designs, and ad accounts?",
+    question: "Do clients own 100% of the code, mobile apps, and ad accounts?",
     answer:
-      "Yes. All repositories are created directly in your GitHub/GitLab organization, infrastructure runs inside your cloud accounts, and every Meta/Google ad and Search Console property remains wholly owned by your company from day one."
+      "Yes. Every storefront, Flutter/React Native codebase, backend database, Meta pixel, and AI video creative asset stays 100% under your legal and technical ownership."
   },
   {
-    id: "sprint-cadence",
-    question: "How quickly can a sprint pod start and ship our first milestone?",
+    id: "start-timeline",
+    question: "How quickly can BePrompter kick off a build or growth sprint?",
     answer:
-      "Following architecture scoping, dedicated engineering pods mobilize within 5 business days. Most engagements deliver interactive prototypes or initial production modules within the first 2 weeks, followed by weekly Friday releases."
-  },
-  {
-    id: "team-communication",
-    question: "Who do founders and product leads actually talk to week-to-week?",
-    answer:
-      "You work directly in Slack/Teams with the lead architect and pod specialists shipping your work—never passed down a chain of non-technical account managers."
+      "Our research and sales engineering team scopes requirements cleanly within days of your discovery call so engineering and creative execution begin immediately."
   }
 ];
 
 export function AboutPage({ onNavigate }: { onNavigate: (page: string) => void }) {
-  const [activeMilestoneIdx, setActiveMilestoneIdx] = useState(2);
-  const [selectedPodId, setSelectedPodId] = useState<string>("web");
+  const [teamFilter, setTeamFilter] = useState<"all" | "engineering" | "growth">("all");
+  const [activeDivisionIdx, setActiveDivisionIdx] = useState(0);
 
-  const activeMilestone = STUDIO_MILESTONES[activeMilestoneIdx];
+  const activeDivision = DIVISIONS[activeDivisionIdx];
+
+  const visibleTeam = useMemo(() => {
+    if (teamFilter === "all") return TEAM_MEMBERS;
+    return TEAM_MEMBERS.filter((m) => m.department === teamFilter);
+  }, [teamFilter]);
 
   const handleGo = (page: string) => {
     onNavigate(page);
@@ -213,211 +324,382 @@ export function AboutPage({ onNavigate }: { onNavigate: (page: string) => void }
       style={{ fontFamily: "'Inter', sans-serif" }}
     >
       {/* ═════════════════════════════════════════════════════════════
-          1. HERO SECTION: Light Editorial Architecture + Avi Showcase
+          COVER PAGE: Architectural Editorial Hero
          ═════════════════════════════════════════════════════════════ */}
-      <section className="relative min-h-[88dvh] bg-[#F4F7FD] border-b border-neutral-200 pt-28 pb-16 lg:pt-32 lg:pb-20 flex items-center overflow-hidden">
-        {/* Ambient Studio Radial Depth */}
+      <Hero
+        eyebrow="About BePrompter · Est. 2015"
+        title="Led by builders. Scaled across AI, code & media."
+        subtitle="BePrompter unites our 10K MAU AI platform (beprompter.in), client engineering division (beprompter.services), and 20M+ impression organic media engine under one roof."
+        ctaLabel="Meet Leadership & Team"
+        ctaHref="#leadership"
+        onEyebrowClick={() => {
+          document.getElementById("leadership")?.scrollIntoView({ behavior: "smooth" });
+        }}
+        onCtaClick={() => {
+          document.getElementById("leadership")?.scrollIntoView({ behavior: "smooth" });
+        }}
+      />
+
+      {/* ═════════════════════════════════════════════════════════════
+          1. LEADERSHIP FIRST: Co-Founders & Company Proof Metrics
+         ═════════════════════════════════════════════════════════════ */}
+      <section
+        id="leadership"
+        className="relative bg-[#F4F7FD] border-y border-neutral-200 py-20 lg:py-24 overflow-hidden"
+      >
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 64% 55% at 76% 42%, rgba(11, 92, 255, 0.08), transparent 65%), radial-gradient(ellipse 42% 40% at 18% 82%, rgba(56, 189, 248, 0.07), transparent 60%)"
+              "radial-gradient(ellipse 68% 55% at 75% 28%, rgba(11, 92, 255, 0.09), transparent 65%), radial-gradient(ellipse 45% 42% at 15% 85%, rgba(56, 189, 248, 0.08), transparent 60%)"
           }}
         />
 
-        <div className="max-w-7xl mx-auto w-full px-6 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-            {/* Left Copy & Metrics */}
+        <div className="max-w-7xl mx-auto px-6 relative z-10 space-y-14">
+          {/* Header Intro Row */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <motion.div
               initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-7 space-y-6"
+              className="lg:col-span-8 space-y-4"
             >
               <div className="inline-flex items-center gap-2.5 text-xs font-mono uppercase tracking-[0.2em] text-[#0B5CFF] font-semibold">
                 <span className="w-2 h-2 rounded-full bg-[#0B5CFF]" />
-                <span>About BePrompter · Est. 2015</span>
+                <span>01 · Leadership &amp; Co-Founders</span>
               </div>
 
-              <h1
-                className="font-black uppercase tracking-tight text-[#0A0F1D] leading-[0.93]"
+              <h2
+                className="font-black uppercase tracking-tight text-[#0A0F1D] leading-[0.94]"
                 style={{
                   fontFamily: "'Barlow Condensed', sans-serif",
-                  fontSize: "clamp(2.85rem, 6vw, 5.25rem)"
+                  fontSize: "clamp(2.4rem, 4.8vw, 4rem)"
                 }}
               >
-                One Senior Team For <br />
-                Every Layer Of{" "}
-                <span className="text-[#0B5CFF]">Digital Growth.</span>
-              </h1>
+                The Founders Steering Engineering &amp; Growth.
+              </h2>
 
-              <p className="text-neutral-600 text-base sm:text-lg leading-relaxed max-w-[60ch]">
-                Founders should not have to coordinate four separate agencies to ship a store, launch a mobile app, scale paid video ads, and rank organically. BePrompter brings architecture, AI automation, and measurable acquisition into one unified team.
+              <p className="text-neutral-600 text-base sm:text-lg leading-relaxed max-w-[64ch]">
+                BePrompter was built on a straightforward principle: engineer real software systems in-house, prove distribution organically at scale, and deploy that unified capability for partner businesses.
               </p>
-
-              {/* CTA Strip */}
-              <div className="flex flex-wrap items-center gap-3.5 pt-1">
-                <motion.button
-                  onClick={() => handleGo("contact")}
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="bg-[#0B5CFF] hover:bg-blue-700 text-white text-sm font-semibold px-7 py-3.5 rounded-full shadow-lg shadow-blue-600/20 inline-flex items-center gap-2 cursor-pointer transition-colors"
-                >
-                  <span>Schedule Strategy Call</span>
-                  <ArrowUpRight size={15} />
-                </motion.button>
-
-                <motion.button
-                  onClick={() => handleGo("services")}
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="bg-white/80 hover:bg-white border border-neutral-300 text-neutral-900 text-sm font-semibold px-7 py-3.5 rounded-full inline-flex items-center gap-2 cursor-pointer transition-colors"
-                >
-                  <span>Explore Service Divisions</span>
-                  <ArrowRight size={15} />
-                </motion.button>
-              </div>
-
-              {/* Clean Tabular Metrics Ribbon */}
-              <div className="pt-8 mt-4 border-t border-neutral-200/90 grid grid-cols-2 sm:grid-cols-4 gap-6">
-                {[
-                  { stat: "11+", label: "Years Building Systems" },
-                  { stat: "3,000+", label: "Production Releases" },
-                  { stat: "4 Pods", label: "Connected Disciplines" },
-                  { stat: "99.98%", label: "Uptime SLA Tracked" }
-                ].map((m) => (
-                  <div key={m.label}>
-                    <div
-                      className="text-2xl sm:text-3xl font-black text-[#0A0F1D] tabular-nums tracking-tight"
-                      style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
-                    >
-                      {m.stat}
-                    </div>
-                    <div className="text-xs text-neutral-500 font-medium mt-0.5">
-                      {m.label}
-                    </div>
-                  </div>
-                ))}
-              </div>
             </motion.div>
 
-            {/* Right Showcase Card: Frosted Liquid Glass Studio Card + Avi Creator */}
+            {/* Headline Company Metrics Strip */}
             <motion.div
-              initial={{ opacity: 0, y: 28, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.8, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-5"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:col-span-4 grid grid-cols-2 gap-4 bg-white/80 backdrop-blur-md border border-white rounded-3xl p-5 shadow-sm"
             >
-              <div className="relative rounded-[32px] p-6 sm:p-8 bg-white/75 backdrop-blur-xl border border-white shadow-[0_28px_60px_-24px_rgba(11,25,65,0.16)] overflow-hidden">
-                {/* Ambient liquid gradient glow inside frame */}
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute -top-12 -right-12 w-56 h-56 rounded-full blur-2xl opacity-60"
-                  style={{
-                    background:
-                      "radial-gradient(circle, rgba(11,92,255,0.22), rgba(56,189,248,0.08) 65%, transparent)"
-                  }}
-                />
-
-                <div className="relative z-10 flex items-center justify-between text-xs font-mono uppercase tracking-wider text-neutral-500 mb-4">
-                  <span className="inline-flex items-center gap-2 text-[#0A0F1D] font-semibold">
-                    <Cpu size={14} className="text-[#0B5CFF]" />
-                    <span>Architecture + AI Growth</span>
-                  </span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-[#0B5CFF] font-semibold">
-                    Live Ops
-                  </span>
-                </div>
-
-                {/* Mascot Frame */}
-                <div className="relative flex justify-center items-end pt-4 pb-2 min-h-[340px] sm:min-h-[380px] rounded-2xl bg-gradient-to-b from-[#EAF0FB] to-[#F7F9FE] border border-blue-100/70 overflow-hidden">
-                  <Mascot
-                    variant="creator"
-                    glow="blue"
-                    delay={0.2}
-                    className="relative z-10 w-auto"
-                    imgClassName="h-[320px] sm:h-[360px] w-auto object-contain mx-auto"
-                  />
-                </div>
-
-                <div className="relative z-10 mt-5 grid grid-cols-2 gap-3 text-left">
-                  <div className="p-3.5 rounded-xl bg-neutral-50 border border-neutral-200/70">
-                    <div className="text-[11px] font-mono uppercase tracking-wider text-neutral-400">
-                      Delivery Model
-                    </div>
-                    <div className="text-sm font-semibold text-neutral-900 mt-0.5">
-                      Weekly Production Sprints
-                    </div>
+              {[
+                { val: "15+", label: "Shipped Systems" },
+                { val: "10K", label: "Peak MAU · beprompter.in" },
+                { val: "50+", label: "AI Videos & Shorts" },
+                { val: "20M+", label: "Reddit Impressions" }
+              ].map((m) => (
+                <div key={m.label} className="p-2">
+                  <div
+                    className="text-2xl sm:text-3xl font-black text-[#0A0F1D] tabular-nums tracking-tight"
+                    style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
+                  >
+                    {m.val}
                   </div>
-                  <div className="p-3.5 rounded-xl bg-neutral-50 border border-neutral-200/70">
-                    <div className="text-[11px] font-mono uppercase tracking-wider text-neutral-400">
-                      Engineering Footprint
-                    </div>
-                    <div className="text-sm font-semibold text-neutral-900 mt-0.5">
-                      35+ Industry Verticals
-                    </div>
+                  <div className="text-[11px] text-neutral-500 font-medium leading-tight mt-0.5">
+                    {m.label}
                   </div>
                 </div>
-              </div>
+              ))}
             </motion.div>
+          </div>
+
+          {/* TWO CO-FOUNDERS SHOWCASE GRID */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {LEADERSHIP.map((founder, idx) => (
+              <motion.article
+                key={founder.id}
+                initial={{ opacity: 0, y: 28 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.75,
+                  delay: 0.15 + idx * 0.12,
+                  ease: [0.16, 1, 0.3, 1]
+                }}
+                className="relative rounded-[32px] bg-white/85 backdrop-blur-xl border border-white shadow-[0_24px_56px_-22px_rgba(11,25,65,0.14)] overflow-hidden flex flex-col justify-between p-7 sm:p-9"
+              >
+                <div>
+                  {/* Top Badge Row */}
+                  <div className="flex items-start justify-between gap-4 mb-6">
+                    <div className="flex items-center gap-4">
+                      <div className="w-14 h-14 rounded-2xl bg-[#0A0F1D] text-white font-black text-xl flex items-center justify-center shadow-md shrink-0">
+                        {founder.initials}
+                      </div>
+                      <div>
+                        <span className="inline-block text-[11px] font-mono uppercase tracking-[0.18em] text-[#0B5CFF] font-semibold">
+                          {founder.title}
+                        </span>
+                        <h2
+                          className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-neutral-950 leading-none mt-1"
+                          style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
+                        >
+                          {founder.name}
+                        </h2>
+                      </div>
+                    </div>
+
+                    <span className="hidden sm:inline-flex px-3 py-1 rounded-full bg-blue-50 text-[#0B5CFF] text-[11px] font-mono font-semibold shrink-0">
+                      {founder.badge}
+                    </span>
+                  </div>
+
+                  {/* Narrative Bio */}
+                  <p className="text-neutral-600 text-sm sm:text-base leading-relaxed mb-6">
+                    {founder.bio}
+                  </p>
+
+                  {/* Stats Pair */}
+                  <div className="grid grid-cols-2 gap-3 mb-6">
+                    {founder.stats.map((st) => (
+                      <div
+                        key={st.label}
+                        className="rounded-2xl bg-[#F4F7FD] border border-blue-100/80 px-4 py-3"
+                      >
+                        <div
+                          className="text-2xl sm:text-3xl font-black text-[#0B5CFF] tabular-nums"
+                          style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
+                        >
+                          {st.value}
+                        </div>
+                        <div className="text-xs text-neutral-600 font-medium">
+                          {st.label}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Highlights Strip */}
+                <div className="pt-4 border-t border-neutral-200/80 flex flex-wrap gap-2">
+                  {founder.highlights.map((h) => (
+                    <span
+                      key={h}
+                      className="px-3 py-1.5 rounded-xl bg-neutral-100 text-neutral-800 text-xs font-medium"
+                    >
+                      {h}
+                    </span>
+                  ))}
+                </div>
+              </motion.article>
+            ))}
+          </div>
+
+          {/* Direct Founder CTA Strip */}
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+            <div className="flex flex-wrap items-center gap-3">
+              <motion.button
+                onClick={() => handleGo("portfolio")}
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                className="bg-[#0B5CFF] hover:bg-blue-700 text-white text-sm font-semibold px-7 py-3.5 rounded-full shadow-lg shadow-blue-600/20 inline-flex items-center gap-2 cursor-pointer transition-colors"
+              >
+                <span>Explore 15+ Shipped Work &amp; Portfolio</span>
+                <ArrowUpRight size={15} />
+              </motion.button>
+              <motion.button
+                onClick={() => handleGo("contact")}
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                className="bg-white hover:bg-neutral-50 border border-neutral-300 text-neutral-900 text-sm font-semibold px-7 py-3.5 rounded-full inline-flex items-center gap-2 cursor-pointer transition-colors"
+              >
+                <span>Schedule Strategy Call</span>
+                <ArrowRight size={15} />
+              </motion.button>
+            </div>
+
+            <a
+              href="https://www.beprompter.in/"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-neutral-600 hover:text-[#0B5CFF] transition-colors"
+            >
+              <span>Platform · beprompter.in</span>
+              <ArrowUpRight size={13} />
+            </a>
           </div>
         </div>
       </section>
 
       {/* ═════════════════════════════════════════════════════════════
-          2. STORY & EVOLUTION: Interactive Chapter Explorer + Photo
+          2. HEADS & CORE TEAM SECTION (Engineering, Sales, Research, Apps)
          ═════════════════════════════════════════════════════════════ */}
       <section className="py-24 lg:py-28 bg-white border-b border-neutral-200">
+        <div className="max-w-7xl mx-auto px-6 space-y-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <FadeIn className="max-w-2xl">
+              <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-[#0B5CFF] font-semibold mb-3">
+                <Users size={14} />
+                <span>02 · Executive Heads &amp; Core Team</span>
+              </div>
+              <h2
+                className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-neutral-950"
+                style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
+              >
+                The Engineers, Researchers &amp; Growth Operators
+              </h2>
+              <p className="text-neutral-600 text-base mt-3 leading-relaxed">
+                Every storefront, mobile app, market insight, and distribution campaign runs through dedicated in-house specialists.
+              </p>
+            </FadeIn>
+
+            {/* Filter Pills */}
+            <div
+              role="group"
+              aria-label="Filter team by function"
+              className="inline-flex items-center p-1 rounded-full bg-neutral-100 border border-neutral-200 self-start md:self-auto"
+            >
+              {[
+                { id: "all", label: "All Team (06)" },
+                { id: "engineering", label: "Engineering & Apps" },
+                { id: "growth", label: "Sales, Research & Growth" }
+              ].map((tab) => {
+                const active = teamFilter === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setTeamFilter(tab.id as "all" | "engineering" | "growth")}
+                    className={`px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                      active
+                        ? "bg-[#0A0F1D] text-white shadow-xs"
+                        : "text-neutral-600 hover:text-neutral-950"
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* 3-Col Clean Cards Grid */}
+          <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <AnimatePresence mode="popLayout">
+              {visibleTeam.map((member, idx) => (
+                <motion.article
+                  key={member.id}
+                  layout
+                  initial={{ opacity: 0, y: 24, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{
+                    duration: 0.45,
+                    delay: idx * 0.05,
+                    ease: [0.16, 1, 0.3, 1]
+                  }}
+                  whileHover={{ y: -4 }}
+                  className="rounded-3xl bg-[#F8FAFD] hover:bg-white border border-neutral-200/90 hover:border-blue-200 p-7 flex flex-col justify-between transition-colors shadow-2xs hover:shadow-lg"
+                >
+                  <div>
+                    <div className="flex items-center gap-4 mb-5">
+                      <div
+                        className={`w-12 h-12 rounded-2xl font-black text-base flex items-center justify-center shrink-0 ${member.accentBg}`}
+                      >
+                        {member.initials}
+                      </div>
+                      <div>
+                        <h3
+                          className="text-2xl font-black uppercase tracking-tight text-neutral-950 leading-none"
+                          style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
+                        >
+                          {member.name}
+                        </h3>
+                        <p
+                          className={`text-xs font-mono uppercase tracking-wider font-semibold mt-1 ${member.accentText}`}
+                        >
+                          {member.role}
+                        </p>
+                      </div>
+                    </div>
+
+                    <p className="text-neutral-600 text-sm leading-relaxed mb-6">
+                      {member.bio}
+                    </p>
+                  </div>
+
+                  <div className="pt-4 border-t border-neutral-200/80 flex flex-wrap gap-1.5">
+                    {member.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className="px-2.5 py-1 rounded-lg bg-white border border-neutral-200 text-[11px] font-mono text-neutral-700"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </motion.article>
+              ))}
+            </AnimatePresence>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ═════════════════════════════════════════════════════════════
+          3. THE STORY OF BEPROMPTER & ITS 3 CORE DIVISIONS
+         ═════════════════════════════════════════════════════════════ */}
+      <section className="py-24 lg:py-28 bg-[#F6F8FC] border-b border-neutral-200">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
-            {/* Left Column: Manifesto & Interactive Timeline Buttons */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            {/* Left: The Story + 3 Division Selector */}
             <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
               <FadeIn>
                 <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#0B5CFF] font-semibold block mb-3">
-                  01 · Studio Evolution
+                  03 · Our Story &amp; 3 Divisions
                 </span>
                 <h2
-                  className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-neutral-950 leading-[0.96] mb-5"
+                  className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-neutral-950 leading-[0.95] mb-5"
                   style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
                 >
-                  Built To Eliminate Fragmented Tech &amp; Marketing.
+                  Three Divisions Powering One Ecosystem.
                 </h2>
-                <p className="text-neutral-600 text-base leading-relaxed max-w-[55ch]">
-                  Over eleven years of shipping commerce platforms and mobile products taught us a simple lesson: code performs best when the team building it also measures conversion and growth.
+                <p className="text-neutral-600 text-base leading-relaxed">
+                  What began as engineering custom products and AI workspaces evolved into three tightly connected divisions — building AI software for creators (`beprompter.in`), shipping client platforms (`beprompter.services`), and distributing content across the open web.
                 </p>
               </FadeIn>
 
-              {/* Interactive Chapter Tabs */}
-              <div className="space-y-2.5 pt-2" role="tablist" aria-label="Company milestones">
-                {STUDIO_MILESTONES.map((item, idx) => {
-                  const active = idx === activeMilestoneIdx;
+              {/* 3 Interactive Division Tabs */}
+              <div className="space-y-3 pt-2" role="tablist" aria-label="BePrompter 3 Core Divisions">
+                {DIVISIONS.map((div, idx) => {
+                  const active = idx === activeDivisionIdx;
                   return (
                     <button
-                      key={item.id}
+                      key={div.id}
                       role="tab"
                       aria-selected={active}
-                      onClick={() => setActiveMilestoneIdx(idx)}
-                      className={`w-full text-left p-4 rounded-2xl border transition-all duration-200 cursor-pointer flex items-center justify-between gap-4 ${active
+                      onClick={() => setActiveDivisionIdx(idx)}
+                      className={`w-full text-left p-4 rounded-2xl border transition-all duration-200 cursor-pointer flex items-center justify-between gap-4 ${
+                        active
                           ? "bg-[#0A0F1D] border-[#0A0F1D] text-white shadow-lg"
-                          : "bg-neutral-50/70 hover:bg-neutral-100 border-neutral-200 text-neutral-800"
-                        }`}
+                          : "bg-white hover:bg-neutral-50 border-neutral-200 text-neutral-900"
+                      }`}
                     >
                       <div>
                         <span
-                          className={`text-[11px] font-mono uppercase tracking-widest block ${active ? "text-blue-400" : "text-neutral-400"
-                            }`}
+                          className={`text-[11px] font-mono uppercase tracking-widest block ${
+                            active ? "text-blue-400" : "text-neutral-400"
+                          }`}
                         >
-                          {item.label}
+                          Division {div.num} · {div.metric}
                         </span>
-                        <span className="font-semibold text-sm sm:text-base mt-0.5 block">
-                          {item.year} — {item.id === "origin" ? "Web Foundations" : item.id === "scale" ? "Apps & Cloud ERP" : "Unified AI Growth"}
+                        <span className="font-semibold text-base mt-0.5 block">
+                          {div.name}
                         </span>
                       </div>
                       <ArrowRight
                         size={16}
-                        className={`shrink-0 transition-transform ${active ? "text-blue-400 translate-x-0.5" : "text-neutral-400"
-                          }`}
+                        className={`shrink-0 transition-transform ${
+                          active ? "text-blue-400 translate-x-0.5" : "text-neutral-400"
+                        }`}
                       />
                     </button>
                   );
@@ -425,48 +707,76 @@ export function AboutPage({ onNavigate }: { onNavigate: (page: string) => void }
               </div>
             </div>
 
-            {/* Right Column: Clean Photograph + Animated Chapter Detail */}
+            {/* Right: Selected Division Live Showcase */}
             <div className="lg:col-span-7">
               <AnimatePresence mode="wait">
                 <motion.div
-                  key={activeMilestone.id}
+                  key={activeDivision.id}
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -14 }}
-                  transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                  className="space-y-8"
+                  transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                  className="rounded-3xl bg-white border border-neutral-200 overflow-hidden shadow-sm"
                 >
-                  {/* Clean edge-matched photo with zero text caption overlay beneath */}
-                  <div className="rounded-3xl overflow-hidden border border-neutral-200 bg-neutral-100 aspect-[16/10] shadow-sm">
+                  <div className="aspect-[16/10] w-full bg-neutral-100 overflow-hidden border-b border-neutral-200">
                     <img
-                      src={activeMilestone.image}
-                      alt={activeMilestone.imageAlt}
-                      className="w-full h-full object-cover"
+                      src={activeDivision.image}
+                      alt={activeDivision.imageAlt}
+                      className="w-full h-full object-cover object-top"
                     />
                   </div>
 
-                  <div className="space-y-5">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-[#0B5CFF] text-xs font-mono font-semibold uppercase tracking-wider">
-                      <span>Era {activeMilestone.year}</span>
+                  <div className="p-7 sm:p-9 space-y-5">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <span className="text-xs font-mono uppercase tracking-widest text-[#0B5CFF] font-semibold">
+                        Division {activeDivision.num} · {activeDivision.tag}
+                      </span>
+                      <span className="px-3 py-1 rounded-full bg-blue-50 text-[#0B5CFF] text-xs font-mono font-semibold">
+                        {activeDivision.metric}
+                      </span>
                     </div>
 
-                    <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-neutral-950 leading-snug">
-                      {activeMilestone.headline}
+                    <h3
+                      className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-neutral-950"
+                      style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
+                    >
+                      {activeDivision.name}
                     </h3>
 
-                    <p className="text-neutral-600 text-base leading-relaxed max-w-[65ch]">
-                      {activeMilestone.summary}
+                    <p className="text-neutral-600 text-base leading-relaxed">
+                      {activeDivision.summary}
                     </p>
 
-                    <div className="pt-4 border-t border-neutral-200 grid grid-cols-1 sm:grid-cols-3 gap-4">
-                      {activeMilestone.highlights.map((pt) => (
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                      {activeDivision.points.map((pt) => (
                         <div
                           key={pt}
-                          className="p-4 rounded-2xl bg-neutral-50 border border-neutral-200/80 text-xs sm:text-sm text-neutral-800 font-medium leading-relaxed"
+                          className="p-3.5 rounded-2xl bg-neutral-50 border border-neutral-200/80 text-xs text-neutral-800 font-medium leading-relaxed"
                         >
                           {pt}
                         </div>
                       ))}
+                    </div>
+
+                    <div className="pt-3 flex flex-wrap gap-3">
+                      <button
+                        onClick={() => handleGo(activeDivision.route)}
+                        className="inline-flex items-center gap-2 bg-[#0A0F1D] hover:bg-[#0B5CFF] text-white text-xs sm:text-sm font-semibold px-6 py-3 rounded-full transition-colors cursor-pointer"
+                      >
+                        <span>{activeDivision.actionLabel}</span>
+                        <ArrowUpRight size={14} />
+                      </button>
+                      {activeDivision.href && (
+                        <a
+                          href={activeDivision.href}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-2 border border-neutral-300 hover:border-neutral-950 text-neutral-800 text-xs sm:text-sm font-semibold px-6 py-3 rounded-full transition-colors"
+                        >
+                          <span>Open Live App</span>
+                          <ArrowUpRight size={14} />
+                        </a>
+                      )}
                     </div>
                   </div>
                 </motion.div>
@@ -477,209 +787,101 @@ export function AboutPage({ onNavigate }: { onNavigate: (page: string) => void }
       </section>
 
       {/* ═════════════════════════════════════════════════════════════
-          3. OPERATING PRINCIPLES: Obsidian Dashed Grid Architecture
+          4. DISTRIBUTION CHANNELS: Instagram, Podcast, Vlogs & Reddit
          ═════════════════════════════════════════════════════════════ */}
-      <section className="py-24 lg:py-28 bg-[#070B16] text-white border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-6 space-y-12">
-          <AnimatedContainer className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="max-w-2xl">
-              <span className="text-xs font-mono uppercase tracking-[0.2em] text-blue-400 font-semibold block mb-3">
-                02 · How We Build
-              </span>
-              <h2
-                className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-white"
-                style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
-              >
-                Engineering Discipline Over Hype
-              </h2>
-            </div>
-            <p className="text-neutral-400 text-sm sm:text-base max-w-md leading-relaxed">
-              Every project runs on clear sprint contracts, clean repositories, and telemetry tied directly to revenue.
-            </p>
-          </AnimatedContainer>
+      <section className="py-24 lg:py-28 bg-[#070B16] text-white border-b border-white/10 relative overflow-hidden">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 60% 50% at 85% 25%, rgba(11, 92, 255, 0.16), transparent 65%)"
+          }}
+        />
 
-          <AnimatedContainer
-            delay={0.15}
-            className="grid grid-cols-1 divide-x divide-y divide-dashed divide-white/15 border border-dashed border-white/15 sm:grid-cols-2 lg:grid-cols-4"
-          >
-            {CORE_PRINCIPLES.map((item) => (
-              <FeatureCard key={item.title} feature={item} />
-            ))}
-          </AnimatedContainer>
-        </div>
-      </section>
-
-      {/* ═════════════════════════════════════════════════════════════
-          4. INTERACTIVE COMPARISON: Vendor Chaos vs One Team
-         ═════════════════════════════════════════════════════════════ */}
-      <section className="py-24 lg:py-28 bg-white border-b border-neutral-200">
-        <div className="max-w-6xl mx-auto px-6">
-          <AsciiDissolveComparison
-            problemsTitle="Multi-Agency Silos"
-            solutionsTitle="The BePrompter Model"
-            problems={[
-              "Developers and marketers working out of separate agencies who never inspect each other's work.",
-              "Months wasted in ticket queues just to fix checkout speed or connect server tracking.",
-              "Vanity reports hiding broken attribution across store, mobile app, and Meta Ads."
-            ]}
-            solutions={[
-              "One dedicated engineering & growth pod shipping web, app, ads, and SEO together.",
-              "Sub-second production deploys wired directly into CAPI telemetry and CRM webhooks.",
-              "Full GitHub, cloud, and ad-account ownership with transparent weekly releases."
-            ]}
-          />
-        </div>
-      </section>
-
-      {/* ═════════════════════════════════════════════════════════════
-          5. LEADERSHIP & PODS: Asymmetric Spotlight + Pod Matrix
-         ═════════════════════════════════════════════════════════════ */}
-      <section className="py-24 lg:py-28 bg-[#F6F8FC] border-b border-neutral-200">
-        <div className="max-w-7xl mx-auto px-6 space-y-14">
-          <FadeIn className="max-w-2xl">
-            <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#0B5CFF] font-semibold block mb-3">
-              03 · Leadership &amp; Execution Pods
-            </span>
-            <h2
-              className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-neutral-950"
-              style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
-            >
-              The Builders Behind BePrompter
-            </h2>
-          </FadeIn>
-
-          {/* Spotlight Leadership Row paired with Avi Mascot */}
-          <FadeIn>
-            <div className="rounded-3xl bg-white border border-neutral-200 shadow-xs overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
-              <div className="lg:col-span-7 p-8 sm:p-10 lg:p-12 space-y-5">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-2xl bg-[#0B5CFF] text-white font-black text-lg flex items-center justify-center shadow-sm">
-                    SP
-                  </div>
-                  <div>
-                    <h3 className="text-xl sm:text-2xl font-bold text-neutral-950">
-                      Shaurya Pratap
-                    </h3>
-                    <p className="text-xs font-mono uppercase tracking-widest text-[#0B5CFF] font-semibold">
-                      Founder, CEO &amp; Principal Architect
-                    </p>
-                  </div>
+        <div className="max-w-7xl mx-auto px-6 relative z-10 space-y-14">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-8 space-y-4">
+              <FadeIn>
+                <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-blue-400 font-semibold mb-2">
+                  <Radio size={14} />
+                  <span>04 · Owned Media &amp; Distribution Ecosystem</span>
                 </div>
-
-                <p className="text-neutral-600 text-base leading-relaxed max-w-[60ch]">
-                  Directly oversees system design, autonomous workflow guardrails, and technical delivery standards across client implementations—working side-by-side with founders from discovery architecture to production go-live.
-                </p>
-
-                <div className="flex flex-wrap gap-2 pt-2">
-                  {[
-                    "Distributed Web Systems",
-                    "AI Workflow Orchestration",
-                    "High-Speed Commerce",
-                    "Full-Funnel Telemetry"
-                  ].map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-3 py-1.5 rounded-full bg-neutral-100 border border-neutral-200 text-xs font-medium text-neutral-800"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="lg:col-span-5 bg-gradient-to-br from-[#EDF3FF] to-[#F7F9FE] border-t lg:border-t-0 lg:border-l border-neutral-200 h-full flex items-end justify-center pt-8 px-6 min-h-[280px]">
-                <Mascot
-                  variant="self"
-                  glow="blue"
-                  delay={0.15}
-                  className="w-auto"
-                  imgClassName="h-[260px] sm:h-[290px] w-auto object-contain mx-auto"
-                />
-              </div>
-            </div>
-          </FadeIn>
-
-          {/* 4 Specialized Execution Pods (Interactive 2x2 Grid) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {EXECUTION_PODS.map((pod) => {
-              const Icon = pod.icon;
-              const isSelected = selectedPodId === pod.id;
-              return (
-                <div
-                  key={pod.id}
-                  onMouseEnter={() => setSelectedPodId(pod.id)}
-                  onClick={() => handleGo(pod.route)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      handleGo(pod.route);
-                    }
-                  }}
-                  className={`group rounded-3xl p-7 sm:p-8 border transition-all duration-200 cursor-pointer flex flex-col justify-between ${isSelected
-                      ? "bg-[#0A0F1D] border-[#0A0F1D] text-white shadow-xl"
-                      : "bg-white border-neutral-200 text-neutral-900 hover:border-neutral-300 shadow-2xs"
-                    }`}
+                <h2
+                  className="text-3xl sm:text-5xl font-black uppercase tracking-tight leading-[0.96]"
+                  style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
                 >
-                  <div>
-                    <div className="flex items-start justify-between gap-4 mb-5">
-                      <div
-                        className={`w-11 h-11 rounded-2xl flex items-center justify-center ${isSelected
-                            ? "bg-[#0B5CFF] text-white"
-                            : "bg-blue-50 text-[#0B5CFF]"
-                          }`}
-                      >
-                        <Icon size={20} />
+                  Storytelling That Builds Organic Demand At Scale.
+                </h2>
+                <p className="text-neutral-300 text-base leading-relaxed max-w-[62ch] mt-3">
+                  From animated AI reels on Instagram and 20M+ Reddit impressions to our BePrompter podcast and Shaurya Pratap&apos;s founder vlogging channel — distribution sits right at the center of our company DNA.
+                </p>
+              </FadeIn>
+            </div>
+
+            <div className="lg:col-span-4 flex justify-center lg:justify-end">
+              <Mascot
+                variant="self"
+                glow="blue"
+                delay={0.15}
+                className="w-auto"
+                imgClassName="h-[220px] w-auto object-contain"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            {DISTRIBUTION_CHANNELS.map((ch, idx) => {
+              const Icon = ch.icon;
+              return (
+                <FadeIn key={ch.id} delay={idx * 0.08}>
+                  <div className="h-full rounded-3xl bg-white/[0.04] hover:bg-white/[0.07] border border-white/10 p-6 flex flex-col justify-between transition-colors">
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-5">
+                        <div className="w-10 h-10 rounded-xl bg-blue-600/20 border border-blue-500/30 text-blue-400 flex items-center justify-center">
+                          <Icon size={18} />
+                        </div>
+                        <span className="text-[11px] font-mono font-semibold px-2.5 py-1 rounded-full bg-white/10 text-blue-200">
+                          {ch.stat}
+                        </span>
                       </div>
-                      <span
-                        className={`inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider px-3 py-1 rounded-full ${isSelected
-                            ? "bg-white/10 text-blue-300"
-                            : "bg-neutral-100 text-neutral-500"
-                          }`}
+
+                      <div className="text-[11px] font-mono uppercase tracking-widest text-neutral-400 mb-1">
+                        {ch.eyebrow}
+                      </div>
+                      <h3
+                        className="text-xl font-black uppercase tracking-tight text-white mb-2.5"
+                        style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
                       >
-                        <span>Explore pod</span>
+                        {ch.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed mb-6">
+                        {ch.description}
+                      </p>
+                    </div>
+
+                    {ch.href ? (
+                      <a
+                        href={ch.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-400 hover:text-white transition-colors"
+                      >
+                        <span>{ch.cta}</span>
                         <ArrowUpRight size={13} />
-                      </span>
-                    </div>
-
-                    <div
-                      className={`text-[11px] font-mono uppercase tracking-widest mb-1.5 ${isSelected ? "text-blue-400" : "text-neutral-400"
-                        }`}
-                    >
-                      {pod.tag}
-                    </div>
-                    <h3
-                      className="text-2xl font-black uppercase tracking-tight mb-3"
-                      style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
-                    >
-                      {pod.name}
-                    </h3>
-                    <p
-                      className={`text-sm leading-relaxed mb-6 ${isSelected ? "text-neutral-300" : "text-neutral-600"
-                        }`}
-                    >
-                      {pod.summary}
-                    </p>
-                  </div>
-
-                  <div
-                    className={`flex flex-wrap gap-2 pt-4 border-t ${isSelected ? "border-white/10" : "border-neutral-200"
-                      }`}
-                  >
-                    {pod.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className={`text-xs font-mono px-2.5 py-1 rounded-lg ${isSelected
-                            ? "bg-white/10 text-neutral-200"
-                            : "bg-neutral-100 text-neutral-700"
-                          }`}
+                      </a>
+                    ) : ch.route ? (
+                      <button
+                        type="button"
+                        onClick={() => handleGo(ch.route!)}
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-400 hover:text-white transition-colors cursor-pointer self-start"
                       >
-                        {tech}
-                      </span>
-                    ))}
+                        <span>{ch.cta}</span>
+                        <ArrowUpRight size={13} />
+                      </button>
+                    ) : null}
                   </div>
-                </div>
+                </FadeIn>
               );
             })}
           </div>
@@ -687,11 +889,33 @@ export function AboutPage({ onNavigate }: { onNavigate: (page: string) => void }
       </section>
 
       {/* ═════════════════════════════════════════════════════════════
+          5. SILO VS UNIFIED EXECUTION COMPARISON
+         ═════════════════════════════════════════════════════════════ */}
+      <section className="py-24 lg:py-28 bg-white border-b border-neutral-200">
+        <div className="max-w-6xl mx-auto px-6">
+          <AsciiDissolveComparison
+            problemsTitle="Fragmented Vendors"
+            solutionsTitle="The BePrompter Team"
+            problems={[
+              "Separate freelancers for Shopify, Flutter/React Native apps, paid marketing, and technical research.",
+              "Slow handoffs with zero alignment between sales positioning and what engineers ship.",
+              "Agencies optimizing vanity clicks without real product experience or organic distribution proof."
+            ]}
+            solutions={[
+              "Leadership who have personally engineered 15+ systems and reached 20M+ organic impressions.",
+              "Sales engineers, research analysts, Shopify/Flutter developers, and backend pros working in sync.",
+              "Full technical ownership backed by insights from operating our own 10K MAU AI platform."
+            ]}
+          />
+        </div>
+      </section>
+
+      {/* ═════════════════════════════════════════════════════════════
           6. COMPANY & COLLABORATION FAQS
          ═════════════════════════════════════════════════════════════ */}
       <TextRevealFAQs
-        title="Working with BePrompter"
-        subtitle="Clear answers on ownership, sprint delivery, and how our engineering pods plug into your business."
+        title="Questions About Working With Us"
+        subtitle="Clear answers about our team structure, project ownership, and three divisions."
         items={ABOUT_FAQS}
         onContactClick={() => handleGo("contact")}
       />
@@ -712,16 +936,16 @@ export function AboutPage({ onNavigate }: { onNavigate: (page: string) => void }
           <FadeIn>
             <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-blue-400 font-semibold mb-2">
               <ShieldCheck size={14} />
-              <span>Ready to consolidate your digital stack</span>
+              <span>Work directly with our founders &amp; engineering pods</span>
             </div>
             <h2
               className="text-3xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight leading-[0.95]"
               style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
             >
-              Let&apos;s Architect Your Next Release Together.
+              Let&apos;s Build &amp; Distribute Your Next Release.
             </h2>
             <p className="text-neutral-300 text-base sm:text-lg max-w-2xl mx-auto mt-4">
-              Bring us your technical bottleneck or acquisition goal. We will map the storefront, app, AI creative, or SEO sprint roadmap directly on a strategy call.
+              Whether you need a Shopify storefront, Flutter or React Native mobile app, AI shorts &amp; Meta ads, or full-funnel research — talk directly with our team.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4 pt-6">
               <motion.button
@@ -739,7 +963,7 @@ export function AboutPage({ onNavigate }: { onNavigate: (page: string) => void }
                 whileTap={{ scale: 0.97 }}
                 className="inline-flex items-center gap-2 border border-white/25 hover:border-white text-white hover:bg-white/10 font-semibold text-sm px-8 py-4 rounded-full transition-colors cursor-pointer"
               >
-                <span>View Enterprise Work</span>
+                <span>Explore Full Portfolio</span>
                 <Code2 size={15} />
               </motion.button>
             </div>

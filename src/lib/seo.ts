@@ -61,6 +61,14 @@ export const PAGE_SEO: Record<string, PageSEO> = {
     keywords:
       "AI real estate, WhatsApp bot for real estate, real estate CRM automation, real estate lead generation, real estate AI",
   },
+  portfolio: {
+    title: "Portfolio | Selected Digital Experiences & Enterprise Work — BePrompter",
+    description:
+      "Explore BePrompter's selected client portfolio spanning Veer Elegance, Kvatam & Co, Up& Away, HSK Builders, Aaroh, Advait Clinic, BePrompter AI, and Social Media Growth.",
+    canonical: `${BASE_URL}/portfolio`,
+    keywords:
+      "BePrompter portfolio, web development portfolio, e-commerce builds, mobile apps, digital experiences",
+  },
   industries: {
     title: "Industries We Serve | AI Automation for Real Estate, Retail & More — BePrompter",
     description:
@@ -188,7 +196,17 @@ export function useSEO(page: string) {
   useEffect(() => {
     let seo: PageSEO = PAGE_SEO[page] ?? DEFAULT_SEO;
 
-    if (page.startsWith("services/")) {
+    if (page === "portfolio" || page.startsWith("portfolio/")) {
+      const pSlug = page.startsWith("portfolio/") ? page.slice("portfolio/".length).replace(/\/+$/, "") : "";
+      if (pSlug) {
+        seo = {
+          title: `${pSlug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())} | Portfolio — ${SITE_NAME}`,
+          description: PAGE_SEO.portfolio.description,
+          canonical: `${BASE_URL}/portfolio/${pSlug}`,
+          keywords: PAGE_SEO.portfolio.keywords,
+        };
+      }
+    } else if (page.startsWith("services/")) {
       const slug = page.slice("services/".length).replace(/\/+$/, "");
       const cat = getCategoryBySlug(slug);
       const sub = getServiceBySlug(slug);
