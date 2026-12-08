@@ -46,6 +46,8 @@ export interface HelixRibbonHeroProps {
   cta?: { label: string; href: string }
   /** Render the built-in top nav bar inside the stage (default false to defer to host navbar). */
   showNav?: boolean
+  /** Render the 6-card closing grid inside the sticky stage (default true). */
+  showGrid?: boolean
   /** Small label beside the headline. */
   count?: string
   bio?: string
@@ -213,6 +215,7 @@ export function HelixRibbonHero({
   links = DEFAULT_LINKS,
   cta = { label: "Contact Us", href: "/contact" },
   showNav = false,
+  showGrid = true,
   count = "( 12 projects )",
   bio = "BePrompter is a design and engineering studio building interfaces, identities and motion for Client 1, Client 2 and Client 3.",
   scrollHint = "Scroll down",
@@ -286,12 +289,12 @@ export function HelixRibbonHero({
       !l2 ||
       !countEl ||
       !foot ||
-      !grid
+      (showGrid && !grid)
     )
       return
 
     const slices = Array.from(screw.children) as HTMLDivElement[]
-    const cards = Array.from(grid.children) as HTMLDivElement[]
+    const cards = grid ? (Array.from(grid.children) as HTMLDivElement[]) : []
     const n = ribbon.length
     const S = HELIX.slices
 
@@ -451,7 +454,7 @@ export function HelixRibbonHero({
     const shade = new Float32Array(slices.length).fill(-1)
 
     const draw = (force?: boolean) => {
-      const p = cur
+      const p = showGrid ? cur : cur * PHASE.helix[1]
       const { W, H } = L
       if (!W) return
       const calm = reduced
@@ -661,7 +664,7 @@ export function HelixRibbonHero({
       window.removeEventListener("keydown", onUser)
       window.removeEventListener("scroll", onScroll)
     }
-  }, [ready, reduced, autoPlay, greeting, name, portrait, ribbon.length, tiles.length])
+  }, [ready, reduced, autoPlay, greeting, name, portrait, showGrid, ribbon.length, tiles.length])
 
   const letters = (text: string, delay0: number) =>
     Array.from(text).map((c, i) => (
@@ -759,38 +762,40 @@ export function HelixRibbonHero({
           </span>
         </div>
 
-        <div ref={gridRef} className="hrh-grid">
-          {tiles.map((pr, i) => (
-            <button
-              key={pr.title + "-" + i}
-              type="button"
-              data-clickable={Boolean(onSelectProject || pr.href)}
-              onClick={() => {
-                if (onSelectProject) onSelectProject(pr, i)
-                else if (pr.href) window.location.assign(pr.href)
-              }}
-              className="hrh-card"
-            >
-              <div className="hrh-card-img">
-                <img
-                  src={pr.src}
-                  alt={pr.title}
-                  width={720}
-                  height={480}
-                  style={{ maxWidth: "none" }}
-                  loading="lazy"
-                  draggable={false}
-                />
-              </div>
-              <div className="hrh-cap" style={{ opacity: 0 }}>
-                <span>{pr.title}</span>
-                <span>
-                  {i + 1}/{tiles.length}
-                </span>
-              </div>
-            </button>
-          ))}
-        </div>
+        {showGrid && (
+          <div ref={gridRef} className="hrh-grid">
+            {tiles.map((pr, i) => (
+              <button
+                key={pr.title + "-" + i}
+                type="button"
+                data-clickable={Boolean(onSelectProject || pr.href)}
+                onClick={() => {
+                  if (onSelectProject) onSelectProject(pr, i)
+                  else if (pr.href) window.location.assign(pr.href)
+                }}
+                className="hrh-card"
+              >
+                <div className="hrh-card-img">
+                  <img
+                    src={pr.src}
+                    alt={pr.title}
+                    width={720}
+                    height={480}
+                    style={{ maxWidth: "none" }}
+                    loading="lazy"
+                    draggable={false}
+                  />
+                </div>
+                <div className="hrh-cap" style={{ opacity: 0 }}>
+                  <span>{pr.title}</span>
+                  <span>
+                    {i + 1}/{tiles.length}
+                  </span>
+                </div>
+              </button>
+            ))}
+          </div>
+        )}
 
         <div ref={footRef} className="hrh-foot">
           <p className="hrh-bio hrh-fade">{bio}</p>

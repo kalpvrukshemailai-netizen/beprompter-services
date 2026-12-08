@@ -5436,3 +5436,44 @@
 .bp-portfolio-root .app-shell {
   min-height: calc(100vh - 64px);
 }
+.bp-portfolio-root .index-view-orange {
+  background: #f2140c;
+  color: #f7f3ee;
+  padding-top: 8px;
+}
+.bp-portfolio-root .index-view-orange .eyebrow {
+  color: rgba(247, 243, 238, 0.88);
+}
+.bp-portfolio-root .index-view-orange .eyebrow-dot {
+  background: #f7f3ee;
+  box-shadow: 0 0 0 4px rgba(247, 243, 238, 0.22);
+}
+.bp-portfolio-root .index-view-orange .card-meta {
+  color: rgba(247, 243, 238, 0.85);
+}
+.bp-portfolio-root .index-view-orange .card-title-row h2 {
+  color: #f7f3ee;
+}
+.bp-portfolio-root .index-view-orange .card-visual {
+  border-radius: 6px;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(247, 243, 238, 0.24);
+}
+.bp-portfolio-root .index-view-orange .card-open,
+.bp-portfolio-root .index-view-orange [class*="-card-explore"] {
+  background: rgba(255, 255, 255, 0.14);
+  color: #f7f3ee;
+  border: 1px solid rgba(247, 243, 238, 0.42);
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+.bp-portfolio-root .index-view-orange .project-index-card:hover .card-open,
+.bp-portfolio-root .index-view-orange .project-index-card:hover [class*="-card-explore"] {
+  background: #f7f3ee;
+  color: #14110f;
+  border-color: #f7f3ee;
+}
+.bp-portfolio-root .index-view-orange .index-footer {
+  border-top-color: rgba(247, 243, 238, 0.26);
+  color: rgba(247, 243, 238, 0.82);
+}
