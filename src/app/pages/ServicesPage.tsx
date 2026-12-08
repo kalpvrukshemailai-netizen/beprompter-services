@@ -17,37 +17,37 @@ interface ServicesPageProps {
 
 const HERO_MOSAIC_TILES = [
   {
-    src: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=420&q=75",
+    src: "/assets/beprompter-feed-desktop.webp",
     pos: "top-[10%] left-[18%] w-32 h-24",
     delay: 0
   },
   {
-    src: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=420&q=75",
+    src: "/assets/aaroh-home-mobile.webp",
     pos: "top-[7%] left-[44%] w-28 h-20",
     delay: 0.15
   },
   {
-    src: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=420&q=75",
+    src: "/assets/upaway-shop-desktop.webp",
     pos: "top-[12%] right-[16%] w-36 h-24",
     delay: 0.25
   },
   {
-    src: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=420&q=75",
+    src: "/assets/veer-collections-desktop.webp",
     pos: "top-[38%] left-[5%] w-32 h-22",
     delay: 0.1
   },
   {
-    src: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=420&q=75",
+    src: "/assets/social-veer-elegance-grid.webp",
     pos: "bottom-[16%] left-[24%] w-36 h-24",
     delay: 0.3
   },
   {
-    src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=420&q=75",
+    src: "/assets/hsk-matrix-desktop.webp",
     pos: "bottom-[22%] right-[18%] w-32 h-24",
     delay: 0.2
   },
   {
-    src: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=420&q=75",
+    src: "/assets/kvatam-home-desktop.webp",
     pos: "bottom-[10%] right-[8%] w-36 h-24",
     delay: 0.35
   }

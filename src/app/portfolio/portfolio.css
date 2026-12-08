@@ -18,7 +18,7 @@
 .bp-portfolio-root button, .bp-portfolio-root a { font: inherit; }
 .bp-portfolio-root button { color: inherit; }
 .bp-portfolio-root a { color: inherit; }
-.bp-portfolio-root .app-shell { min-height: 100vh; overflow: hidden; background: var(--paper); transition: opacity .18s ease, transform .18s ease; }
+.bp-portfolio-root .app-shell { min-height: 100vh; overflow-x: clip; background: var(--paper); transition: opacity .18s ease, transform .18s ease; }
 .bp-portfolio-root .app-shell.is-transitioning { opacity: .4; transform: translateX(12px); }
 .bp-portfolio-root .topbar { height: 76px; padding: 0 clamp(22px, 4vw, 72px); display: flex; align-items: center; gap: 20px; border-bottom: 1px solid var(--line); background: rgba(250, 241, 233, .88); position: relative; z-index: 5; }
 .bp-portfolio-root .brand-lockup { display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none; cursor: pointer; font-size: 15px; font-weight: 700; letter-spacing: -.045em; }

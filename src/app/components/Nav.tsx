@@ -5,6 +5,7 @@ import type { User as SupabaseUser } from "@supabase/supabase-js";
 import { resolveUserRole, isAdminEmail } from "@/lib/supabase";
 
 import beLogo from "@/imports/BE-logo.jpeg";
+import { WhiteContactOrbitButton } from "@/app/components/ui/microkit-white-contact-orbit-button";
 
 /* ══════════════════════════════════════════════════════════
    NAV CONFIGURATION — Automaly-style sections & sub-items
@@ -566,13 +567,12 @@ export function Nav({ currentPage, onNavigate, user, userRole, navTint }: NavPro
                 Sign In
               </motion.button>
             )}
-            <motion.button onClick={() => go("contact")}
-              className="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold tracking-widest uppercase px-6 py-2.5 rounded-full shadow-md transition-colors cursor-pointer flex items-center gap-1.5"
-              style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
-              whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>
-              <span>Contact Us</span>
-              <ArrowUpRight size={13} />
-            </motion.button>
+            <WhiteContactOrbitButton
+              size="sm"
+              bordered={!isDarkNav}
+              label="Contact Us"
+              onClick={() => go("contact")}
+            />
           </div>
 
           {/* ─── Mobile Hamburger ─── */}

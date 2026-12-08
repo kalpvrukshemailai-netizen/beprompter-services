@@ -52,7 +52,7 @@ function GlobalBuildingBg() {
     <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none bg-white">
       <motion.div style={{ y: y1 }} className="absolute inset-0">
         <motion.img
-          src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop"
+          src="/assets/kvatam-home-desktop.webp"
           initial={{ opacity: 0 }}
           animate={{ opacity: 0.04 }}
           transition={{ duration: 1.5 }}

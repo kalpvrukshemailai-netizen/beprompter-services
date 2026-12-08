@@ -11,40 +11,22 @@ export type MarqueeReview = {
 
 const DEFAULT_REVIEWS: MarqueeReview[] = [
   {
-    name: "Sarah Mitchel",
-    username: "CTO · Ility",
+    name: "Yashivi Shah",
+    username: "Verified Client Partner",
     body: "“BePrompter transformed our customer platform and core architecture. Execution speed and reliability exceeded every benchmark we set.”",
     accent: "bg-blue-600 text-white",
   },
   {
-    name: "James Okafor",
-    username: "Managing Director · MOXY",
+    name: "Moxit Mehta",
+    username: "Verified Client Partner",
     body: "“From brand system to full-stack product launch, BePrompter delivered on time, on budget, and without handoff friction.”",
     accent: "bg-neutral-900 text-white",
   },
   {
-    name: "Dr. Priya Nair",
-    username: "Co-Founder & CEO · Edfundo",
-    body: "“Their automated CRM, WhatsApp, and paid acquisition workflows generated 580% ROI in the first six months.”",
+    name: "Santosh Prasad",
+    username: "Verified Client Partner",
+    body: "“Their automated CRM, WhatsApp, and acquisition workflows delivered measurable growth while one team handled everything end to end.”",
     accent: "bg-emerald-600 text-white",
-  },
-  {
-    name: "Rohan Mehta",
-    username: "Head of Digital Growth",
-    body: "“Transparent weekly sprints, clean TypeScript code, and measurable storefront speed gains across mobile checkout.”",
-    accent: "bg-indigo-600 text-white",
-  },
-  {
-    name: "Aarav Kapoor",
-    username: "Founder · Studio K",
-    body: "“Moving our Shopify Plus storefront to headless Hydrogen lifted conversion rates immediately while dropping mobile load times under 1s.”",
-    accent: "bg-sky-600 text-white",
-  },
-  {
-    name: "Elena Vance",
-    username: "VP Product · FinStack",
-    body: "“One dedicated engineering team handling React, native iOS/Android, and technical SEO saved us months of agency coordination.”",
-    accent: "bg-violet-600 text-white",
   },
 ];
 
@@ -102,20 +84,19 @@ export default function TestimonialMarquee({
 }: {
   reviews?: MarqueeReview[];
 }) {
-  const mid = Math.ceil(reviews.length / 2);
-  const firstRow = reviews.slice(0, mid);
-  const secondRow = reviews.slice(mid);
+  const firstRow = reviews;
+  const secondRow = reviews.length > 1 ? [...reviews.slice(1), reviews[0]] : reviews;
 
   return (
     <div className="relative flex w-full flex-col items-center justify-center overflow-hidden py-2">
       <Marquee pauseOnHover className="[--duration:26s]">
-        {firstRow.map((review) => (
-          <ReviewCard key={review.name} {...review} />
+        {firstRow.map((review, idx) => (
+          <ReviewCard key={`r1-${idx}-${review.name}`} {...review} />
         ))}
       </Marquee>
       <Marquee reverse pauseOnHover className="[--duration:26s] mt-2">
-        {secondRow.map((review) => (
-          <ReviewCard key={review.name} {...review} />
+        {secondRow.map((review, idx) => (
+          <ReviewCard key={`r2-${idx}-${review.name}`} {...review} />
         ))}
       </Marquee>
       <div className="pointer-events-none absolute inset-y-0 left-0 w-1/6 sm:w-1/4 bg-gradient-to-r from-white to-transparent" />

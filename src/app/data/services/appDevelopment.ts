@@ -12,7 +12,7 @@ export const APP_DEVELOPMENT_CATEGORY: ServiceCategory = {
   overviewBody:
     "We engineer mobile apps in Flutter and React Native built for consumer retention and operational reliability—taking your product from interactive Figma prototypes to App Store and Play Store launch.",
   heroImage:
-    "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1920&q=85",
+    "/assets/beprompter-feed-mobile.webp",
   accentGradient: "from-cyan-600/30 via-slate-900/70 to-black/85",
   ctaLabel: "Explore App Development",
   metrics: [
@@ -39,7 +39,7 @@ export const APP_DEVELOPMENT_CATEGORY: ServiceCategory = {
       description:
         "Build expressive, ultra-smooth consumer and enterprise mobile apps with Flutter. We deliver consistent design, offline caching, native device features, and rapid release cycles across both iOS and Android.",
       heroImage:
-        "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1920&q=85",
+        "/assets/aaroh-home-mobile.webp",
       heroBullets: [
         "Single Dart codebase rendering 60fps across both iOS and Android",
         "Clean Riverpod/Bloc architecture, offline sync & Firebase push notifications",
@@ -85,7 +85,7 @@ export const APP_DEVELOPMENT_CATEGORY: ServiceCategory = {
           { value: "42%", label: "Lower Dev Spend" }
         ],
         image:
-          "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=85",
+          "/assets/beprompter-wallet-mobile.webp",
         accentColor: "#06b6d4"
       },
       process: [
@@ -138,7 +138,7 @@ export const APP_DEVELOPMENT_CATEGORY: ServiceCategory = {
       description:
         "Leverage the React ecosystem to ship reliable native iOS and Android apps with React Native & Expo—sharing types, API clients, and business logic seamlessly with your web platform.",
       heroImage:
-        "https://images.unsplash.com/photo-1526498460520-4c246339dccb?auto=format&fit=crop&w=1920&q=85",
+        "/assets/upaway-home-mobile.webp",
       heroBullets: [
         "TypeScript + Expo New Architecture sharing business logic with React web",
         "Instant Over-The-Air (OTA) updates for bugfixes without store wait times",
@@ -223,7 +223,7 @@ export const APP_DEVELOPMENT_CATEGORY: ServiceCategory = {
       description:
         "Not sure whether Flutter or React Native fits your product better? We match the right framework to your roadmap and deliver complete iOS + Android mobile products from concept to scale.",
       heroImage:
-        "https://images.unsplash.com/photo-1555774698-0b77e0d5fac6?auto=format&fit=crop&w=1920&q=85",
+        "/assets/kvatam-showroom-mobile.webp",
       metrics: [
         { stat: "40%", label: "Budget Saved" },
         { stat: "2 Stores", label: "Simultaneous Launch" },
@@ -303,7 +303,7 @@ export const APP_DEVELOPMENT_CATEGORY: ServiceCategory = {
       description:
         "Great mobile apps win on clarity and speed of interaction. We design complete mobile UI systems, interactive Figma flows, and motion specs ready for Flutter or React Native engineering.",
       heroImage:
-        "https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=1920&q=85",
+        "/assets/advait-home-mobile.webp",
       metrics: [
         { stat: "10 Days", label: "Clickable Prototype" },
         { stat: "100%", label: "Component System" },
@@ -381,7 +381,7 @@ export const APP_DEVELOPMENT_CATEGORY: ServiceCategory = {
       description:
         "Every fast mobile app depends on a rock-solid backend. We architect secure REST/GraphQL APIs, OTP & OAuth authentication, real-time chat/status sync, and cloud storage.",
       heroImage:
-        "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1920&q=85",
+        "/assets/hsk-home-mobile.webp",
       metrics: [
         { stat: "< 80ms", label: "API Latency" },
         { stat: "RLS", label: "Row-Level Security" },
@@ -460,7 +460,7 @@ export const APP_DEVELOPMENT_CATEGORY: ServiceCategory = {
       description:
         "Avoid weeks of review rejections. We configure signing certificates, privacy manifests, store screenshots, ASO metadata, and automated release pipelines so your app ships smoothly.",
       heroImage:
-        "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1920&q=85",
+        "/assets/aaroh-product-mobile.webp",
       metrics: [
         { stat: "1st Pass", label: "Review Readiness" },
         { stat: "ASO", label: "Store Listing Setup" },

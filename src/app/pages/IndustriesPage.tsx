@@ -1,6 +1,10 @@
 import { useRef } from "react";
 import { motion } from "motion/react";
 import { ArrowRight, Sparkles, PlusCircle } from "lucide-react";
+import { Card } from "@/app/components/ui/card";
+import { Spotlight } from "@/app/components/ui/spotlight";
+import { SplineScene } from "@/app/components/ui/splite";
+import { WhiteContactOrbitButton } from "@/app/components/ui/microkit-white-contact-orbit-button";
 
 export interface IndustryItem {
   id: string;
@@ -38,29 +42,49 @@ export function IndustriesPage({
 }) {
   return (
     <div className="bg-white min-h-screen text-neutral-900" style={{ fontFamily: "'Inter', sans-serif" }}>
-      {/* ─── Hero Section ─── */}
-      <section className="pt-32 pb-20 border-b border-neutral-100">
+      {/* ─── Interactive 3D Spline Hero Section ─── */}
+      <section className="pt-28 sm:pt-32 pb-16 border-b border-neutral-100">
         <div className="max-w-7xl mx-auto px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-4xl"
-          >
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-neutral-100 text-neutral-700 text-xs font-semibold tracking-wider uppercase mb-6">
-              <Sparkles size={13} className="text-[#0B5CFF]" />
-              <span>Target Verticals</span>
+          <Card className="w-full min-h-[540px] lg:h-[580px] bg-black/[0.96] border-neutral-800 relative overflow-hidden rounded-3xl shadow-2xl">
+            <Spotlight
+              className="-top-40 left-0 md:left-60 md:-top-20"
+              size={340}
+              fill="#ffffff"
+            />
+
+            <div className="flex flex-col lg:flex-row h-full">
+              {/* Left Content */}
+              <div className="flex-1 p-8 sm:p-12 lg:p-14 relative z-10 flex flex-col justify-center">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-neutral-200 text-xs font-semibold tracking-wider uppercase mb-6 w-fit">
+                  <Sparkles size={13} className="text-blue-400" />
+                  <span>Target Verticals · Interactive 3D</span>
+                </div>
+                <h1
+                  className="text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight leading-[1.02] bg-clip-text text-transparent bg-gradient-to-b from-neutral-50 to-neutral-400"
+                  style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                >
+                  Tailored AI systems for specialized domains.
+                </h1>
+                <p className="mt-5 text-neutral-300 text-base sm:text-lg leading-relaxed max-w-lg">
+                  We engineer specialized autonomous agents, CRM workflows, and intelligent copilots tailored to the exact regulatory and operational demands of our partner industries.
+                </p>
+                <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                  <WhiteContactOrbitButton
+                    label="Consult Architect"
+                    onClick={() => onNavigate("contact")}
+                  />
+                </div>
+              </div>
+
+              {/* Right 3D Spline Canvas */}
+              <div className="flex-1 min-h-[340px] lg:min-h-full relative">
+                <SplineScene
+                  scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"
+                  className="w-full h-full"
+                />
+              </div>
             </div>
-            <h1
-              className="text-neutral-950 font-black tracking-tight leading-[0.95] mb-8"
-              style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "clamp(2.75rem, 6vw, 5.5rem)" }}
-            >
-              TAILORED AI SYSTEMS<br />FOR SPECIALIZED DOMAINS.
-            </h1>
-            <p className="text-neutral-600 text-lg md:text-xl leading-relaxed max-w-2xl">
-              We engineer specialized autonomous agents, CRM workflows, and intelligent copilots tailored to the exact regulatory and operational demands of our partner industries.
-            </p>
-          </motion.div>
+          </Card>
         </div>
       </section>
 

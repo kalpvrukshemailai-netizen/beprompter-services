@@ -12,7 +12,7 @@ export const WEB_DEVELOPMENT_CATEGORY: ServiceCategory = {
   overviewBody:
     "We architect fast, scalable web platforms centered around WooCommerce and Shopify—combining clean design systems, custom checkout workflows, ERP/payment integrations, and sub-2-second performance.",
   heroImage:
-    "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1920&q=85",
+    "/assets/veer-home-desktop.webp",
   accentGradient: "from-blue-600/35 via-indigo-950/60 to-black/85",
   ctaLabel: "Explore Web Development",
   metrics: [
@@ -39,7 +39,7 @@ export const WEB_DEVELOPMENT_CATEGORY: ServiceCategory = {
       description:
         "Launch or upgrade a high-converting WooCommerce storefront with custom themes, lightweight plugins, multi-currency checkout, and automated shipping & CRM sync—without bloated templates slowing down your store.",
       heroImage:
-        "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1920&q=85",
+        "/assets/upaway-home-desktop.webp",
       heroBullets: [
         "Custom lightweight WooCommerce themes with zero heavy page-builder bloat",
         "One-page checkout, Razorpay/Stripe/UPI & automated courier integrations",
@@ -86,7 +86,7 @@ export const WEB_DEVELOPMENT_CATEGORY: ServiceCategory = {
           { value: "1.3s", label: "Average Page Load" }
         ],
         image:
-          "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=85",
+          "/assets/veer-collections-desktop.webp",
         accentColor: "#2563FF"
       },
       process: [
@@ -141,7 +141,7 @@ export const WEB_DEVELOPMENT_CATEGORY: ServiceCategory = {
       description:
         "We design and develop bespoke Shopify stores using clean Liquid code, modular OS 2.0 sections, fast product filtering, and conversion-tested cart drawers so your brand stands out and turns ad clicks into orders.",
       heroImage:
-        "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1920&q=85",
+        "/assets/upaway-shop-desktop.webp",
       heroBullets: [
         "Bespoke Shopify OS 2.0 Liquid themes engineered for 95+ mobile Lighthouse",
         "Native slide-cart upsells, volume bundles & COD/UPI checkout flows",
@@ -188,7 +188,7 @@ export const WEB_DEVELOPMENT_CATEGORY: ServiceCategory = {
           { value: "96", label: "Mobile Speed Score" }
         ],
         image:
-          "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=85",
+          "/assets/veer-product-desktop.webp",
         accentColor: "#0ea5e9"
       },
       process: [
@@ -243,7 +243,7 @@ export const WEB_DEVELOPMENT_CATEGORY: ServiceCategory = {
       description:
         "When your business needs a tailored web application, booking platform, client portal, or interactive brand site, we engineer modern React & Next.js systems built for reliability and speed.",
       heroImage:
-        "https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=1920&q=85",
+        "/assets/kvatam-home-desktop.webp",
       metrics: [
         { stat: "< 1s", label: "Edge Render Time" },
         { stat: "100%", label: "Tailored Architecture" },
@@ -324,7 +324,7 @@ export const WEB_DEVELOPMENT_CATEGORY: ServiceCategory = {
       description:
         "Before spending another dollar on ads, unlock hidden revenue from the visitors already landing on your Shopify or WooCommerce site through Core Web Vitals optimization and checkout CRO.",
       heroImage:
-        "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1920&q=85",
+        "/assets/beprompter-studio-desktop.webp",
       metrics: [
         { stat: "+35%", label: "Avg Checkout Lift" },
         { stat: "-55%", label: "Bounce Rate Drop" },
@@ -405,7 +405,7 @@ export const WEB_DEVELOPMENT_CATEGORY: ServiceCategory = {
       description:
         "Scale high-volume brands across regions, currencies, and B2B/D2C channels using Shopify Plus, Checkout Extensibility, and blazing-fast Next.js or Hydrogen storefronts.",
       heroImage:
-        "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1920&q=85",
+        "/assets/advait-home-desktop.webp",
       metrics: [
         { stat: "10K+", label: "Orders / Hour Ready" },
         { stat: "Multi", label: "Currency & Markets" },
@@ -485,7 +485,7 @@ export const WEB_DEVELOPMENT_CATEGORY: ServiceCategory = {
       description:
         "Eliminate manual CSV exports and order mistakes. We build reliable two-way bridges between your WooCommerce or Shopify store and your payment gateways, logistics partners, accounting tools, and WhatsApp/CRM workflows.",
       heroImage:
-        "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1920&q=85",
+        "/assets/hsk-home-desktop.webp",
       metrics: [
         { stat: "2-Way", label: "Real-Time Sync" },
         { stat: "0", label: "Manual Order Entry" },

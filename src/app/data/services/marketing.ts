@@ -12,7 +12,7 @@ export const MARKETING_CATEGORY: ServiceCategory = {
   overviewBody:
     "Paid ads fail when creatives go stale. We combine rapid AI video generation with structured Meta and Google ad buying—delivering endless fresh creative hooks, clean CAPI tracking, and measurable ROAS.",
   heroImage:
-    "https://images.unsplash.com/photo-1533750349088-cd871a92f312?auto=format&fit=crop&w=1920&q=85",
+    "/assets/social-veer-elegance-grid.webp",
   accentGradient: "from-violet-600/35 via-slate-950/65 to-black/85",
   ctaLabel: "Explore Marketing",
   metrics: [
@@ -40,7 +40,7 @@ export const MARKETING_CATEGORY: ServiceCategory = {
       description:
         "Stop burning budget on boosted posts. We structure high-intent prospecting, retargeting, and Advantage+ shopping campaigns across Meta and paid social with daily optimization and transparent ROAS reporting.",
       heroImage:
-        "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1920&q=85",
+        "/assets/social-kvatam-profile-grid.webp",
       heroBullets: [
         "Structured cold prospecting, Advantage+ shopping & dynamic retargeting",
         "Weekly fresh creative hook testing to beat ad fatigue",
@@ -126,7 +126,7 @@ export const MARKETING_CATEGORY: ServiceCategory = {
       description:
         "Produce cinematic product promos, mascot-led brand reels, AI spokesperson ads, and multi-language video variations in days instead of months—designed specifically for Instagram Reels, Meta Ads, and landing pages.",
       heroImage:
-        "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1920&q=85",
+        "/assets/social-maruti-grid.webp",
       heroBullets: [
         "Cinematic AI commercials, product reveals & mascot reels in days",
         "Multiple 3-second opening hooks per video for paid ad A/B testing",
@@ -210,7 +210,7 @@ export const MARKETING_CATEGORY: ServiceCategory = {
       description:
         "On modern ad platforms, creative is targeting. We design direct-response static ads, comparison graphics, carousel stories, and motion snippets engineered to raise CTR and lower acquisition cost.",
       heroImage:
-        "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1920&q=85",
+        "/assets/social-veer-arts-grid.webp",
       metrics: [
         { stat: "+2.1x", label: "Avg CTR Improvement" },
         { stat: "Weekly", label: "Creative Batches" },
@@ -289,7 +289,7 @@ export const MARKETING_CATEGORY: ServiceCategory = {
       description:
         "Reach customers the exact moment they search for your products or services. We structure tight keyword campaigns, Google Shopping feeds, and negative keyword shields that eliminate wasted clicks.",
       heroImage:
-        "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1920&q=85",
+        "/assets/beprompter-feed-desktop.webp",
       metrics: [
         { stat: "High", label: "Buyer Search Intent" },
         { stat: "Clean", label: "Merchant Center Feed" },
@@ -368,7 +368,7 @@ export const MARKETING_CATEGORY: ServiceCategory = {
       description:
         "Most visitors don't buy on their first click. We build multi-step retargeting sequences across Meta, WhatsApp, and landing pages that handle objections and bring warm prospects back to convert.",
       heroImage:
-        "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1920&q=85",
+        "/assets/social-maruti-profile.webp",
       metrics: [
         { stat: "2.4x", label: "Recovered Conversions" },
         { stat: "< 60s", label: "Lead Follow-Up" },
@@ -447,7 +447,7 @@ export const MARKETING_CATEGORY: ServiceCategory = {
       description:
         "Browser ad blockers and iOS privacy restrictions hide up to 30% of conversions from standard pixels. We configure clean server-side Meta Conversions API (CAPI), GTM, and deduplicated events so your ads learn faster.",
       heroImage:
-        "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=1920&q=85",
+        "/assets/social-veer-arts-profile.webp",
       metrics: [
         { stat: "9.0+", label: "Event Match Quality" },
         { stat: "0", label: "Duplicate Events" },

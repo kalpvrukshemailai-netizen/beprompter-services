@@ -281,10 +281,10 @@ export function ServiceDetailPage({ slug, onNavigate }: ServiceDetailPageProps) 
 
   // ── STANDALONE FULL-LENGTH DEDICATED SERVICE PAGE (/services/woocommerce-development, etc.) ──
   const processImages = [
-    "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1600&q=85",
-    "https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=1600&q=85",
-    "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1600&q=85",
-    "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=1600&q=85"
+    "/assets/beprompter-feed-desktop.webp",
+    "/assets/aaroh-home-desktop.webp",
+    "/assets/veer-collections-desktop.webp",
+    "/assets/hsk-matrix-desktop.webp"
   ];
 
   const helixSlides: DeckPhoto[] = [
@@ -299,7 +299,7 @@ export function ServiceDetailPage({ slug, onNavigate }: ServiceDetailPageProps) 
     {
       src:
         activeService.capabilities[1]?.image ??
-        "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=85",
+        "/assets/beprompter-studio-desktop.webp",
       title: activeService.testimonial.impact,
       alt: `${activeService.testimonial.author} review`,
       credit: `“${activeService.testimonial.quote.slice(0, 115)}...” — ${

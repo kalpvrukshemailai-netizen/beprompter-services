@@ -29,27 +29,24 @@ const CLIENTS = [
 
 const TESTIMONIALS = [
   {
-    name: "Sarah Mitchel", role: "CEO, Nova Retail",
-    quote: "BePrompter transformed our customer experience. The AI platform they built exceeded every KPI we set. The team was professional, responsive, and genuinely invested in our success.",
-    img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop&auto=format&facepad=3",
+    name: "Yashivi Shah",
+    role: "Verified Client Partner",
+    quote: "BePrompter transformed our customer experience. The digital platform they engineered exceeded every benchmark we set, with a responsive team genuinely invested in our growth.",
+    img: "/assets/veer-product-desktop.webp",
     rating: 5,
   },
   {
-    name: "James Okafor", role: "CTO, Apex Fintech",
-    quote: "From brand identity to our full SaaS web app — delivered on time, on budget, and miles ahead of what we imagined possible. BePrompter is the only agency we trust.",
-    img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&auto=format&facepad=3",
+    name: "Moxit Mehta",
+    role: "Verified Client Partner",
+    quote: "From brand identity to our full-stack web and app launch — delivered on schedule, cleanly documented, and built without agency handoff friction.",
+    img: "/assets/beprompter-studio-desktop.webp",
     rating: 5,
   },
   {
-    name: "Dr. Priya Nair", role: "Marketing Director, Meridian Health",
-    quote: "The marketing strategy they crafted generated 580% ROI in the first six months. The data-driven approach is second to none — real analytics, real results.",
-    img: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=200&fit=crop&auto=format&facepad=3",
-    rating: 5,
-  },
-  {
-    name: "Tom Watkins", role: "Founder, CoreLogic",
-    quote: "They rebuilt our entire digital presence from the ground up. The UX improvements alone increased conversions by 140%. A game-changing partnership.",
-    img: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop&auto=format&facepad=3",
+    name: "Santosh Prasad",
+    role: "Verified Client Partner",
+    quote: "Their execution across automation, performance creatives, and conversion UX delivered clear analytics and measurable revenue growth within weeks.",
+    img: "/assets/advait-home-desktop.webp",
     rating: 5,
   },
 ];
@@ -116,7 +113,7 @@ export function ClientsPage({ onNavigate }: { onNavigate: (p: string) => void })
             </h2>
           </AnimReveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {TESTIMONIALS.map((t, i) => (
               <motion.div
                 key={t.name}

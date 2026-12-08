@@ -12,7 +12,7 @@ export const SEO_SERVICES_CATEGORY: ServiceCategory = {
   overviewBody:
     "Paid ads stop the second you pause spend. Our SEO Services turn Google Search into a compounding asset—combining technical crawl fixes, Shopify & WooCommerce SEO, on-page content optimization, and local authority.",
   heroImage:
-    "https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?auto=format&fit=crop&w=1920&q=85",
+    "/assets/hsk-matrix-desktop.webp",
   accentGradient: "from-emerald-600/30 via-slate-950/65 to-black/85",
   ctaLabel: "Explore SEO Services",
   metrics: [
@@ -40,7 +40,7 @@ export const SEO_SERVICES_CATEGORY: ServiceCategory = {
       description:
         "We research high-intent keywords your actual customers search before buying, fix technical roadblocks holding your domain back, and optimize every key landing, collection, and service page to climb Google rankings.",
       heroImage:
-        "https://images.unsplash.com/photo-1571786256017-aee7a0c009b6?auto=format&fit=crop&w=1920&q=85",
+        "/assets/beprompter-assistant-desktop.webp",
       heroBullets: [
         "Commercial buyer-intent keyword mapping directly to revenue pages",
         "Code-level technical fixes + on-page copy & internal link upgrades",
@@ -124,7 +124,7 @@ export const SEO_SERVICES_CATEGORY: ServiceCategory = {
       description:
         "E-commerce sites face unique SEO traps like duplicate collection URLs, thin product descriptions, and missing Product schema. We structure your Shopify or WooCommerce catalog so buyers find your products organically.",
       heroImage:
-        "https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=1920&q=85",
+        "/assets/advait-treatments-desktop.webp",
       metrics: [
         { stat: "Rich", label: "Product Snippets" },
         { stat: "0", label: "Duplicate Filter URLs" },
@@ -203,7 +203,7 @@ export const SEO_SERVICES_CATEGORY: ServiceCategory = {
       description:
         "Great content won't rank if search engines struggle to crawl or render your site. We run deep technical audits and directly implement the code-level fixes for speed, indexing, and site migrations.",
       heroImage:
-        "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=85",
+        "/assets/kvatam-stone-detail-desktop.webp",
       metrics: [
         { stat: "100%", label: "Sitemap & Robots Clean" },
         { stat: "90+", label: "Core Web Vitals" },
@@ -282,7 +282,7 @@ export const SEO_SERVICES_CATEGORY: ServiceCategory = {
       description:
         "Turn thin pages into authoritative ranking assets. We optimize titles, headings, semantic coverage, FAQs, and internal links so your pages rank higher and convert readers into inquiries.",
       heroImage:
-        "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1920&q=85",
+        "/assets/hsk-consultation-desktop.webp",
       metrics: [
         { stat: "+CTR", label: "Compelling Titles" },
         { stat: "Clear", label: "Heading Hierarchy" },
@@ -361,7 +361,7 @@ export const SEO_SERVICES_CATEGORY: ServiceCategory = {
       description:
         "When local customers search for services near them, the top 3 Map Pack results win most of the calls. We optimize your Google Business Profile, local landing pages, citations, and review velocity.",
       heroImage:
-        "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1920&q=85",
+        "/assets/aaroh-explorer-desktop.webp",
       metrics: [
         { stat: "Top 3", label: "Map Pack Focus" },
         { stat: "GBP", label: "Profile Optimization" },
@@ -440,7 +440,7 @@ export const SEO_SERVICES_CATEGORY: ServiceCategory = {
       description:
         "Help search engines and AI answer engines understand your brand, products, pricing, and FAQs unambiguously using validated schema.org JSON-LD markup.",
       heroImage:
-        "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1920&q=85",
+        "/assets/upaway-product-desktop.webp",
       metrics: [
         { stat: "100%", label: "Rich Results Valid" },
         { stat: "JSON-LD", label: "Clean Markup" },

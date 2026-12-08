@@ -12,6 +12,7 @@ import {
   type CSSProperties,
   type RefObject
 } from "react";
+import { Mascot } from "@/app/components/Mascot";
 
 export type { DeckPhoto, GalleryDeck };
 export type LiquidGlassCirclePlayerProps = DeckCarouselProps;
@@ -492,6 +493,8 @@ function DeckPlayer({
   const root = useRef<HTMLElement>(null);
   const scene = useRef<HTMLDivElement>(null);
   const shadow = useRef<HTMLDivElement>(null);
+  const conductorRef = useRef<HTMLDivElement>(null);
+  const handPulseRef = useRef<HTMLDivElement>(null);
   const cards = useRef<(HTMLElement | null)[]>([]);
   const elapsed = useRef(0);
   const complete = useRef(onComplete);
@@ -625,6 +628,28 @@ function DeckPlayer({
         const x = (side === "left" ? -1 : 1) * layout.floorX * (1 - lift);
         shadow.current.style.transform = `translate(-50%, -50%) translate(${x}px,${layout.floorY + layout.cardHeight * 0.19}px) scale(${1 + lift * 0.45})`;
         shadow.current.style.opacity = String(still ? 0 : 0.31 * (1 - lift));
+      }
+      if (conductorRef.current) {
+        if (single) {
+          conductorRef.current.style.transform = "translate3d(0,0,0)";
+        } else {
+          const turnPhase = display * count * Math.PI * 2;
+          const pushWave = Math.sin(turnPhase);
+          const forward = (pushWave + 1) * 0.5;
+          const shiftX = (pushWave * 15).toFixed(1);
+          const shiftY = (Math.abs(pushWave) * -6).toFixed(1);
+          const leanDeg = (pushWave * 4.5).toFixed(2);
+          const scale = (1 + forward * 0.035).toFixed(3);
+          conductorRef.current.style.transform = `translate3d(${shiftX}px, ${shiftY}px, 0) rotateZ(${leanDeg}deg) scale(${scale})`;
+
+          if (handPulseRef.current) {
+            const isOrbiting = frame.phase === "Orbiting";
+            handPulseRef.current.style.transform = `scale(${(0.65 + forward * 0.85).toFixed(3)})`;
+            handPulseRef.current.style.opacity = isOrbiting
+              ? (0.25 + forward * 0.7).toFixed(3)
+              : "0";
+          }
+        }
       }
       if (activeRef.current !== index) {
         activeRef.current = index;
@@ -886,6 +911,27 @@ function DeckPlayer({
           }
         }}
       >
+        {/* Synchronized Avi Conductor pushing & rotating the frosted glass orbit */}
+        <div
+          ref={conductorRef}
+          aria-hidden="true"
+          className="hidden lg:block pointer-events-none absolute left-4 xl:left-10 bottom-10 z-[1] w-[140px] xl:w-[172px] origin-bottom will-change-transform"
+        >
+          <div className="relative">
+            {/* Kinetic Cobalt Push Impulse Ring right at Avi's outstretched palm */}
+            <div
+              ref={handPulseRef}
+              className="pointer-events-none absolute top-[21%] -right-2 w-10 h-10 rounded-full border-2 border-blue-400/75 bg-blue-500/25 blur-[1px] opacity-0 transition-opacity duration-150"
+            />
+            <Mascot
+              variant="self-leaning"
+              glow="blue"
+              delay={0.08}
+              className="w-full"
+              imgClassName="w-full h-auto"
+            />
+          </div>
+        </div>
         <div
           className="lgcircle-dc-shadow"
           aria-hidden="true"

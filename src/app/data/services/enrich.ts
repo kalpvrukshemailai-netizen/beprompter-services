@@ -25,12 +25,12 @@ export interface BaseSubServiceInput
 }
 
 const CAPABILITY_FALLBACK_IMAGES = [
-  "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=85",
-  "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=85",
-  "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1600&q=85",
-  "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=85",
-  "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=85",
-  "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1600&q=85",
+  "/assets/beprompter-studio-desktop.webp",
+  "/assets/aaroh-explorer-desktop.webp",
+  "/assets/veer-collections-desktop.webp",
+  "/assets/hsk-matrix-desktop.webp",
+  "/assets/kvatam-stone-detail-desktop.webp",
+  "/assets/social-veer-elegance-grid.webp",
 ];
 
 export function buildSubService(input: BaseSubServiceInput): SubServiceItem {
@@ -71,9 +71,9 @@ export function buildSubService(input: BaseSubServiceInput): SubServiceItem {
 
   const testimonial: ServiceTestimonial = input.testimonial ?? {
     quote: `BePrompter transformed our ${input.title.toLowerCase()} pipeline. Their engineering discipline, transparent sprint delivery, and measurable results exceeded every benchmark we set.`,
-    author: "Rohan Mehta",
-    role: "Head of Digital Growth",
-    company: "Enterprise Partner",
+    author: "Moxit Mehta",
+    role: "Verified Client Partner",
+    company: "BePrompter Client",
     impact: `${input.metrics[0]?.stat ?? "3x"} ${input.metrics[0]?.label ?? "Verified Lift"}`
   };
 

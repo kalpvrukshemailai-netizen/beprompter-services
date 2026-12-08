@@ -3,6 +3,10 @@ import { motion, AnimatePresence } from "motion/react";
 import { projects } from "@/app/portfolio/data/projects.js";
 import "@/app/portfolio/portfolio.css";
 import {
+  HelixRibbonHero,
+  type HelixProject
+} from "@/app/components/ui/helix-ribbon-hero";
+import {
   VeerHeroArtwork,
   VeerPresentation
 } from "@/app/portfolio/components/VeerPresentation.jsx";
@@ -179,6 +183,21 @@ const PORTFOLIO_FILTERS = [
   { id: "spaces", label: "Real Estate & Hardware" },
   { id: "growth", label: "AI & Social Growth" }
 ] as const;
+
+const HELIX_PROJECTS: HelixProject[] = [
+  { src: "/assets/veer-home-desktop.webp", title: "Client 01", slug: "veer-elegance" },
+  { src: "/assets/kvatam-home-desktop.webp", title: "Client 02", slug: "kvatam" },
+  { src: "/assets/upaway-home-desktop.webp", title: "Client 03", slug: "up-away" },
+  { src: "/assets/hsk-home-desktop.webp", title: "Client 04", slug: "hsk-builders" },
+  { src: "/assets/aaroh-home-desktop.webp", title: "Client 05", slug: "aaroh" },
+  { src: "/assets/advait-home-desktop.webp", title: "Client 06", slug: "advait-clinic" },
+  { src: "/assets/beprompter-feed-desktop.webp", title: "Client 07", slug: "beprompter-ai" },
+  { src: "/assets/social-veer-elegance-grid.webp", title: "Client 08", slug: "social-media-management" },
+  { src: "/assets/veer-collections-desktop.webp", title: "Index", slug: "veer-elegance" },
+  { src: "/assets/kvatam-stone-detail-desktop.webp", title: "Journal", slug: "kvatam" },
+  { src: "/assets/aaroh-product-desktop.webp", title: "Studio", slug: "aaroh" },
+  { src: "/assets/beprompter-studio-desktop.webp", title: "Archive", slug: "beprompter-ai" }
+];
 
 function matchesFilter(slug: string, filterId: string) {
   if (filterId === "all") return true;
@@ -697,6 +716,24 @@ export function PortfolioPage({
               exit={{ opacity: 0 }}
               transition={{ duration: 0.3 }}
             >
+              <HelixRibbonHero
+                height="calc(100svh - 64px)"
+                stickyTop="64px"
+                screens={4}
+                greeting="Selected Work"
+                name="BePrompter"
+                portrait={null}
+                projects={HELIX_PROJECTS}
+                count="( 12 projects )"
+                bio="BePrompter is a design and engineering studio building interfaces, identities and motion for Client 1, Client 2 and Client 3."
+                scrollHint="Scroll down"
+                background="#f2140c"
+                foreground="#f7f3ee"
+                showNav={false}
+                onSelectProject={(proj) => {
+                  if (proj.slug) navigateProject(proj.slug);
+                }}
+              />
               <IndexView onOpen={(nextSlug) => navigateProject(nextSlug)} />
             </motion.div>
           )}

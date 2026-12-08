@@ -56,34 +56,33 @@ export type HaloRingHeroProps = {
 };
 
 const DEFAULT_CARDS = [
-  "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80",
-  "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80",
-  "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80",
-  "https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=900&q=80",
-  "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80",
-  "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80",
-  "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=900&q=80",
-  "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=900&q=80",
-  "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=900&q=80",
-  "https://images.unsplash.com/photo-1526498460520-4c246339dccb?auto=format&fit=crop&w=900&q=80",
-  "https://images.unsplash.com/photo-1555774698-0b77e0d5fac6?auto=format&fit=crop&w=900&q=80",
-  "https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=900&q=80",
-  "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80",
-  "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80",
-  "https://images.unsplash.com/photo-1533750349088-cd871a92f312?auto=format&fit=crop&w=900&q=80",
-  "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=900&q=80",
-  "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=900&q=80",
-  "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=900&q=80",
-  "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=900&q=80",
-  "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80",
-  "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=900&q=80",
-  "https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?auto=format&fit=crop&w=900&q=80",
-  "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80",
-  "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80",
+  "/assets/beprompter-feed-desktop.webp",
+  "/assets/veer-home-desktop.webp",
+  "/assets/aaroh-home-desktop.webp",
+  "/assets/kvatam-home-desktop.webp",
+  "/assets/upaway-home-desktop.webp",
+  "/assets/advait-home-desktop.webp",
+  "/assets/hsk-home-desktop.webp",
+  "/assets/social-veer-elegance-grid.webp",
+  "/assets/beprompter-studio-desktop.webp",
+  "/assets/aaroh-explorer-desktop.webp",
+  "/assets/veer-collections-desktop.webp",
+  "/assets/upaway-shop-desktop.webp",
+  "/assets/kvatam-stone-detail-desktop.webp",
+  "/assets/advait-treatments-desktop.webp",
+  "/assets/hsk-matrix-desktop.webp",
+  "/assets/social-kvatam-profile-grid.webp",
+  "/assets/beprompter-assistant-desktop.webp",
+  "/assets/aaroh-product-desktop.webp",
+  "/assets/veer-product-desktop.webp",
+  "/assets/upaway-product-desktop.webp",
+  "/assets/kvatam-founders-desktop.webp",
+  "/assets/advait-booking-desktop.webp",
+  "/assets/hsk-consultation-desktop.webp",
+  "/assets/social-maruti-grid.webp",
 ];
 
-const DEFAULT_SKY =
-  "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=80";
+const DEFAULT_SKY = "/images/hero-classic-black-bg.jpg";
 
 const DEFAULT_HEADLINE: HaloRingWord[][] = [
   [
@@ -244,8 +243,8 @@ const CSS =
   ".hrh-root *{box-sizing:border-box}" +
   ".hrh-scene{position:absolute;inset:0;z-index:0;overflow:hidden;touch-action:pan-y;cursor:default}" +
   ".hrh-scene[data-live]{cursor:grab}.hrh-scene[data-drag]{cursor:grabbing}" +
-  ".hrh-sky{position:absolute;inset:-2%;background-color:#0b1120;background-size:cover;background-position:50% 42%;opacity:0}" +
-  ".hrh-sky::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,rgba(37,99,235,0.28),rgba(5,8,17,0.72) 72%)}" +
+  ".hrh-sky{position:absolute;inset:-2%;background-color:#050608;background-size:cover;background-position:50% 42%;opacity:0}" +
+  ".hrh-sky::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,rgba(0,0,0,0.08),rgba(0,0,0,0.58) 76%)}" +
   ".hrh-cover{position:absolute;inset:0;background:var(--color-background,var(--background,#f6f4ef))}" +
   ".hrh-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}" +
   ".hrh-ui{position:absolute;inset:0;z-index:2;pointer-events:none}" +
