@@ -104,6 +104,7 @@ function SectionHeader({
 interface TeamMember {
   id: string;
   initials: string;
+  image?: string;
   name: string;
   role: string;
   department: "engineering" | "growth";
@@ -168,6 +169,7 @@ const TEAM_MEMBERS: TeamMember[] = [
   {
     id: "priyanshu",
     initials: "PP",
+    image: "/images/priyanshu-patel.jpg",
     name: "Priyanshu Patel",
     role: "Sales & Distribution Lead",
     department: "growth",
@@ -232,7 +234,7 @@ const DIVISIONS = [
     summary:
       "Our B2B engineering division building Shopify and custom storefronts, Flutter & React Native mobile applications, Meta CAPI & AI video campaigns, and technical SEO architectures for ambitious companies.",
     points: [
-      "Web Development (Shopify, WooCommerce & Custom Platforms)",
+      "Web Development (Shopify, WordPress & Custom Platforms)",
       "Cross-platform iOS & Android Apps + Backend Databases",
       "AI Video Creative, Meta Ads & Technical SEO Optimization"
     ],
@@ -458,6 +460,7 @@ export function AboutPage({ onNavigate }: { onNavigate: (page: string) => void }
           content: (
             <Card3DSurface
               initials={member.initials}
+              avatar={member.image}
               icon={visual.icon}
               kicker={member.role}
               title={member.name}
@@ -617,8 +620,14 @@ export function AboutPage({ onNavigate }: { onNavigate: (page: string) => void }
           footroom={0.08}
           className="border-b border-neutral-200"
         >
-          {/* Crisp Pure White Stage Backdrop */}
-          <div className="absolute inset-0 bg-white" />
+          {/* Liquid Glass Refracting Stage Backdrop */}
+          <div
+            className="absolute inset-0 bg-white"
+            style={{
+              backgroundImage:
+                "radial-gradient(48% 44% at 20% 28%, rgba(11,92,255,0.14), transparent 72%), radial-gradient(46% 46% at 80% 34%, rgba(99,102,241,0.14), transparent 72%), radial-gradient(50% 44% at 50% 78%, rgba(14,165,233,0.12), transparent 72%)",
+            }}
+          />
 
           {/* Intro Display Title (fast GPU opacity + translateY) */}
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-6 pb-[4svh] text-center text-[#0A0F1D]">
@@ -649,8 +658,8 @@ export function AboutPage({ onNavigate }: { onNavigate: (page: string) => void }
       {/* ═════════════════════════════════════════════════════════════
           4. STORY & 3 DIVISIONS ("One studio, three divisions.")
          ═════════════════════════════════════════════════════════════ */}
-      <section className="bg-white border-b border-neutral-200 py-20 lg:py-28">
-        <div className="max-w-7xl mx-auto px-6 space-y-12">
+      <section className="bg-white border-b border-neutral-200 py-14 sm:py-20 lg:py-28">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-10 sm:space-y-12">
           <SectionHeader
             title="One studio, three divisions."
             description="What began as crafting custom commerce systems evolved into an integrated ecosystem spanning consumer AI (beprompter.in), enterprise development (beprompter.services), and owned media distribution."
@@ -660,7 +669,7 @@ export function AboutPage({ onNavigate }: { onNavigate: (page: string) => void }
           <StackingCards
             totalCards={DIVISIONS.length}
             scaleMultiplier={0.04}
-            className="relative flex flex-col gap-10 sm:gap-12 pb-28 sm:pb-36"
+            className="relative flex flex-col gap-6 sm:gap-12 pb-6 lg:pb-36"
           >
             {DIVISIONS.map((div, idx) => {
               const isDark = idx === 2;
@@ -676,7 +685,7 @@ export function AboutPage({ onNavigate }: { onNavigate: (page: string) => void }
                   key={div.id}
                   index={idx}
                   topPosition={`calc(5.75rem + ${idx * 1.1}rem)`}
-                  className="min-h-[470px] sm:min-h-[500px]"
+                  className="min-h-0 lg:min-h-[500px]"
                 >
                   <div
                     className={`rounded-3xl border p-6 sm:p-8 lg:p-10 shadow-[0_24px_60px_-18px_rgba(10,15,29,0.16)] grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center ${surfaceClass}`}

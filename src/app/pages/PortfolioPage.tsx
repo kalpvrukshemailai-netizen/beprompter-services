@@ -219,43 +219,44 @@ function ShowcaseGridView({ onOpen }: { onOpen: (slug: string) => void }) {
   );
 
   return (
-    <div className="index-view index-view-orange relative">
-      <div
-        className="flex flex-wrap items-center justify-between gap-4 pb-6"
-        style={{ borderBottom: "1px solid rgba(247, 243, 238, 0.24)" }}
-      >
-        <div className="eyebrow">
-          <span className="eyebrow-dot" /> BEPROMPTER · SELECTED WORK ({TOTAL_COUNT})
-        </div>
+    <section className="w-full" style={{ background: "#ffffff" }}>
+      <div className="index-view index-view-white relative">
+        <div
+          className="flex flex-wrap items-center justify-between gap-4 pb-6"
+          style={{ borderBottom: "1px solid rgba(20, 17, 15, 0.12)" }}
+        >
+          <div className="eyebrow">
+            <span className="eyebrow-dot" /> BEPROMPTER · SELECTED WORK ({TOTAL_COUNT})
+          </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          {PORTFOLIO_FILTERS.map((f) => {
-            const selected = activeFilter === f.id;
-            return (
-              <button
-                key={f.id}
-                type="button"
-                onClick={() => setActiveFilter(f.id)}
-                className="relative px-3.5 py-1.5 rounded-full text-[11px] font-semibold tracking-wide transition-colors cursor-pointer"
-                style={{
-                  color: selected ? "#f2140c" : "#f7f3ee",
-                  border: "1px solid rgba(247, 243, 238, 0.42)"
-                }}
-              >
-                {selected && (
-                  <motion.span
-                    layoutId="portfolioFilterPill"
-                    className="absolute inset-0 rounded-full"
-                    style={{ background: "#f7f3ee", zIndex: 0 }}
-                    transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                  />
-                )}
-                <span className="relative z-10">{f.label}</span>
-              </button>
-            );
-          })}
+          <div className="flex flex-wrap items-center gap-2">
+            {PORTFOLIO_FILTERS.map((f) => {
+              const selected = activeFilter === f.id;
+              return (
+                <button
+                  key={f.id}
+                  type="button"
+                  onClick={() => setActiveFilter(f.id)}
+                  className="relative px-3.5 py-1.5 rounded-full text-[11px] font-semibold tracking-wide transition-colors cursor-pointer"
+                  style={{
+                    color: selected ? "#ffffff" : "#14110f",
+                    border: "1px solid rgba(20, 17, 15, 0.18)"
+                  }}
+                >
+                  {selected && (
+                    <motion.span
+                      layoutId="portfolioFilterPill"
+                      className="absolute inset-0 rounded-full"
+                      style={{ background: "#14110f", zIndex: 0 }}
+                      transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                    />
+                  )}
+                  <span className="relative z-10">{f.label}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
-      </div>
 
       <motion.section layout className="project-index-grid">
         <AnimatePresence mode="popLayout">
@@ -364,7 +365,8 @@ function ShowcaseGridView({ onOpen }: { onOpen: (slug: string) => void }) {
         <span>TECHNOLOGY. CREATIVITY. BUILT FOR BUSINESS.</span>
         <span>END OF INDEX — {TOTAL_COUNT} PROJECTS</span>
       </div>
-    </div>
+      </div>
+    </section>
   );
 }
 
@@ -626,11 +628,11 @@ export function PortfolioPage({
   return (
     <div
       className="bp-portfolio-root"
-      style={!activeProject ? { background: "#f2140c" } : undefined}
+      style={!activeProject ? { background: "#ffffff" } : undefined}
     >
       <div
         className={`app-shell ${transition ? "is-transitioning" : ""}`}
-        style={!activeProject ? { background: "#f2140c" } : undefined}
+        style={!activeProject ? { background: "#ffffff" } : undefined}
       >
         {activeProject && (
           <ProjectContextBar

@@ -154,7 +154,7 @@ export function autoProgress(ms: number) {
 // #endregion
 
 const CSS = [
-  ".hrh-root{position:relative;width:100%;isolation:isolate}",
+  ".hrh-root{position:relative;width:100%;isolation:isolate;background:var(--hrh-bg)}",
   ".hrh-root img{max-width:none;display:block}",
   ".hrh-stage{position:sticky;top:var(--hrh-sticky-top,0px);overflow:hidden;color:var(--hrh-fg);background:var(--hrh-bg);--hrh-g:clamp(16px,2.2vw,32px);font-family:'Inter Tight',ui-sans-serif,system-ui,sans-serif}",
   ".hrh-view{position:absolute;inset:0;perspective-origin:50% 50%}",

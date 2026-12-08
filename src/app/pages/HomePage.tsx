@@ -133,7 +133,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
   // SECTION 5: High-level Company Metrics
   // ══════════════════════════════════════════════════════════
   const COMPANY_METRICS = [
-    { value: "11+", label: "Years of Engineering Excellence", sub: "Established in 2015" },
+    { value: "2025", label: "Founded & Established", sub: "Established in 2025" },
     { value: "1,700+", label: "Specialists & AI Architects", sub: "Global engineering talent" },
     { value: "3,000+", label: "Delivered Enterprise Solutions", sub: "Web, Cloud & Autonomous Mobile" },
     { value: "150+", label: "Production AI & Multi-Agent Deployments", sub: "Enterprise scale" },
@@ -195,7 +195,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       id: "timeline",
       question: "How fast can we launch a website, mobile app, or growth campaign?",
       answer:
-        "Most Shopify Plus, WooCommerce, and custom web builds ship their first production milestone in 2 to 5 weeks. Mobile apps take 4 to 8 weeks, while Meta ad creatives and server-side CAPI tracking go live inside 7 days."
+        "Most Shopify Plus, WordPress, and custom web builds ship their first production milestone in 2 to 5 weeks. Mobile apps take 4 to 8 weeks, while Meta ad creatives and server-side CAPI tracking go live inside 7 days."
     },
     {
       id: "ownership",
@@ -207,7 +207,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       id: "integrations",
       question: "Can you integrate our store with ERP, couriers, and CRM workflows?",
       answer:
-        "Yes. We build direct idempotent bridges between Shopify/WooCommerce, Razorpay or Stripe, Shiprocket, Zoho/HubSpot CRMs, and automated WhatsApp order updates so zero manual spreadsheet work remains."
+        "Yes. We build direct idempotent bridges between Shopify/WordPress, Razorpay or Stripe, Shiprocket, Zoho/HubSpot CRMs, and automated WhatsApp order updates so zero manual spreadsheet work remains."
     },
     {
       id: "engagement",
@@ -274,12 +274,12 @@ export function HomePage({ onNavigate }: HomePageProps) {
       />
 
       {/* Enterprise Client Logos Ribbon */}
-      <div className="relative z-10 w-full border-t border-b border-neutral-200 bg-white/90 backdrop-blur-md py-4 px-6">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="relative z-10 w-full border-t border-b border-neutral-200 bg-white/90 backdrop-blur-md py-4 px-4 sm:px-6">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
           <span className="text-xs font-medium text-neutral-500 whitespace-nowrap">
             Trusted by enterprise leaders:
           </span>
-          <div className="flex items-center flex-wrap justify-center gap-6 sm:gap-10 text-neutral-500 text-xs font-medium">
+          <div className="flex items-center flex-wrap justify-center gap-4 sm:gap-10 text-neutral-500 text-xs font-medium">
             {CLIENT_LOGOS.slice(0, 7).map((logo, idx) => (
               <span
                 key={idx}
@@ -305,9 +305,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
       {/* ─────────────────────────────────────────────────────────────
           5. COMPANY METRICS & KEY HIGHLIGHTS
       ───────────────────────────────────────────────────────────── */}
-      <section className="py-20 lg:py-28 bg-neutral-50 border-t border-b border-neutral-200">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center max-w-2xl mx-auto mb-16">
+      <section className="py-14 sm:py-20 lg:py-28 bg-neutral-50 border-t border-b border-neutral-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-16">
             <h2
               className="text-3xl sm:text-4xl font-black text-neutral-900 tracking-tight uppercase"
               style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
@@ -319,12 +319,12 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5 sm:gap-6">
             {COMPANY_METRICS.map((m, i) => (
               <FadeIn key={m.label} delay={i * 0.06}>
-                <div className="bg-white border border-neutral-200 rounded-2xl p-6 text-center shadow-xs hover:shadow-md transition-shadow h-full flex flex-col justify-between">
+                <div className="bg-white border border-neutral-200 rounded-2xl p-4 sm:p-6 text-center shadow-xs hover:shadow-md transition-shadow h-full flex flex-col justify-between">
                   <span
-                    className="text-3xl sm:text-4xl font-black text-neutral-900 tracking-tight block mb-2"
+                    className="text-2xl sm:text-4xl font-black text-neutral-900 tracking-tight block mb-2"
                     style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
                   >
                     {m.value}
@@ -347,8 +347,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
       {/* ─────────────────────────────────────────────────────────────
           6. CLIENT TESTIMONIALS MARQUEE & SOCIAL PROOF
       ───────────────────────────────────────────────────────────── */}
-      <section className="py-24 lg:py-28 bg-white text-neutral-900 relative border-t border-neutral-200">
-        <div className="max-w-7xl mx-auto px-6">
+      <section className="py-16 sm:py-24 lg:py-28 bg-white text-neutral-900 relative border-t border-neutral-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
 
           <div className="text-center max-w-2xl mx-auto mb-12">
             <h2 className="text-3xl sm:text-4xl font-semibold text-neutral-950 tracking-tight mb-3">
@@ -387,7 +387,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       {/* ─────────────────────────────────────────────────────────────
           7. WHY BEPROMPTER IS BETTER
       ───────────────────────────────────────────────────────────── */}
-      <section className="py-20 md:py-28 px-6 bg-[#070B16] text-white border-t border-white/10">
+      <section className="py-16 sm:py-20 md:py-28 px-4 sm:px-6 bg-[#070B16] text-white border-t border-white/10">
         <div className="max-w-7xl mx-auto space-y-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <AnimatedContainer className="max-w-2xl">
@@ -414,7 +414,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
           <AnimatedContainer
             delay={0.15}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 divide-x divide-y divide-dashed divide-white/15 border border-dashed border-white/15"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 divide-y sm:divide-x divide-dashed divide-white/15 border border-dashed border-white/15"
           >
             {WHY_BETTER_FEATURES.map((feature) => (
               <FeatureCard key={feature.title} feature={feature} />

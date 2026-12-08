@@ -31,7 +31,7 @@ const COLUMNS: readonly FooterColumn[] = [
     page: "services",
     links: [
       { label: "Shopify Plus & Headless", href: "#services/shopify-plus-headless", page: "services/shopify-plus-headless" },
-      { label: "WooCommerce Engineering", href: "#services/woocommerce-development", page: "services/woocommerce-development" },
+      { label: "WordPress Development", href: "#services/wordpress-development", page: "services/wordpress-development" },
       { label: "Custom Web Platforms", href: "#services/custom-web-platforms", page: "services/custom-web-platforms" },
       { label: "React Native & Flutter", href: "#services/react-native-development", page: "services/react-native-development" },
       { label: "Meta Ads & Pixel CAPI", href: "#services/meta-ad-marketing", page: "services/meta-ad-marketing" },

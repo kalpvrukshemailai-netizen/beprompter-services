@@ -4,7 +4,7 @@ import { LogOut, Phone, Users, CheckCircle, Check, Copy, Clock, X, MapPin, Globe
 import { supabase, Profile, isLeadAssignedToRep, isAdminEmail } from "@/lib/supabase";
 import { INITIAL_OPERATIONAL_LEADS } from "@/lib/operationalLeads";
 import { StatCard } from "@/app/components/ui/StatCard";
-import { LayoutDashboard, Kanban, ListTodo, FileText, Settings, HelpCircle, ChevronDown, ChevronRight, Search, Plus, Download } from "lucide-react";
+import { LayoutDashboard, Kanban, ListTodo, FileText, Settings, HelpCircle, ChevronDown, ChevronRight, Search, Plus, Download, Menu } from "lucide-react";
 import { OverviewTab } from "./sales/OverviewTab";
 import { PipelineTab } from "./sales/PipelineTab";
 import { ActivityTab } from "./sales/ActivityTab";
@@ -69,6 +69,7 @@ export function SalesDashboard({ onNavigate }: { onNavigate: (p: string) => void
   const [allGlobalLeads, setAllGlobalLeads] = useState<any[]>([]);
 
   const [activeTab, setActiveTab] = useState<"overview" | "leads" | "pipeline" | "activity" | "scripts">("overview");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [savingNoteId, setSavingNoteId] = useState<string | null>(null);
   
   const [errorInfo, setErrorInfo] = useState<any>(null);
@@ -361,9 +362,25 @@ export function SalesDashboard({ onNavigate }: { onNavigate: (p: string) => void
 
   return (
     <ErrorBoundary onError={(err) => setErrorInfo(err)}>
-    <div className="flex h-screen bg-[#0a0a0a] overflow-hidden text-white font-sans">
-      {/* Sidebar */}
-      <div className="w-64 border-r border-white/10 flex flex-col bg-[#0a0a0a]">
+    <div className="flex flex-col lg:flex-row h-screen bg-[#0a0a0a] overflow-hidden text-white font-sans">
+      {/* Mobile Header */}
+      <div className="lg:hidden flex items-center justify-between px-4 py-3 border-b border-white/10 bg-[#0a0a0a] shrink-0">
+        <div className="flex items-center gap-2 cursor-pointer" onClick={() => onNavigate("home")}>
+          <div className="font-black text-lg tracking-tighter text-white">BE</div>
+          <div className="font-black text-[10px] tracking-[0.2em] text-white">SALES</div>
+        </div>
+        <button
+          type="button"
+          onClick={() => setMobileMenuOpen((v) => !v)}
+          className="p-2 rounded-lg border border-white/15 bg-white/5 text-white"
+          aria-label="Toggle workspace navigation"
+        >
+          {mobileMenuOpen ? <X size={16} /> : <Menu size={16} />}
+        </button>
+      </div>
+
+      {/* Sidebar / Mobile Drawer */}
+      <div className={`${mobileMenuOpen ? "flex fixed inset-y-0 left-0 z-50 w-64 shadow-2xl" : "hidden"} lg:static lg:flex w-64 shrink-0 border-r border-white/10 flex-col bg-[#0a0a0a]`}>
         {/* Logo */}
         <div className="p-6 flex items-center gap-2 cursor-pointer" onClick={() => onNavigate("home")}>
           <div className="font-black text-xl tracking-tighter text-white">BE</div>
@@ -384,11 +401,11 @@ export function SalesDashboard({ onNavigate }: { onNavigate: (p: string) => void
         {/* Nav Items */}
         <div className="px-4 space-y-1 flex-1 overflow-y-auto">
           <p className="text-[10px] font-semibold text-white/30 uppercase tracking-widest mb-3 px-2 mt-2">Workspace</p>
-          <button onClick={() => handleTabChange("overview")} className={`w-full flex items-center gap-3 px-3 py-2 rounded-md text-xs transition-colors ${activeTab === 'overview' ? 'bg-white/10 text-white font-medium' : 'text-white/50 hover:bg-white/5 hover:text-white/90'}`}><LayoutDashboard size={14} /> Overview</button>
-          <button onClick={() => handleTabChange("leads")} className={`w-full flex items-center gap-3 px-3 py-2 rounded-md text-xs transition-colors ${activeTab === 'leads' ? 'bg-white/10 text-white font-medium' : 'text-white/50 hover:bg-white/5 hover:text-white/90'}`}><Users size={14} /> My Leads</button>
-          <button onClick={() => handleTabChange("pipeline")} className={`w-full flex items-center gap-3 px-3 py-2 rounded-md text-xs transition-colors ${activeTab === 'pipeline' ? 'bg-white/10 text-white font-medium' : 'text-white/50 hover:bg-white/5 hover:text-white/90'}`}><Kanban size={14} /> Pipeline</button>
-          <button onClick={() => handleTabChange("activity")} className={`w-full flex items-center gap-3 px-3 py-2 rounded-md text-xs transition-colors ${activeTab === 'activity' ? 'bg-white/10 text-white font-medium' : 'text-white/50 hover:bg-white/5 hover:text-white/90'}`}><ListTodo size={14} /> Activity & Follow-ups</button>
-          <button onClick={() => handleTabChange("scripts")} className={`w-full flex items-center gap-3 px-3 py-2 rounded-md text-xs transition-colors ${activeTab === 'scripts' ? 'bg-white/10 text-white font-medium' : 'text-white/50 hover:bg-white/5 hover:text-white/90'}`}><FileText size={14} /> Sales Scripts</button>
+          <button onClick={() => { handleTabChange("overview"); setMobileMenuOpen(false); }} className={`w-full flex items-center gap-3 px-3 py-2 rounded-md text-xs transition-colors ${activeTab === 'overview' ? 'bg-white/10 text-white font-medium' : 'text-white/50 hover:bg-white/5 hover:text-white/90'}`}><LayoutDashboard size={14} /> Overview</button>
+          <button onClick={() => { handleTabChange("leads"); setMobileMenuOpen(false); }} className={`w-full flex items-center gap-3 px-3 py-2 rounded-md text-xs transition-colors ${activeTab === 'leads' ? 'bg-white/10 text-white font-medium' : 'text-white/50 hover:bg-white/5 hover:text-white/90'}`}><Users size={14} /> My Leads</button>
+          <button onClick={() => { handleTabChange("pipeline"); setMobileMenuOpen(false); }} className={`w-full flex items-center gap-3 px-3 py-2 rounded-md text-xs transition-colors ${activeTab === 'pipeline' ? 'bg-white/10 text-white font-medium' : 'text-white/50 hover:bg-white/5 hover:text-white/90'}`}><Kanban size={14} /> Pipeline</button>
+          <button onClick={() => { handleTabChange("activity"); setMobileMenuOpen(false); }} className={`w-full flex items-center gap-3 px-3 py-2 rounded-md text-xs transition-colors ${activeTab === 'activity' ? 'bg-white/10 text-white font-medium' : 'text-white/50 hover:bg-white/5 hover:text-white/90'}`}><ListTodo size={14} /> Activity & Follow-ups</button>
+          <button onClick={() => { handleTabChange("scripts"); setMobileMenuOpen(false); }} className={`w-full flex items-center gap-3 px-3 py-2 rounded-md text-xs transition-colors ${activeTab === 'scripts' ? 'bg-white/10 text-white font-medium' : 'text-white/50 hover:bg-white/5 hover:text-white/90'}`}><FileText size={14} /> Sales Scripts</button>
         </div>
 
         {/* Target Widget */}
@@ -425,8 +442,8 @@ export function SalesDashboard({ onNavigate }: { onNavigate: (p: string) => void
       </div>
 
       {/* Main Content Area */}
-      <div className="flex-1 h-screen overflow-y-auto relative bg-[#0a0a0a]">
-        <div className="max-w-7xl mx-auto px-10 py-8">
+      <div className="flex-1 min-w-0 h-full overflow-y-auto relative bg-[#0a0a0a]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-8">
           {/* Header Breadcrumbs */}
           <div className="flex items-center justify-between mb-8">
             <div className="text-[10px] font-medium text-white/40 uppercase tracking-widest flex items-center gap-2">
@@ -449,11 +466,11 @@ export function SalesDashboard({ onNavigate }: { onNavigate: (p: string) => void
           
           {/* Leads Tab Content */}
           <div className={activeTab === "leads" ? "block animate-in fade-in duration-500" : "hidden"}>
-            <div className="flex items-center justify-between mb-8">
-              <h1 className="text-3xl font-light tracking-tight text-white" style={{ fontFamily: "'Inter', sans-serif" }}>
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-6 sm:mb-8">
+              <h1 className="text-2xl sm:text-3xl font-light tracking-tight text-white" style={{ fontFamily: "'Inter', sans-serif" }}>
                 Every relationship starts here.
               </h1>
-              <div className="flex gap-3">
+              <div className="flex flex-wrap gap-3">
                   <button className="flex items-center gap-2 px-3 py-1.5 text-xs font-medium bg-transparent border border-white/20 text-white rounded hover:bg-white/5 transition-colors">
                     <Download size={14} /> Import leads
                   </button>
@@ -463,8 +480,8 @@ export function SalesDashboard({ onNavigate }: { onNavigate: (p: string) => void
               </div>
             </div>
 
-            <div className="flex justify-between items-center border-b border-white/10 pb-4 mb-6">
-                <div className="relative w-64">
+            <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 border-b border-white/10 pb-4 mb-6">
+                <div className="relative w-full sm:w-64">
                     <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/30" />
                     <input type="text" placeholder="Search by lead name or phone..." className="w-full bg-white/5 border border-transparent focus:border-white/20 rounded pl-9 pr-3 py-1.5 text-xs text-white outline-none transition-colors" />
                 </div>

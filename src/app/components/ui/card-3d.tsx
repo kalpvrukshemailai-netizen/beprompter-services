@@ -123,6 +123,7 @@ const itemVariants = {
  */
 export function Card3DSurface({
   initials,
+  avatar,
   icon,
   kicker,
   title,
@@ -132,6 +133,7 @@ export function Card3DSurface({
 }: {
   patternKey?: string;
   initials: string;
+  avatar?: string;
   icon: React.ReactNode;
   kicker: string;
   title: string;
@@ -143,76 +145,128 @@ export function Card3DSurface({
     <div
       className="relative h-full w-full overflow-hidden"
       style={{
-        backgroundColor: "var(--deal-bg, #0B1222)",
+        backgroundColor: avatar ? "#0B1222" : "rgba(11, 18, 38, 0.74)",
         color: "var(--deal-ink, #F8FAFC)",
+        WebkitBackdropFilter: avatar ? undefined : "blur(18px) saturate(165%)",
+        backdropFilter: avatar ? undefined : "blur(18px) saturate(165%)",
+        boxShadow:
+          "inset 0 1.5px 1px rgba(255, 255, 255, 0.56), inset 0 -1.5px 2px rgba(205, 235, 255, 0.22), 0 18px 40px -12px rgba(7, 12, 28, 0.45)",
       }}
     >
-      {/* Card3D Depth Gradient Wash */}
+      {/* Full-Component Cover Portrait when provided — kept crisp without milky haze */}
+      {avatar && (
+        <>
+          <img
+            src={avatar}
+            alt={title}
+            className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-[50%_22%]"
+            draggable={false}
+          />
+          {/* Clean lower-third dark scrim only — keeps portrait upper-mid 100% sharp */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-[1]"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(6,10,24,0.12) 0%, rgba(6,10,24,0) 24%, rgba(6,10,24,0) 46%, rgba(6,10,24,0.78) 74%, rgba(6,10,24,0.96) 100%)",
+            }}
+          />
+        </>
+      )}
+
+      {/* Liquid Glass Chromatic Depth Wash (non-photo cards only so photos stay crisp) */}
+      {!avatar && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background: `radial-gradient(120% 90% at 15% 0%, ${accentHex}42, transparent 60%), linear-gradient(145deg, rgba(255,255,255,0.2) 1%, rgba(255,255,255,0.04) 44%, rgba(6,17,25,0.24) 66%, rgba(255,255,255,0.14) 100%)`,
+          }}
+        />
+      )}
+
+      {/* Subtle Architectural Matrix when no full cover */}
+      {!avatar && (
+        <>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-2 -right-2 w-28 h-28 opacity-20"
+            style={{
+              backgroundImage: "radial-gradient(circle, currentColor 1px, transparent 1px)",
+              backgroundSize: "14px 14px",
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-5 -left-5 w-20 h-20 rounded-xl border border-white/20 flex items-center justify-center opacity-45"
+          >
+            <div className="w-10 h-10 rounded-md border border-white/20" />
+          </div>
+        </>
+      )}
+
+      {/* Liquid Glass Specular Outer Rim + Top Specular Glint */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute inset-0 z-[2] rounded-[inherit] border border-white/35"
         style={{
-          background: `radial-gradient(120% 90% at 15% 0%, ${accentHex}38, transparent 62%), linear-gradient(145deg, rgba(255,255,255,0.06) 0%, rgba(4,10,38,0.35) 100%)`,
+          boxShadow: "inset 0 1px 1px rgba(255,255,255,0.6), inset 0 -1px 1px rgba(231,255,255,0.2)",
         }}
       />
-
-      {/* Card3D Pure-CSS Dot-Matrix (Top-Right) & Lightweight Geometric Squares (Bottom-Left) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-2 -right-2 w-28 h-28 opacity-20"
-        style={{
-          backgroundImage: "radial-gradient(circle, currentColor 1px, transparent 1px)",
-          backgroundSize: "14px 14px",
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-5 -left-5 w-20 h-20 rounded-xl border border-white/15 flex items-center justify-center opacity-50"
-      >
-        <div className="w-10 h-10 rounded-md border border-white/15" />
-      </div>
-
-      {/* Card3D Specular Glass Rim Overlay */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 border border-white/15 rounded-[inherit]"
-        style={{
-          background:
-            "linear-gradient(135deg, rgba(255,255,255,0.12) 0%, transparent 28%, transparent 72%, rgba(255,255,255,0.06) 100%)",
-        }}
+        className="pointer-events-none absolute inset-x-4 top-0 z-[2] h-px bg-gradient-to-r from-transparent via-white/80 to-transparent"
       />
 
-      {/* Inner Card3D Content Structure */}
-      <div className="relative z-10 flex h-full flex-col justify-between p-4 sm:p-5">
-        {/* Top Row: Monogram + Icon Badge + Card3D Live Corner Beacon */}
+      {/* Inner Card Content Structure */}
+      <div className="relative z-10 flex h-full w-full flex-col justify-between p-4 sm:p-5">
+        {/* Top Row: Liquid-Glass Monogram + Icon Badge + Corner Beacon */}
         <div className="flex items-start justify-between gap-2">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center font-mono text-[11px] font-bold tracking-wider bg-white/10 border border-white/15">
+            <div
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center font-mono text-[11px] font-bold tracking-wider border border-white/40 bg-black/35 text-white"
+              style={{
+                WebkitBackdropFilter: "blur(12px) saturate(150%)",
+                backdropFilter: "blur(12px) saturate(150%)",
+                boxShadow: "inset 0 1px 1px rgba(255,255,255,0.48)",
+              }}
+            >
               {initials}
             </div>
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center opacity-85">
+            <div
+              className="w-8 h-8 rounded-lg flex items-center justify-center opacity-95 border border-white/30 bg-black/25 text-white"
+              style={{
+                WebkitBackdropFilter: "blur(10px)",
+                backdropFilter: "blur(10px)",
+              }}
+            >
               {icon}
             </div>
           </div>
 
-          <span className="mt-1 h-2 w-2 rounded-full bg-blue-300/80" />
+          <span className="mt-1 h-2 w-2 rounded-full bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,0.95)]" />
         </div>
 
-        {/* Bottom Content: Role Kicker + Name + Bio + Badges */}
-        <div className="space-y-1.5 sm:space-y-2">
+        {/* Bottom Content: Role Kicker + Name + Bio + Liquid-Glass Badges */}
+        <div className="space-y-1 sm:space-y-1.5">
           <div>
-            <div className="font-mono uppercase tracking-[0.14em] text-[9px] sm:text-[10px] font-semibold text-blue-200/85 truncate">
+            <div className="font-mono uppercase tracking-[0.14em] text-[9px] sm:text-[10px] font-semibold text-blue-200/95 truncate">
               {kicker}
             </div>
             <h3
-              className="text-base sm:text-xl font-semibold leading-tight tracking-tight mt-0.5 text-white"
+              className="text-base sm:text-xl font-semibold leading-tight tracking-tight mt-0.5 text-white drop-shadow-sm"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               {title}
             </h3>
           </div>
 
-          <p className="text-[11px] sm:text-xs leading-relaxed text-white/75 line-clamp-3">
+          <p
+            className={cn(
+              "text-[11px] sm:text-xs leading-relaxed text-white/85",
+              avatar ? "line-clamp-2" : "line-clamp-3"
+            )}
+          >
             {description}
           </p>
 
@@ -221,7 +275,12 @@ export function Card3DSurface({
               {badges.map((badge) => (
                 <span
                   key={badge}
-                  className="text-[9px] sm:text-[10px] font-mono font-medium px-2 py-0.5 rounded-full bg-white/10 border border-white/15 text-white/90"
+                  className="text-[9px] sm:text-[10px] font-mono font-medium px-2 py-0.5 rounded-full bg-white/15 border border-white/30 text-white"
+                  style={{
+                    WebkitBackdropFilter: "blur(8px)",
+                    backdropFilter: "blur(8px)",
+                    boxShadow: "inset 0 1px 0 rgba(255,255,255,0.35)",
+                  }}
                 >
                   {badge}
                 </span>

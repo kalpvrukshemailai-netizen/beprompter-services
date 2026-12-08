@@ -43,9 +43,9 @@ export function IndustriesPage({
   return (
     <div className="bg-white min-h-screen text-neutral-900" style={{ fontFamily: "'Inter', sans-serif" }}>
       {/* ─── Interactive 3D Spline Hero Section ─── */}
-      <section className="pt-28 sm:pt-32 pb-16 border-b border-neutral-100">
-        <div className="max-w-7xl mx-auto px-6">
-          <Card className="w-full min-h-[540px] lg:h-[580px] bg-black/[0.96] border-neutral-800 relative overflow-hidden rounded-3xl shadow-2xl">
+      <section className="pt-24 sm:pt-32 pb-12 sm:pb-16 border-b border-neutral-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <Card className="w-full min-h-[480px] lg:h-[580px] bg-black/[0.96] border-neutral-800 relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-2xl">
             <Spotlight
               className="-top-40 left-0 md:left-60 md:-top-20"
               size={340}
@@ -54,21 +54,21 @@ export function IndustriesPage({
 
             <div className="flex flex-col lg:flex-row h-full">
               {/* Left Content */}
-              <div className="flex-1 p-8 sm:p-12 lg:p-14 relative z-10 flex flex-col justify-center">
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-neutral-200 text-xs font-semibold tracking-wider uppercase mb-6 w-fit">
+              <div className="flex-1 p-6 sm:p-12 lg:p-14 relative z-10 flex flex-col justify-center">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-neutral-200 text-xs font-semibold tracking-wider uppercase mb-5 sm:mb-6 w-fit">
                   <Sparkles size={13} className="text-blue-400" />
                   <span>Target Verticals · Interactive 3D</span>
                 </div>
                 <h1
-                  className="text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight leading-[1.02] bg-clip-text text-transparent bg-gradient-to-b from-neutral-50 to-neutral-400"
+                  className="text-3xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight leading-[1.04] sm:leading-[1.02] bg-clip-text text-transparent bg-gradient-to-b from-neutral-50 to-neutral-400"
                   style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                 >
                   Tailored AI systems for specialized domains.
                 </h1>
-                <p className="mt-5 text-neutral-300 text-base sm:text-lg leading-relaxed max-w-lg">
+                <p className="mt-4 sm:mt-5 text-neutral-300 text-sm sm:text-lg leading-relaxed max-w-lg">
                   We engineer specialized autonomous agents, CRM workflows, and intelligent copilots tailored to the exact regulatory and operational demands of our partner industries.
                 </p>
-                <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-3.5">
                   <WhiteContactOrbitButton
                     label="Consult Architect"
                     onClick={() => onNavigate("contact")}
@@ -77,7 +77,7 @@ export function IndustriesPage({
               </div>
 
               {/* Right 3D Spline Canvas */}
-              <div className="flex-1 min-h-[340px] lg:min-h-full relative">
+              <div className="flex-1 min-h-[260px] sm:min-h-[340px] lg:min-h-full relative">
                 <SplineScene
                   scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"
                   className="w-full h-full"

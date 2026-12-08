@@ -148,8 +148,8 @@ export function Hero({
       id="hero"
       className={`relative mx-auto w-full ${
         isSplit
-          ? "min-h-[100dvh] flex flex-col justify-between pt-24 sm:pt-28 lg:pt-28 pb-10 sm:pb-12 lg:pb-14 px-6 text-left rounded-none"
-          : "pt-36 sm:pt-44 pb-32 px-6 text-center md:px-8 min-h-[100dvh] flex flex-col justify-center rounded-none"
+          ? "min-h-[100dvh] flex flex-col justify-between pt-20 sm:pt-28 lg:pt-28 pb-10 sm:pb-12 lg:pb-14 px-4 sm:px-6 text-left rounded-none"
+          : "pt-28 sm:pt-44 pb-20 sm:pb-32 px-4 sm:px-6 text-center md:px-8 min-h-[100dvh] flex flex-col justify-center rounded-none"
       } overflow-hidden ${sectionBg} ${className}`}
     >
       {/* Architectural Hairline Grid BG */}
@@ -178,7 +178,7 @@ export function Hero({
               <div>{renderEyebrow()}</div>
 
               <h1
-                className="animate-fade-in opacity-0 text-5xl sm:text-6xl lg:text-[4.5rem] leading-[0.96] tracking-tight text-[#0A0F1D] font-normal"
+                className="animate-fade-in opacity-0 text-3xl sm:text-5xl md:text-6xl lg:text-[4.5rem] leading-[1.02] sm:leading-[0.96] tracking-tight text-[#0A0F1D] font-normal"
                 style={titleFontFamily ? { fontFamily: titleFontFamily } : undefined}
               >
                 {title}
@@ -212,7 +212,7 @@ export function Hero({
 
           {/* 4-Metric Hairline Strip */}
           {stats && stats.length > 0 && (
-            <div className="mt-6 lg:mt-8 pt-6 lg:pt-7 border-t border-neutral-300/80 grid grid-cols-2 lg:grid-cols-4 gap-8 relative z-20">
+            <div className="mt-6 lg:mt-8 pt-6 lg:pt-7 border-t border-neutral-300/80 grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-8 relative z-20">
               {stats.map((item) => (
                 <div key={item.label}>
                   <div
@@ -235,7 +235,7 @@ export function Hero({
 
           {/* Title */}
           <h1
-            className={`animate-fade-in text-balance bg-clip-text py-6 text-5xl font-semibold leading-none tracking-tighter text-transparent opacity-0 sm:text-6xl md:text-7xl lg:text-8xl ${
+            className={`animate-fade-in text-balance bg-clip-text py-4 sm:py-6 text-4xl font-semibold leading-none tracking-tighter text-transparent opacity-0 sm:text-6xl md:text-7xl lg:text-8xl ${
               isDark
                 ? "bg-gradient-to-br from-white from-30% to-white/45"
                 : "bg-gradient-to-br from-black from-30% to-black/45"

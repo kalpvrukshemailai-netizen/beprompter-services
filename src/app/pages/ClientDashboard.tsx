@@ -1668,11 +1668,11 @@ export function ClientDashboard({ onNavigate }: { onNavigate: (p: string) => voi
               TAB: AI-CAPTURED LEADS
               ========================================================================= */}
           {activeTab === "leads" && (
-            <div className="absolute inset-0 overflow-y-auto p-8 scrollbar-hide">
-              <div className="max-w-6xl mx-auto space-y-8">
-                <div className="flex justify-between items-end">
+            <div className="absolute inset-0 overflow-y-auto p-4 sm:p-8 scrollbar-hide">
+              <div className="max-w-6xl mx-auto space-y-6 sm:space-y-8">
+                <div className="flex flex-wrap justify-between items-end gap-4">
                   <div>
-                    <h1 className={`text-3xl font-semibold mb-2 ${t.textPrimary}`}>AI-Captured Leads</h1>
+                    <h1 className={`text-2xl sm:text-3xl font-semibold mb-2 ${t.textPrimary}`}>AI-Captured Leads</h1>
                     <p className={`text-sm ${t.textMuted}`}>Automatically qualified and captured from your WhatsApp AI conversations.</p>
                   </div>
                   <button className={`px-4 py-2 rounded text-sm font-semibold transition-colors ${t.btnSecondary}`}>
@@ -1681,8 +1681,8 @@ export function ClientDashboard({ onNavigate }: { onNavigate: (p: string) => voi
                 </div>
                 
                 <div className={`rounded-xl overflow-hidden ${t.cardBg}`}>
-                  <div className={`p-5 border-b flex items-center justify-between ${t.borderBase}`}>
-                    <div className="relative w-72">
+                  <div className={`p-4 sm:p-5 border-b flex items-center justify-between ${t.borderBase}`}>
+                    <div className="relative w-full sm:w-72">
                       <Search size={14} className={`absolute left-3 top-1/2 -translate-y-1/2 ${t.textSubtle}`} />
                       <input 
                         type="text" 
@@ -1754,10 +1754,10 @@ export function ClientDashboard({ onNavigate }: { onNavigate: (p: string) => voi
               TAB: ANALYTICS
               ========================================================================= */}
           {activeTab === "analytics" && (
-            <div className="absolute inset-0 overflow-y-auto p-8 scrollbar-hide">
-              <div className="max-w-6xl mx-auto space-y-8">
+            <div className="absolute inset-0 overflow-y-auto p-4 sm:p-8 scrollbar-hide">
+              <div className="max-w-6xl mx-auto space-y-6 sm:space-y-8">
                 <div>
-                  <h1 className={`text-3xl font-semibold mb-2 ${t.textPrimary}`}>Understand what moves buyers forward.</h1>
+                  <h1 className={`text-2xl sm:text-3xl font-semibold mb-2 ${t.textPrimary}`}>Understand what moves buyers forward.</h1>
                   <p className={`text-sm ${t.textMuted}`}>Conversion funnel, drop-off points, and channel attribution across your campaigns.</p>
                 </div>
                 

@@ -279,7 +279,7 @@ export function ServiceDetailPage({ slug, onNavigate }: ServiceDetailPageProps) 
     );
   }
 
-  // ── STANDALONE FULL-LENGTH DEDICATED SERVICE PAGE (/services/woocommerce-development, etc.) ──
+  // ── STANDALONE FULL-LENGTH DEDICATED SERVICE PAGE (/services/wordpress-development, etc.) ──
   const processImages = [
     "/assets/beprompter-feed-desktop.webp",
     "/assets/aaroh-home-desktop.webp",
@@ -570,7 +570,7 @@ export function ServiceDetailPage({ slug, onNavigate }: ServiceDetailPageProps) 
 
           <AnimatedContainer
             delay={0.2}
-            className="grid grid-cols-1 divide-x divide-y divide-dashed divide-white/15 border border-dashed border-white/15 sm:grid-cols-2 lg:grid-cols-4"
+            className="grid grid-cols-1 divide-y sm:divide-x divide-dashed divide-white/15 border border-dashed border-white/15 sm:grid-cols-2 lg:grid-cols-4"
           >
             {INDUSTRIES.map((industry) => (
               <FeatureCard key={industry.title} feature={industry} />

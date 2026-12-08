@@ -67,10 +67,10 @@ export function AgencyPartnersPage({ onNavigate }: { onNavigate: (p: string) => 
   return (
     <div className="min-h-screen bg-white text-neutral-900">
       {/* Hero */}
-      <section className="pt-24 pb-14 border-b border-neutral-100">
-        <div className="max-w-7xl mx-auto px-6 py-16 lg:py-24">
+      <section className="pt-20 sm:pt-24 pb-10 sm:pb-14 border-b border-neutral-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16 lg:py-24">
           <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
-            <h1 className="text-neutral-900 leading-[0.92] mb-6 font-black" style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "clamp(3rem, 7vw, 5.5rem)" }}>
+            <h1 className="text-neutral-900 leading-[0.94] mb-6 font-black" style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "clamp(2.35rem, 8vw, 5.5rem)" }}>
               BECOME AN<br /><span style={{ color: "#0284c7" }}>AGENCY PARTNER</span>
             </h1>
             <p className="text-neutral-600 text-lg leading-relaxed max-w-2xl mb-10" style={{ fontFamily: "'Inter', sans-serif" }}>

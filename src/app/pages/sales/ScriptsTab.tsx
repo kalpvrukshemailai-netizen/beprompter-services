@@ -160,12 +160,12 @@ export function ScriptsTab() {
   };
 
   return (
-    <div className="animate-in fade-in duration-500 h-[calc(100vh-120px)] flex flex-col">
-      <div className="flex items-center justify-between mb-8">
-        <h1 className="text-3xl font-light tracking-tight text-white" style={{ fontFamily: "'Inter', sans-serif" }}>
+    <div className="animate-in fade-in duration-500 lg:h-[calc(100vh-120px)] flex flex-col">
+      <div className="flex flex-wrap items-center justify-between gap-4 mb-6 sm:mb-8">
+        <h1 className="text-2xl sm:text-3xl font-light tracking-tight text-white" style={{ fontFamily: "'Inter', sans-serif" }}>
           The right words. At the right moment.
         </h1>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
             <input 
               type="file" 
               accept=".json,.txt" 
@@ -191,8 +191,8 @@ export function ScriptsTab() {
         </div>
       </div>
 
-      <div className="flex-1 grid grid-cols-4 gap-6 min-h-0 pb-8">
-        <div className="col-span-1 border border-white/10 rounded-lg bg-white/[0.02] flex flex-col overflow-hidden">
+      <div className="flex-1 grid grid-cols-1 lg:grid-cols-4 gap-6 min-h-0 pb-8">
+        <div className="col-span-1 border border-white/10 rounded-lg bg-white/[0.02] flex flex-col overflow-hidden max-h-72 lg:max-h-none">
           <div className="p-4 border-b border-white/10">
               <h3 className="text-sm font-medium text-white/80">Your library</h3>
           </div>
@@ -209,7 +209,7 @@ export function ScriptsTab() {
           </div>
         </div>
         
-        <div className="col-span-2 border border-white/10 rounded-lg bg-white/[0.02] flex flex-col overflow-hidden relative">
+        <div className="lg:col-span-2 border border-white/10 rounded-lg bg-white/[0.02] flex flex-col overflow-hidden relative">
           {activeScript ? (
             isEditing ? (
               // Edit Mode

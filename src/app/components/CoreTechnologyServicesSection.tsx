@@ -31,12 +31,12 @@ const SERVICE_COLUMNS: ServiceColumn[] = [
     id: "web-development",
     index: "01",
     title: "Web Development",
-    categoryTag: "WOOCOMMERCE & SHOPIFY",
-    description: "High-converting e-commerce stores and custom web platforms built on WooCommerce and Shopify for fast load times and sales.",
+    categoryTag: "WORDPRESS & SHOPIFY",
+    description: "High-converting e-commerce stores and custom web platforms built on WordPress and Shopify for fast load times and sales.",
     icon: Globe,
-    slaMetric: "WooCommerce & Shopify Native",
+    slaMetric: "WordPress & Shopify Native",
     items: [
-      { label: "WooCommerce Development", targetPage: "services/woocommerce-development", description: "Custom WordPress & WooCommerce stores, plugins, and checkout flows." },
+      { label: "WordPress Development", targetPage: "services/wordpress-development", description: "Custom WordPress websites, themes, plugins, and speed engineering." },
       { label: "Shopify Development", targetPage: "services/shopify-development", description: "Custom Shopify themes, Liquid storefronts, and app integrations." },
       { label: "Custom Web Platforms", targetPage: "services/custom-web-platforms", description: "Responsive landing pages and high-speed modern web experiences." },
       { label: "Store Speed & Checkout CRO", targetPage: "services/store-speed-cro", description: "Core Web Vitals tuning and conversion-focused storefront UX." },
@@ -82,7 +82,7 @@ const SERVICE_COLUMNS: ServiceColumn[] = [
     slaMetric: "Technical & On-Page SEO",
     items: [
       { label: "SEO Optimization", targetPage: "services/seo-optimization", description: "Full-site keyword strategy, search intent mapping, and ranking growth." },
-      { label: "Shopify & WooCommerce SEO", targetPage: "services/shopify-woocommerce-seo", description: "Product schema, collection architecture, and e-commerce SEO." },
+      { label: "Shopify & WordPress SEO", targetPage: "services/shopify-wordpress-seo", description: "Product schema, collection architecture, and organic search SEO." },
       { label: "Technical SEO Audits", targetPage: "services/technical-seo-audits", description: "Crawl health, Core Web Vitals, sitemaps, and structured data." },
       { label: "On-Page & Content SEO", targetPage: "services/on-page-content-seo", description: "Search-optimized copy, internal linking, and authority building." },
     ]
@@ -122,7 +122,7 @@ export function CoreTechnologyServicesSection({ onNavigate }: { onNavigate: (pag
             </h2>
 
             <p className="text-neutral-600 text-sm sm:text-base leading-relaxed font-sans max-w-2xl mx-auto font-normal">
-              From WooCommerce and Shopify storefronts to Flutter and React Native mobile apps, Meta ad marketing, AI video generation, and SEO optimization — built to grow your business.
+              From WordPress and Shopify storefronts to Flutter and React Native mobile apps, Meta ad marketing, AI video generation, and SEO optimization — built to grow your business.
             </p>
           </motion.div>
         </div>

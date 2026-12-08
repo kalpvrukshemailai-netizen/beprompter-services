@@ -1250,7 +1250,7 @@ const TomorrowLetter = () => {
       aria-label={LETTER.eyebrow}
       className='ea-pad'
       initial={{ clipPath: 'inset(0% 0% 0% 100%)' }}
-      animate={started ? { clipPath: 'inset(-10% -10% 0% -10%)' } : undefined}
+      animate={started ? { clipPath: 'inset(-10% -10% -10% -10%)' } : undefined}
       transition={reveal(reduceMotion, MOTION.delays.pad, 1.15)}
     >
       {/* Screen readers get the letter once, as text, instead of every typed character */}
@@ -2201,7 +2201,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
  * the introduction, the writing pad, the book and the social links follow it
  */
 .ea-stage {
-  padding-block: 12px 40px;
+  padding-block: 8px 28px;
 }
 
 .ea-canvas {
@@ -2213,7 +2213,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
     'pad'
     'book'
     'socials';
-  row-gap: 40px;
+  row-gap: 24px;
 }
 
 .ea-figure {
@@ -2307,6 +2307,8 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 
 .ea-intro {
   grid-area: intro;
+  position: relative;
+  z-index: 2;
 }
 
 .ea-intro-roles {
@@ -2332,13 +2334,15 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 }
 
 .ea-intro-description {
-  max-width: 260px;
-  font-size: 15px;
+  max-width: 100%;
+  font-size: 14.5px;
   line-height: 1.55;
 }
 
 .ea-book {
   grid-area: book;
+  position: relative;
+  z-index: 2;
 }
 
 .ea-book-frame {
@@ -2355,10 +2359,55 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 
 .ea-socials {
   grid-area: socials;
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 639px) {
+  .ea-pad-inner {
+    min-height: 240px;
+  }
+
+  .ea-letter-sheet {
+    padding: 18px 16px 14px;
+    transform: none !important;
+  }
+
+  .ea-letter-greeting {
+    margin-top: 12px;
+    font-size: 14px;
+  }
+
+  .ea-letter-field {
+    min-height: 64px;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .ea-letter-stamp {
+    top: 12px;
+    right: 12px;
+    width: 56px;
+    height: 56px;
+    font-size: 8px;
+  }
+
+  .ea-book-label {
+    font-size: 13.5px;
+  }
+
+  .ea-book-topics {
+    font-size: 11px;
+  }
+
+  .ea-socials {
+    display: none;
+  }
 }
 
 @media (min-width: 640px) {
   .ea-canvas {
+    row-gap: 36px;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-areas:
       'figure figure'
@@ -2380,6 +2429,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 .ea-pad {
   grid-area: pad;
   position: relative;
+  z-index: 2;
 }
 
 .ea-pad-inner {
@@ -3012,9 +3062,20 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 .ea-liquid-aura {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 0;
   overflow: visible;
   pointer-events: none;
+}
+
+@media (max-width: 1023px), (max-aspect-ratio: 5/4) {
+  .ea-liquid-aura {
+    display: none;
+  }
+
+  .ea-centered-portrait .ea-figure::after {
+    width: 78cqw;
+    height: 52cqw;
+  }
 }
 
 .ea-liquid-blob {

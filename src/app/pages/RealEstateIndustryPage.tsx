@@ -80,11 +80,11 @@ export function RealEstateIndustryPage({ onNavigate }: { onNavigate: (p: string)
       <GlobalBuildingBg />
       
       {/* ── HERO SECTION ── */}
-      <section ref={heroRef} className="relative min-h-[90vh] flex flex-col justify-center border-b border-neutral-100 pt-32 pb-16">
-        <div className="relative z-10 max-w-7xl mx-auto px-6 w-full flex flex-col lg:flex-row items-center gap-12 lg:gap-20 pb-16">
+      <section ref={heroRef} className="relative min-h-[90vh] flex flex-col justify-center border-b border-neutral-100 pt-24 sm:pt-32 pb-12 sm:pb-16">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full flex flex-col lg:flex-row items-center gap-10 lg:gap-20 pb-8 sm:pb-16">
           <div className="lg:w-1/2">
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-              <h1 className="font-heading leading-[0.92] uppercase select-none text-neutral-900 mb-6 font-black" style={{ fontSize: "clamp(3.5rem, 7vw, 6rem)" }}>
+              <h1 className="font-heading leading-[0.94] uppercase select-none text-neutral-900 mb-6 font-black" style={{ fontSize: "clamp(2.25rem, 8.5vw, 6rem)" }}>
                 <SplitText text="TURN PROPERTY" /><br />
                 <SplitText text="ENQUIRIES INTO" /><br />
                 <SplitText text="SITE VISITS." />
@@ -173,11 +173,11 @@ export function RealEstateIndustryPage({ onNavigate }: { onNavigate: (p: string)
       {/* =========================================================
           SECTION 2: THE PROBLEM
           ========================================================= */}
-      <section className="py-24 lg:py-32 bg-[#fafafa] relative overflow-hidden border-b border-neutral-200">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
+      <section className="py-16 sm:py-24 lg:py-32 bg-[#fafafa] relative overflow-hidden border-b border-neutral-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <AnimReveal>
-              <h2 className="text-neutral-900 leading-[0.92] mb-6 font-heading font-black" style={{ fontSize: "clamp(3rem, 5vw, 4.5rem)" }}>
+              <h2 className="text-neutral-900 leading-[0.94] mb-6 font-heading font-black" style={{ fontSize: "clamp(2rem, 7vw, 4.5rem)" }}>
                 YOUR NEXT LEAD IS<br />ALREADY WAITING.
               </h2>
               <div className="flex flex-col gap-4 mb-10 border-l-2 border-neutral-300 pl-6">
@@ -194,7 +194,7 @@ export function RealEstateIndustryPage({ onNavigate }: { onNavigate: (p: string)
                   </div>
                 ))}
               </div>
-              <h3 className="text-neutral-900 leading-[0.92] mb-4 font-heading font-black" style={{ fontSize: "clamp(2rem, 3vw, 2.5rem)" }}>
+              <h3 className="text-neutral-900 leading-[0.94] mb-4 font-heading font-black" style={{ fontSize: "clamp(1.5rem, 5vw, 2.5rem)" }}>
                 WE AUTOMATE THE GAP.
               </h3>
               <p className="text-neutral-600 text-base max-w-md leading-relaxed font-sans">
@@ -220,10 +220,10 @@ export function RealEstateIndustryPage({ onNavigate }: { onNavigate: (p: string)
       {/* =========================================================
           SECTION 3: FLAGSHIP PRODUCT (THE REAL ESTATE AI LEAD SYSTEM)
           ========================================================= */}
-      <section id="real-estate-ai-system" className="py-28 lg:py-36 bg-white relative border-b border-neutral-200">
-        <div className="max-w-7xl mx-auto px-6 w-full text-center mb-20">
+      <section id="real-estate-ai-system" className="py-16 sm:py-28 lg:py-36 bg-white relative border-b border-neutral-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 w-full text-center mb-12 sm:mb-20">
           <AnimReveal>
-            <h2 className="text-neutral-900 leading-[0.92] mb-4 font-heading font-black" style={{ fontSize: "clamp(3.5rem, 6vw, 5rem)" }}>
+            <h2 className="text-neutral-900 leading-[0.94] mb-4 font-heading font-black" style={{ fontSize: "clamp(2.15rem, 8vw, 5rem)" }}>
               THE REAL ESTATE<br />AI LEAD SYSTEM
             </h2>
             <p className="text-neutral-500 text-sm font-mono font-bold tracking-[0.25em] uppercase">
@@ -329,10 +329,10 @@ export function RealEstateIndustryPage({ onNavigate }: { onNavigate: (p: string)
       {/* =========================================================
           SECTION 5: HOW WE WORK
           ========================================================= */}
-      <section id="how-it-works" className="py-24 lg:py-32 bg-white border-b border-neutral-200">
-        <div className="max-w-7xl mx-auto px-6 w-full">
-          <AnimReveal className="mb-16">
-            <h2 className="text-neutral-900 leading-[0.92] mb-4 font-heading font-black" style={{ fontSize: "clamp(3rem, 5vw, 4.5rem)" }}>
+      <section id="how-it-works" className="py-16 sm:py-24 lg:py-32 bg-white border-b border-neutral-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 w-full">
+          <AnimReveal className="mb-12 sm:mb-16">
+            <h2 className="text-neutral-900 leading-[0.94] mb-4 font-heading font-black" style={{ fontSize: "clamp(2rem, 7vw, 4.5rem)" }}>
               FROM PROBLEM TO DEPLOYMENT.
             </h2>
             <p className="text-neutral-500 text-sm font-mono font-bold tracking-[0.25em] uppercase">
@@ -367,23 +367,23 @@ export function RealEstateIndustryPage({ onNavigate }: { onNavigate: (p: string)
       {/* =========================================================
           SECTION 6: WHO WE SERVE & CTA
           ========================================================= */}
-      <section className="py-28 lg:py-36 bg-neutral-50 relative overflow-hidden">
-        <div className="max-w-4xl mx-auto px-6 text-center relative z-10">
+      <section className="py-16 sm:py-28 lg:py-36 bg-neutral-50 relative overflow-hidden">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center relative z-10">
           <AnimReveal>
-            <h2 className="text-neutral-900 font-heading font-black leading-[0.92] mb-6" style={{ fontSize: "clamp(3rem, 6vw, 5.5rem)" }}>
+            <h2 className="text-neutral-900 font-heading font-black leading-[0.94] mb-6" style={{ fontSize: "clamp(2rem, 7.5vw, 5.5rem)" }}>
               HOW MANY LEADS ARE YOU LOSING TO MANUAL FOLLOW-UP?
             </h2>
-            <h3 className="text-neutral-600 font-heading font-black leading-[0.92] mb-8 uppercase tracking-widest" style={{ fontSize: "clamp(1.5rem, 3vw, 2.5rem)" }}>
+            <h3 className="text-neutral-600 font-heading font-black leading-[0.96] mb-8 uppercase tracking-widest" style={{ fontSize: "clamp(1.25rem, 4vw, 2.5rem)" }}>
               SHOW US YOUR SALES WORKFLOW.
             </h3>
-            <p className="text-neutral-600 text-lg leading-relaxed mb-12 max-w-2xl mx-auto font-sans">
+            <p className="text-neutral-600 text-base sm:text-lg leading-relaxed mb-10 sm:mb-12 max-w-2xl mx-auto font-sans">
               Let's identify where your current lead workflow can be automated. Tell us how you currently handle property enquiries, and we'll identify where AI and automation could improve your workflow.
             </p>
             
             <div className="flex justify-center">
                <MagneticButton
                  onClick={() => onNavigate("contact")}
-                 className="inline-flex items-center gap-3 bg-neutral-900 text-white text-sm font-heading font-black tracking-widest uppercase px-12 py-5 rounded-sm shadow-sm hover:bg-black transition-colors"
+                 className="inline-flex items-center gap-3 bg-neutral-900 text-white text-xs sm:text-sm font-heading font-black tracking-widest uppercase px-6 sm:px-12 py-4 sm:py-5 rounded-sm shadow-sm hover:bg-black transition-colors"
                >
                  GET A FREE AI WORKFLOW AUDIT <ArrowUpRight size={16} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                </MagneticButton>

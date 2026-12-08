@@ -189,13 +189,14 @@ export function CardDeal({
       const gap = phone ? 14 : Math.min(22, Math.max(12, W * 0.014));
       const availW = Math.min(W * 0.9, 1100);
       const availH = H * (1 - headroom - footroom);
+      const cardAspect = phone ? Math.max(aspect, 0.86) : aspect;
       const w = phone
         ? Math.min(availW, 520)
         : Math.min(
             (availW - gap * (cols - 1)) / cols,
-            (availH - gap * (rows - 1)) / rows / aspect,
+            (availH - gap * (rows - 1)) / rows / cardAspect,
           );
-      size = { w, h: w * aspect };
+      size = { w, h: w * cardAspect };
       const totalW = cols * w + (cols - 1) * gap;
       const totalH = rows * size.h + (rows - 1) * gap;
       overflow = Math.max(0, totalH - availH);

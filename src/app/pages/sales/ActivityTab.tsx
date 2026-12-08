@@ -9,14 +9,14 @@ export function ActivityTab({ leads, onLeadClick, onAddOpportunity }: { leads: a
   
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-light tracking-tight text-white mb-2" style={{ fontFamily: "'Inter', sans-serif" }}>
+          <h1 className="text-2xl sm:text-3xl font-light tracking-tight text-white mb-2" style={{ fontFamily: "'Inter', sans-serif" }}>
             Make every conversation count.
           </h1>
           <p className="text-xs text-white/50">Your calls, commitments and follow-ups, organized into a focused day of selling.</p>
         </div>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
             <button className="flex items-center gap-2 px-3 py-1.5 text-xs font-medium bg-transparent border border-white/20 text-white rounded hover:bg-white/5 transition-colors">
               <Clock size={14} /> Log activity
             </button>
@@ -27,7 +27,7 @@ export function ActivityTab({ leads, onLeadClick, onAddOpportunity }: { leads: a
       </div>
 
       {/* 4 Top Cards */}
-      <div className="grid grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="p-5 border border-white/10 rounded-lg bg-white/[0.02]">
           <p className="text-[10px] text-white/50 mb-2 uppercase tracking-widest font-medium">Calls to make today</p>
           <div className="flex items-baseline justify-between">
@@ -59,8 +59,8 @@ export function ActivityTab({ leads, onLeadClick, onAddOpportunity }: { leads: a
       </div>
 
       {/* Tabs */}
-      <div className="flex justify-between items-center border-b border-white/10 pb-4">
-        <div className="flex gap-6 text-xs font-medium">
+      <div className="flex flex-wrap justify-between items-center gap-3 border-b border-white/10 pb-4">
+        <div className="flex gap-4 sm:gap-6 text-xs font-medium overflow-x-auto max-w-full">
             <span className="text-white border-b-2 border-white pb-4 -mb-[17px]">Today ({todaysAgenda.length})</span>
             <span className="text-white/50 hover:text-white cursor-pointer pb-4 -mb-[17px]">Overdue ({overdueFollowUps.length})</span>
             <span className="text-white/50 hover:text-white cursor-pointer pb-4 -mb-[17px]">Upcoming ({followUps.length - overdueFollowUps.length - todaysAgenda.length})</span>
@@ -73,8 +73,8 @@ export function ActivityTab({ leads, onLeadClick, onAddOpportunity }: { leads: a
       </div>
 
       {/* Lists */}
-      <div className="grid grid-cols-3 gap-6">
-        <div className="col-span-2 space-y-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-2 space-y-6">
           <div className="border border-white/10 rounded-lg bg-white/[0.02] overflow-hidden">
             <div className="bg-[#f87171]/10 px-5 py-3 border-b border-[#f87171]/20 flex justify-between items-center">
               <h3 className="text-sm font-medium text-[#f87171]">Resolve overdue follow-ups</h3>

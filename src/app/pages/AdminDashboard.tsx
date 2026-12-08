@@ -3,7 +3,7 @@ import {
   Shield, LogOut, ChevronDown, LayoutDashboard, Users,
   Building2, Briefcase, Mail, Database, Eye,
   Activity, CreditCard, ShieldAlert, Settings,
-  Search, Bell
+  Search, Bell, Menu, X
 } from "lucide-react";
 import { supabase, Profile, UserRole, deduplicateProfiles, resolveUserRole, isAdminEmail } from "@/lib/supabase";
 import { INITIAL_OPERATIONAL_LEADS } from "@/lib/operationalLeads";
@@ -26,6 +26,7 @@ type AdminTab = "overview" | "users" | "workspaces" | "projects" | "leads" | "cr
 
 export function AdminDashboard({ onNavigate }: { onNavigate: (p: string) => void }) {
   const [activeTab, setActiveTab] = useState<AdminTab>("overview");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   
   // Data states
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -736,7 +737,10 @@ export function AdminDashboard({ onNavigate }: { onNavigate: (p: string) => void
     const active = activeTab === tab;
     return (
       <button 
-        onClick={() => handleTabChange(tab)}
+        onClick={() => {
+          handleTabChange(tab);
+          setMobileMenuOpen(false);
+        }}
         className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-md text-xs transition-colors font-medium ${active ? 'bg-white/10 text-white' : 'text-white/50 hover:bg-white/5 hover:text-white/90'}`}
       >
         <Icon size={14} />
@@ -746,9 +750,9 @@ export function AdminDashboard({ onNavigate }: { onNavigate: (p: string) => void
   };
 
   return (
-    <div className="flex h-screen bg-[#0A0A0A] overflow-hidden text-white">
+    <div className="flex flex-col lg:flex-row h-screen bg-[#0A0A0A] overflow-hidden text-white">
       {/* Sidebar */}
-      <div className="w-64 shrink-0 border-r border-white/5 flex flex-col bg-[#0A0A0A] relative z-20">
+      <div className={`${mobileMenuOpen ? "flex fixed inset-y-0 left-0 z-50 w-64 shadow-2xl" : "hidden"} lg:static lg:flex w-64 shrink-0 border-r border-white/5 flex-col bg-[#0A0A0A] z-20`}>
         <div className="p-6 border-b border-white/5">
           <div className="flex items-center gap-2 mb-6 cursor-pointer" onClick={() => onNavigate("home")}>
             <div className="font-black text-xl tracking-tighter text-white">BE</div>
@@ -817,9 +821,17 @@ export function AdminDashboard({ onNavigate }: { onNavigate: (p: string) => void
       </div>
 
       {/* Main Content Area */}
-      <div className="flex-1 flex flex-col min-w-0 bg-[#0A0A0A] relative z-10">
-        <header className="h-16 border-b border-white/5 flex items-center justify-between px-6 bg-[#0A0A0A]/80 backdrop-blur-md sticky top-0 z-30">
+      <div className="flex-1 flex flex-col min-w-0 h-full overflow-y-auto bg-[#0A0A0A] relative z-10">
+        <header className="h-16 border-b border-white/5 flex items-center justify-between px-4 sm:px-6 bg-[#0A0A0A]/80 backdrop-blur-md sticky top-0 z-30">
           <div className="flex items-center gap-2 text-xs">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              className="lg:hidden p-1.5 mr-1 rounded border border-white/10 bg-white/5 text-white"
+              aria-label="Toggle admin sidebar"
+            >
+              {mobileMenuOpen ? <X size={14} /> : <Menu size={14} />}
+            </button>
             <span className="text-white/40">Platform admin</span>
             <span className="text-white/40">/</span>
             <span className="text-white font-medium capitalize">{activeTab.replace('-', ' ')}</span>

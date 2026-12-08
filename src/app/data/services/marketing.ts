@@ -53,7 +53,7 @@ export const MARKETING_CATEGORY: ServiceCategory = {
         { stat: "Full", label: "Funnel Coverage" }
       ],
       whoIsThisFor: [
-        "D2C Shopify & WooCommerce brands scaling daily ad spend profitably.",
+        "D2C Shopify & WordPress brands scaling daily ad spend profitably.",
         "Service businesses, clinics, and real estate teams needing consistent qualified WhatsApp & form leads.",
         "Founders tired of agencies running generic static banners with zero creative testing."
       ],
@@ -297,7 +297,7 @@ export const MARKETING_CATEGORY: ServiceCategory = {
         { stat: "GA4", label: "Enhanced Conversions" }
       ],
       whoIsThisFor: [
-        "Shopify & WooCommerce stores scaling Google Shopping and Performance Max.",
+        "Shopify & WordPress brands scaling Google Shopping and Performance Max.",
         "Service companies wanting phone calls and quote requests from high-intent local/national searches."
       ],
       deliverables: [
@@ -455,7 +455,7 @@ export const MARKETING_CATEGORY: ServiceCategory = {
         { stat: "100%", label: "Server-Side CAPI" }
       ],
       whoIsThisFor: [
-        "Shopify, WooCommerce, and custom sites seeing mismatched sales between Ads Manager and backend.",
+        "Shopify, WordPress, and custom sites seeing mismatched sales between Ads Manager and backend.",
         "Advertisers with low Event Match Quality scores hurting Meta's optimization."
       ],
       deliverables: [

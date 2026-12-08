@@ -381,11 +381,11 @@ export function Nav({ currentPage, onNavigate, user, userRole, navTint }: NavPro
   };
 
   /* ── Arc geometry for mobile ── */
-  const cx = vp.w + 30;
+  const cx = vp.w + 26;
   const cy = vp.h * 0.42;
-  const radius = Math.min(vp.w * 0.68, 280);
-  const START_ANGLE = 130;
-  const END_ANGLE = 228;
+  const radius = Math.min(vp.w * 0.60, vp.h * 0.34, 270);
+  const START_ANGLE = 132;
+  const END_ANGLE = 226;
 
   const renderCount = Math.min(VISIBLE, Math.max(1, total));
   const arcPositions = Array.from({ length: renderCount }, (_, i) => {
@@ -457,7 +457,7 @@ export function Nav({ currentPage, onNavigate, user, userRole, navTint }: NavPro
           boxShadow: isDarkNav ? "none" : "0 1px 3px 0 rgba(0, 0, 0, 0.05)"
         }}
       >
-        <div className="max-w-7xl mx-auto px-6 flex items-center justify-between h-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
           {/* Logo */}
           <button onClick={() => go("home")} className="flex items-center gap-3 shrink-0 hover:opacity-80 transition-opacity cursor-pointer">
             <img src={beLogo} alt="BePrompter" className="h-8 w-8 object-cover rounded-md" />
@@ -695,13 +695,13 @@ export function Nav({ currentPage, onNavigate, user, userRole, navTint }: NavPro
             </AnimatePresence>
 
             {/* CTAs */}
-            <div className="absolute flex flex-col items-center gap-3" style={{ bottom: 48, left: "50%", transform: "translateX(-50%)" }}>
-              <motion.button onClick={() => go("lets-talk")}
-                className="bg-white text-black text-xs font-black tracking-widest uppercase px-7 py-3"
+            <div className="absolute flex flex-col items-center gap-3" style={{ bottom: 44, left: "50%", transform: "translateX(-50%)" }}>
+              <motion.button onClick={() => go("contact")}
+                className="bg-white text-black text-xs font-black tracking-widest uppercase px-7 py-3 rounded-full"
                 style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
                 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                 transition={{ delay: 0.55 }}
-                whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>{"Let's Talk"}</motion.button>
+                whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>Contact Us</motion.button>
               <motion.button onClick={() => {
                 if (user) {
                   const role = resolveUserRole(user.email, userRole, user.user_metadata?.role);

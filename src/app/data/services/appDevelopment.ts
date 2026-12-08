@@ -142,7 +142,7 @@ export const APP_DEVELOPMENT_CATEGORY: ServiceCategory = {
       heroBullets: [
         "TypeScript + Expo New Architecture sharing business logic with React web",
         "Instant Over-The-Air (OTA) updates for bugfixes without store wait times",
-        "Native Apple Pay, Google Pay, UPI & Shopify/WooCommerce store sync"
+        "Native Apple Pay, Google Pay, UPI & Shopify/WordPress sync"
       ],
       metrics: [
         { stat: "OTA", label: "Instant JS Updates" },
@@ -152,7 +152,7 @@ export const APP_DEVELOPMENT_CATEGORY: ServiceCategory = {
       ],
       whoIsThisFor: [
         "SaaS and web platforms with existing React teams expanding to mobile apps.",
-        "E-commerce brands launching native shopping apps tied to Shopify or WooCommerce.",
+        "E-commerce & content brands launching native apps tied to Shopify or WordPress.",
         "Startups wanting rapid iteration with Over-The-Air (OTA) bugfix deployments."
       ],
       deliverables: [
@@ -390,7 +390,7 @@ export const APP_DEVELOPMENT_CATEGORY: ServiceCategory = {
       ],
       whoIsThisFor: [
         "Mobile apps needing real-time order tracking, chat, or booking availability.",
-        "Store apps connecting directly to Shopify, WooCommerce, or custom databases."
+        "Store apps connecting directly to Shopify, WordPress, or custom databases."
       ],
       deliverables: [
         {

@@ -29,14 +29,14 @@ export function PipelineTab({ leads, onLeadClick, onAddOpportunity, onUpdateStat
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500 h-full flex flex-col">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-light tracking-tight text-white mb-2" style={{ fontFamily: "'Inter', sans-serif" }}>
+          <h1 className="text-2xl sm:text-3xl font-light tracking-tight text-white mb-2" style={{ fontFamily: "'Inter', sans-serif" }}>
             Move the right deals forward.
           </h1>
           <p className="text-xs text-white/50">{activeLeads.length} open opportunities. One shared view of value, momentum and the next best action.</p>
         </div>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
             <button className="flex items-center gap-2 px-3 py-1.5 text-xs font-medium bg-transparent border border-white/20 text-white rounded hover:bg-white/5 transition-colors">
               <Download size={14} /> Export pipeline
             </button>
@@ -47,7 +47,7 @@ export function PipelineTab({ leads, onLeadClick, onAddOpportunity, onUpdateStat
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="p-4 border-r border-white/10">
           <p className="text-[10px] text-white/50 uppercase tracking-widest mb-1">Open pipeline</p>
           <p className="text-2xl font-semibold text-white">₹{(totalPipeline/100000).toFixed(1)}L</p>
@@ -71,8 +71,8 @@ export function PipelineTab({ leads, onLeadClick, onAddOpportunity, onUpdateStat
       </div>
 
       {/* Filters */}
-      <div className="flex items-center justify-between border-b border-white/10 pb-4">
-          <div className="flex gap-6 text-xs font-medium">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+          <div className="flex gap-4 sm:gap-6 text-xs font-medium overflow-x-auto max-w-full">
               <span className="text-white border-b-2 border-white pb-4 -mb-[17px]">Smart view</span>
               <span className="text-white/50 hover:text-white cursor-pointer pb-4 -mb-[17px]">List view</span>
               <span className="text-white/50 hover:text-white cursor-pointer pb-4 -mb-[17px]">Converted ({leads.filter(l => l.status === "Converted").length})</span>

@@ -48,7 +48,7 @@ export function OverviewTab({ leads, globalLeads, onLeadClick }: { leads: any[],
       </div>
 
       {/* Top Stats */}
-      <div className="grid grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Card 1 */}
         <div className="p-5 border border-white/10 rounded-lg bg-white/[0.02]">
           <p className="text-xs text-white/50 mb-2 font-medium" style={{ fontFamily: "'Inter', sans-serif" }}>Revenue closed</p>
@@ -85,9 +85,9 @@ export function OverviewTab({ leads, globalLeads, onLeadClick }: { leads: any[],
         </div>
       </div>
 
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         {/* Revenue Line Chart */}
-        <div className="col-span-2 p-5 border border-white/10 rounded-lg bg-white/[0.02]">
+        <div className="lg:col-span-2 p-5 border border-white/10 rounded-lg bg-white/[0.02]">
           <div className="flex justify-between items-center mb-6">
             <h3 className="text-sm font-medium text-white/80">Pipeline growth (Last 6 Days)</h3>
             <p className="text-xs text-white/40">Values in Lakhs (₹)</p>
@@ -116,7 +116,7 @@ export function OverviewTab({ leads, globalLeads, onLeadClick }: { leads: any[],
       </div>
       
       {/* Bottom row */}
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="p-5 border border-white/10 rounded-lg bg-white/[0.02]">
           <h3 className="text-sm font-medium text-white/80 mb-4 flex justify-between">
             Your next moves

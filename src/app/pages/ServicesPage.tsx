@@ -250,8 +250,8 @@ export function ServicesPage({
       </div>
 
       {/* ── 3. BOTTOM DISCOVERY CTA ── */}
-      <section className="bg-black text-white py-24 border-t border-white/10 relative overflow-hidden">
-        <div className="max-w-4xl mx-auto px-6 text-center relative z-10">
+      <section className="bg-black text-white py-16 sm:py-24 border-t border-white/10 relative overflow-hidden">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center relative z-10">
           <h2
             className="text-white font-black uppercase tracking-tight leading-[0.98] mb-5"
             style={{
@@ -262,7 +262,7 @@ export function ServicesPage({
             Ready to Launch &amp; Scale With BePrompter?
           </h2>
           <p className="text-neutral-400 text-base sm:text-lg mb-9 max-w-2xl mx-auto">
-            Book a consultation to scope your WooCommerce/Shopify build,
+            Book a consultation to scope your WordPress/Shopify build,
             Flutter/React Native mobile app, Meta ad &amp; AI video system, or
             SEO roadmap.
           </p>

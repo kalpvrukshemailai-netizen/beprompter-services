@@ -6,11 +6,11 @@ export const WEB_DEVELOPMENT_CATEGORY: ServiceCategory = {
   index: "01",
   title: "Web Development",
   tagline:
-    "High-converting WooCommerce, Shopify, and custom web experiences engineered for speed.",
+    "High-converting WordPress, Shopify, and custom web experiences engineered for speed.",
   summary:
-    "Bespoke storefronts, custom plugins, and conversion-focused architectures built to turn paid and organic traffic into measurable revenue.",
+    "Bespoke websites, custom themes, plugins, and conversion-focused architectures built to turn paid and organic traffic into measurable revenue.",
   overviewBody:
-    "We architect fast, scalable web platforms centered around WooCommerce and Shopify—combining clean design systems, custom checkout workflows, ERP/payment integrations, and sub-2-second performance.",
+    "We architect fast, scalable web platforms centered around WordPress and Shopify—combining clean design systems, custom workflows, ERP/payment integrations, and sub-2-second performance.",
   heroImage:
     "/assets/veer-home-desktop.webp",
   accentGradient: "from-blue-600/35 via-indigo-950/60 to-black/85",
@@ -22,53 +22,53 @@ export const WEB_DEVELOPMENT_CATEGORY: ServiceCategory = {
     { stat: "24/7", label: "Automated Sync" }
   ],
   highlights: [
-    "Custom WooCommerce stores, plugins, subscriptions & checkout flows",
+    "Custom WordPress websites, bespoke themes, plugins & API integrations",
     "High-converting Shopify & Shopify Plus themes in Liquid & Hydrogen",
     "Payment gateway, Shiprocket/Delhivery, GST & CRM integrations",
     "Core Web Vitals tuning and mobile-first storefront UX"
   ],
   services: [
     buildSubService({
-      slug: "woocommerce-development",
+      slug: "wordpress-development",
       categorySlug: "web-development",
-      title: "WooCommerce Development",
-      shortLabel: "WooCommerce Development",
+      title: "WordPress Development",
+      shortLabel: "WordPress Development",
       tagline:
-        "Flexible WordPress e-commerce stores engineered for scale and full ownership.",
-      headline: "Custom WooCommerce Stores Built for Speed & Revenue",
+        "Custom WordPress websites engineered for speed, scalability, and full ownership.",
+      headline: "Custom WordPress Builds Engineered for Speed & Revenue",
       description:
-        "Launch or upgrade a high-converting WooCommerce storefront with custom themes, lightweight plugins, multi-currency checkout, and automated shipping & CRM sync—without bloated templates slowing down your store.",
+        "Launch or upgrade a high-converting WordPress website with custom themes, lightweight plugins, technical SEO structure, and automated CRM sync—without bloated templates slowing down your site.",
       heroImage:
         "/assets/upaway-home-desktop.webp",
       heroBullets: [
-        "Custom lightweight WooCommerce themes with zero heavy page-builder bloat",
-        "One-page checkout, Razorpay/Stripe/UPI & automated courier integrations",
+        "Custom lightweight WordPress themes with zero heavy page-builder bloat",
+        "Custom Gutenberg blocks, Razorpay/Stripe/UPI & automated CRM integrations",
         "Sub-1.5s cached load speed with full source code & database ownership"
       ],
       metrics: [
         { stat: "< 1.5s", label: "Cached Page Load" },
-        { stat: "3.1x", label: "Mobile Checkout Rate" },
+        { stat: "3.1x", label: "Mobile Conversion Rate" },
         { stat: "100%", label: "Full Code Ownership" },
         { stat: "0", label: "Bloated Page Builders" }
       ],
       whoIsThisFor: [
-        "D2C brands wanting complete control over WordPress + WooCommerce without SaaS platform lock-in.",
-        "Stores suffering from slow Elementor/Divi bloat and fragile plugin conflicts.",
-        "B2B wholesalers needing custom tiered pricing, GST invoicing, and bulk order portals.",
-        "Subscription and digital product businesses needing custom WooCommerce workflows."
+        "Businesses wanting complete control over WordPress without heavy template or SaaS lock-in.",
+        "Teams suffering from slow Elementor/Divi bloat and fragile plugin conflicts.",
+        "B2B brands needing custom service portals, gated content, and CRM-connected lead capture.",
+        "High-growth companies needing custom WordPress engineering and editorial workflows."
       ],
       deliverables: [
         {
-          title: "Bespoke Storefront Theme",
-          desc: "Clean, lightweight custom WooCommerce theme built around your brand identity and mobile shopping flow."
+          title: "Bespoke WordPress Theme",
+          desc: "Clean, lightweight custom WordPress theme built around your brand identity and mobile conversion flow."
         },
         {
-          title: "Custom Plugin & Checkout Engineering",
-          desc: "One-page checkout, dynamic upsells, custom shipping rules, and subscription billing without fragile add-ons."
+          title: "Custom Plugin & Block Engineering",
+          desc: "Tailored Gutenberg blocks, custom post types, API bridges, and membership billing without fragile add-ons."
         },
         {
-          title: "Payment & Logistics Integration",
-          desc: "Verified integrations with Razorpay, Stripe, Cashfree, Shiprocket, Delhivery, and automated GST invoicing."
+          title: "Payment & CRM Integration",
+          desc: "Verified integrations with Razorpay, Stripe, Zoho/HubSpot CRM, Shiprocket, and automated GST invoicing."
         },
         {
           title: "Speed & Security Hardening",
@@ -76,11 +76,11 @@ export const WEB_DEVELOPMENT_CATEGORY: ServiceCategory = {
         }
       ],
       caseStudy: {
-        client: "Veda Naturals D2C",
-        tag: "WOOCOMMERCE · CUSTOM CHECKOUT",
-        title: "Migrating From Slow Template Bloat to a 1.3s Custom WooCommerce Flagship",
+        client: "Veda Naturals Digital",
+        tag: "WORDPRESS · CUSTOM THEME",
+        title: "Migrating From Slow Template Bloat to a 1.3s Custom WordPress Flagship",
         summary:
-          "Replaced 38 heavy plugins with a modular custom WooCommerce theme, sticky upsell cart drawer, and automated Shiprocket + WhatsApp order alerts.",
+          "Replaced 38 heavy plugins with a modular custom WordPress theme, high-speed landing pages, and automated WhatsApp + CRM lead alerts.",
         stats: [
           { value: "+184%", label: "Mobile Conversion Lift" },
           { value: "1.3s", label: "Average Page Load" }
@@ -92,18 +92,18 @@ export const WEB_DEVELOPMENT_CATEGORY: ServiceCategory = {
       process: [
         {
           step: "01",
-          title: "Store Audit & Architecture",
-          desc: "Map catalog size, checkout requirements, payment flows, and plugin dependencies."
+          title: "Site Audit & Architecture",
+          desc: "Map content models, lead flows, API requirements, and plugin dependencies."
         },
         {
           step: "02",
           title: "UI/UX & Custom Theme Build",
-          desc: "Design conversion-focused product, cart, and category pages mobile-first."
+          desc: "Design conversion-focused landing, service, and editorial pages mobile-first."
         },
         {
           step: "03",
           title: "Integrations & Testing",
-          desc: "Connect payments, shipping, taxes, and run full staging QA across devices."
+          desc: "Connect payments, CRM forms, analytics, and run full staging QA across devices."
         },
         {
           step: "04",
@@ -112,19 +112,19 @@ export const WEB_DEVELOPMENT_CATEGORY: ServiceCategory = {
         }
       ],
       problems: [
-        "Off-the-shelf WooCommerce themes packed with 40+ heavy plugins causing 5-second load times.",
-        "Checkout crashes during sale spikes or broken mobile cart drawers.",
-        "Manual order copying into spreadsheets, courier dashboards, and accounting tools."
+        "Off-the-shelf WordPress themes packed with 40+ heavy plugins causing 5-second load times.",
+        "Security vulnerabilities during traffic spikes or broken mobile layouts.",
+        "Manual lead copying into spreadsheets, dashboards, and CRM tools."
       ],
       solutions: [
-        "Clean, modular WooCommerce engineering built for sub-1.5s mobile loads.",
-        "Streamlined one-page checkout and sticky cart upsells that raise AOV.",
-        "Automated order, shipping, WhatsApp notification, and CRM pipelines."
+        "Clean, modular WordPress engineering built for sub-1.5s mobile loads.",
+        "Streamlined custom landing blocks and conversion flows that raise lead quality.",
+        "Automated form, payment, WhatsApp notification, and CRM pipelines."
       ],
       techStack: [
-        "WOOCOMMERCE",
         "WORDPRESS",
         "PHP 8",
+        "GUTENBERG",
         "TAILWIND",
         "RAZORPAY / STRIPE",
         "CLOUDFLARE"
@@ -145,7 +145,7 @@ export const WEB_DEVELOPMENT_CATEGORY: ServiceCategory = {
       heroBullets: [
         "Bespoke Shopify OS 2.0 Liquid themes engineered for 95+ mobile Lighthouse",
         "Native slide-cart upsells, volume bundles & COD/UPI checkout flows",
-        "Zero-SEO-loss migrations from WooCommerce, Magento, or custom stacks"
+        "Zero-SEO-loss migrations from WordPress, Magento, or custom stacks"
       ],
       metrics: [
         { stat: "+42%", label: "Average Cart Completion" },
@@ -155,7 +155,7 @@ export const WEB_DEVELOPMENT_CATEGORY: ServiceCategory = {
       ],
       whoIsThisFor: [
         "Fast-growing D2C brands moving off generic Dawn themes into a custom flagship storefront.",
-        "Merchants migrating from WooCommerce, Magento, or Wix to Shopify with zero SEO loss.",
+        "Merchants migrating from WordPress, Magento, or Wix to Shopify with zero SEO loss.",
         "Brands scaling Meta & Google ads that need landing-page-grade product pages.",
         "Retailers wanting custom bundles, subscriptions, and COD/UPI optimization."
       ],
@@ -322,7 +322,7 @@ export const WEB_DEVELOPMENT_CATEGORY: ServiceCategory = {
       headline:
         "Fix Speed Bottlenecks & Double Your Storefront Conversion Rate",
       description:
-        "Before spending another dollar on ads, unlock hidden revenue from the visitors already landing on your Shopify or WooCommerce site through Core Web Vitals optimization and checkout CRO.",
+        "Before spending another dollar on ads, unlock hidden revenue from the visitors already landing on your Shopify or WordPress site through Core Web Vitals optimization and checkout CRO.",
       heroImage:
         "/assets/beprompter-studio-desktop.webp",
       metrics: [
@@ -333,7 +333,7 @@ export const WEB_DEVELOPMENT_CATEGORY: ServiceCategory = {
       ],
       whoIsThisFor: [
         "Stores getting paid clicks from Meta/Google ads but struggling with sub-1.5% conversion.",
-        "Shopify & WooCommerce sites failing Google Core Web Vitals on mobile.",
+        "Shopify & WordPress sites failing Google Core Web Vitals on mobile.",
         "Brands seeing heavy cart-to-checkout abandonment."
       ],
       deliverables: [
@@ -388,7 +388,7 @@ export const WEB_DEVELOPMENT_CATEGORY: ServiceCategory = {
         "LIGHTHOUSE",
         "CORE WEB VITALS",
         "SHOPIFY LIQUID",
-        "WOOCOMMERCE",
+        "WORDPRESS",
         "GA4",
         "CLARITY"
       ]
@@ -483,7 +483,7 @@ export const WEB_DEVELOPMENT_CATEGORY: ServiceCategory = {
         "Connect your storefront to payments, shipping, inventory ERPs, and CRMs cleanly.",
       headline: "Seamless Storefront, Payment, Inventory & CRM Synchronization",
       description:
-        "Eliminate manual CSV exports and order mistakes. We build reliable two-way bridges between your WooCommerce or Shopify store and your payment gateways, logistics partners, accounting tools, and WhatsApp/CRM workflows.",
+        "Eliminate manual CSV exports and order mistakes. We build reliable two-way bridges between your WordPress or Shopify site and your payment gateways, logistics partners, accounting tools, and WhatsApp/CRM workflows.",
       heroImage:
         "/assets/hsk-home-desktop.webp",
       metrics: [

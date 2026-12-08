@@ -105,7 +105,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   bookingUrl,
   bookingLabel = "Book 30-min Strategy Call",
   socialLinks = DEFAULT_SOCIAL_LINKS,
-  backgroundImageSrc = "/assets/beprompter-studio-desktop.webp",
+  backgroundImageSrc = "/images/contact-bg.avif",
   projectTypeOptions = DEFAULT_PROJECT_TYPES,
   showNav = false,
   loading = false,
@@ -157,7 +157,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   };
 
   return (
-    <section className="relative min-h-[calc(100dvh-20px)] w-full overflow-hidden bg-[#070B16] pt-24 sm:pt-28 pb-16 sm:pb-20">
+    <section className="relative min-h-[calc(100dvh-20px)] w-full overflow-hidden bg-[#070B16] pt-20 sm:pt-28 pb-12 sm:pb-20">
       {/* Background Image, Gradient Scrim & Subtle Floating Bubbles */}
       <div
         className="absolute inset-0 bg-cover bg-center transition-all duration-500 ease-in-out"
@@ -165,7 +165,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
       >
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-br from-[#040a26]/92 via-[#070B16]/85 to-[#0B5CFF]/35"
+          className="absolute inset-0 bg-gradient-to-br from-[#040a26]/78 via-[#070B16]/68 to-[#0B5CFF]/28"
         />
 
         <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -190,7 +190,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
       </div>
 
       {/* Main Content Container */}
-      <div className="relative z-10 max-w-7xl mx-auto px-6 flex flex-col justify-between gap-10">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 flex flex-col justify-between gap-8 sm:gap-10">
         {showNav && (
           <nav className="w-full flex items-center justify-between p-4 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl text-white">
             <span className="font-bold text-lg tracking-tight">BePrompter</span>
@@ -218,7 +218,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
               </div>
 
               <h1
-                className="text-4xl sm:text-5xl lg:text-[3.6rem] leading-[1.01] tracking-tight text-white font-normal"
+                className="text-3xl sm:text-5xl lg:text-[3.6rem] leading-[1.04] sm:leading-[1.01] tracking-tight text-white font-normal"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 {title}

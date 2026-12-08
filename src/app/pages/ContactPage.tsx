@@ -87,6 +87,7 @@ export function ContactPage() {
         hoursLabel="Mon–Fri, 9am–6pm IST"
         bookingUrl="https://cal.id/kalpvruksh-ai"
         bookingLabel="Schedule 30-min Strategy Call"
+        backgroundImageSrc="/images/contact-bg.avif"
         projectTypeOptions={SERVICES_LIST}
         loading={loading}
         sent={sent}

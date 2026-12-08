@@ -331,7 +331,7 @@ export function InnovationPortfolioSection({ onNavigate }: { onNavigate: (page: 
       style={{ fontFamily: "'Inter', sans-serif" }}
     >
       {/* Top Section Heading (scrolls naturally into view before pinning the interactive deck) */}
-      <div className="pt-20 sm:pt-24 pb-4 px-6 max-w-7xl mx-auto text-center relative z-10">
+      <div className="pt-14 sm:pt-24 pb-3 sm:pb-4 px-4 sm:px-6 max-w-7xl mx-auto text-center relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -355,19 +355,19 @@ export function InnovationPortfolioSection({ onNavigate }: { onNavigate: (page: 
         tabIndex={0}
         className="relative outline-none"
         style={{
-          height: `calc(100vh - 64px + ${(total - 1) * 52}vh)`
+          height: `calc(100svh - 64px + ${(total - 1) * 44}svh)`
         }}
       >
         {/* Sticky Stage below 64px global navbar */}
-        <div className="sticky top-[64px] min-h-[calc(100vh-64px)] w-full overflow-x-clip flex flex-col justify-center py-6 sm:py-8">
-          <div className="max-w-7xl mx-auto w-full px-6 relative z-10 flex flex-col items-center">
+        <div className="sticky top-[64px] min-h-[calc(100svh-64px)] w-full overflow-x-clip flex flex-col justify-center py-4 sm:py-8">
+          <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 relative z-10 flex flex-col items-center">
 
             {/* Tab Strip with Navigation Arrows (Generously spaced above Avi's hair) */}
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="flex items-center justify-center gap-2 sm:gap-3 mb-6 shrink-0 max-w-full"
+              className="flex items-center justify-center gap-2 sm:gap-3 mb-4 sm:mb-6 shrink-0 max-w-full"
             >
               {/* Left Arrow Button */}
               <button
@@ -418,14 +418,14 @@ export function InnovationPortfolioSection({ onNavigate }: { onNavigate: (page: 
 
             {/* Scroll-Synchronized Continuous Fanned Arc Carousel + Peeking Avi with generous clear headroom */}
             <div className="relative w-full flex items-center justify-center">
-              <div className="relative w-full max-w-[460px] mx-auto pt-[168px] sm:pt-[186px]">
-                <div className="relative w-full h-[500px] sm:h-[540px]">
+              <div className="relative w-full max-w-[460px] mx-auto pt-[112px] sm:pt-[186px]">
+                <div className="relative w-full h-[400px] sm:h-[540px]">
                   {/* Stationary Peeking Avi centered above the active card slot */}
                   <Mascot
                     variant="avi-peeking"
                     glow="blue"
                     delay={0.15}
-                    className="absolute bottom-[calc(100%-26px)] sm:bottom-[calc(100%-28px)] left-1/2 -translate-x-1/2 w-[215px] sm:w-[245px] z-40 pointer-events-none"
+                    className="absolute bottom-[calc(100%-20px)] sm:bottom-[calc(100%-28px)] left-1/2 -translate-x-1/2 w-[155px] sm:w-[245px] z-40 pointer-events-none"
                     imgClassName="w-full h-auto"
                   />
 
@@ -448,7 +448,7 @@ export function InnovationPortfolioSection({ onNavigate }: { onNavigate: (page: 
             </div>
 
             {/* Bottom Controls / CTA Bar */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-8 shrink-0">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 pt-5 sm:pt-8 shrink-0">
               <button
                 onClick={() => {
                   onNavigate("portfolio");
@@ -588,8 +588,8 @@ function FannedCardContent({
 }) {
   return (
     <div
-      className={`rounded-[32px] p-6 sm:p-8 flex flex-col justify-between overflow-hidden relative shadow-2xl border border-black/10 transition-shadow duration-300 ${
-        isCenter ? "h-[500px] sm:h-[540px]" : "h-[465px] sm:h-[500px]"
+      className={`rounded-2xl sm:rounded-[32px] p-4 sm:p-8 flex flex-col justify-between overflow-hidden relative shadow-2xl border border-black/10 transition-shadow duration-300 ${
+        isCenter ? "h-[400px] sm:h-[540px]" : "h-[376px] sm:h-[500px]"
       }`}
       style={{
         background: project.bgColor,
@@ -597,7 +597,7 @@ function FannedCardContent({
       }}
     >
       {/* Top Header: Logo Badge + Client Name + Unobstructed View Case Study CTA */}
-      <div className="relative z-10 mb-5 flex items-center justify-between gap-2">
+      <div className="relative z-10 mb-3 sm:mb-5 flex items-center justify-between gap-2">
         <div className="flex items-center gap-3 min-w-0">
           <div
             className="px-3 py-1 rounded-xl flex items-center justify-center font-bold text-xs shadow-xs shrink-0"

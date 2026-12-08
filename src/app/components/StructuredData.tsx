@@ -29,7 +29,7 @@ const organizationSchema = {
   },
   description:
     "BePrompter is an AI-first engineering company that builds WhatsApp Automation Bots, CRM Workflows, AI Smart Landing Pages, and Internal Knowledge Systems for real estate and business growth.",
-  foundingDate: "2024",
+  foundingDate: "2025",
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "customer support",

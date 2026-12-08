@@ -8,9 +8,9 @@ export const SEO_SERVICES_CATEGORY: ServiceCategory = {
   tagline:
     "Technical, on-page, and e-commerce SEO built for compounding organic traffic.",
   summary:
-    "Rank your Shopify, WooCommerce, and service websites higher on Google with clean technical foundations, high-intent keyword pages, and rich schema.",
+    "Rank your Shopify, WordPress, and service websites higher on Google with clean technical foundations, high-intent keyword pages, and rich schema.",
   overviewBody:
-    "Paid ads stop the second you pause spend. Our SEO Services turn Google Search into a compounding asset—combining technical crawl fixes, Shopify & WooCommerce SEO, on-page content optimization, and local authority.",
+    "Paid ads stop the second you pause spend. Our SEO Services turn Google Search into a compounding asset—combining technical crawl fixes, Shopify & WordPress SEO, on-page content optimization, and local authority.",
   heroImage:
     "/assets/hsk-matrix-desktop.webp",
   accentGradient: "from-emerald-600/30 via-slate-950/65 to-black/85",
@@ -23,7 +23,7 @@ export const SEO_SERVICES_CATEGORY: ServiceCategory = {
   ],
   highlights: [
     "Full-site SEO optimization targeting commercial & buyer-intent keywords",
-    "Specialized Shopify & WooCommerce product/collection SEO architecture",
+    "Specialized Shopify & WordPress product/collection SEO architecture",
     "Technical SEO audits: Core Web Vitals, canonicals, sitemaps & indexing",
     "Rich JSON-LD Schema markup & Local Google Business Profile growth"
   ],
@@ -114,15 +114,15 @@ export const SEO_SERVICES_CATEGORY: ServiceCategory = {
       ]
     }),
     buildSubService({
-      slug: "shopify-woocommerce-seo",
+      slug: "shopify-wordpress-seo",
       categorySlug: "seo-services",
-      title: "Shopify & WooCommerce SEO",
-      shortLabel: "Shopify & WooCommerce SEO",
+      title: "Shopify & WordPress SEO",
+      shortLabel: "Shopify & WordPress SEO",
       tagline:
-        "Rank your product and collection pages for high-intent shopping searches.",
-      headline: "E-Commerce SEO Tailored for Shopify & WooCommerce Stores",
+        "Rank your product, service, and collection pages for high-intent searches.",
+      headline: "Search SEO Tailored for Shopify & WordPress Websites",
       description:
-        "E-commerce sites face unique SEO traps like duplicate collection URLs, thin product descriptions, and missing Product schema. We structure your Shopify or WooCommerce catalog so buyers find your products organically.",
+        "Content and e-commerce sites face unique SEO traps like duplicate collection/archive URLs, thin descriptions, and missing Schema markup. We structure your Shopify or WordPress site so buyers find you organically.",
       heroImage:
         "/assets/advait-treatments-desktop.webp",
       metrics: [
@@ -132,8 +132,8 @@ export const SEO_SERVICES_CATEGORY: ServiceCategory = {
         { stat: "Higher", label: "Organic AOV" }
       ],
       whoIsThisFor: [
-        "Shopify & WooCommerce merchants losing shopping searches to marketplaces and competitors.",
-        "Stores with hundreds of SKUs needing scalable SEO templates and structured data."
+        "Shopify & WordPress businesses losing high-intent searches to marketplaces and competitors.",
+        "Sites with hundreds of pages or SKUs needing scalable SEO templates and structured data."
       ],
       deliverables: [
         {
@@ -146,7 +146,7 @@ export const SEO_SERVICES_CATEGORY: ServiceCategory = {
         },
         {
           title: "Duplicate URL & Facet Cleanup",
-          desc: "Fix Shopify `/collections/.../products/...` canonicals and WooCommerce filter index bloat."
+          desc: "Fix Shopify `/collections/.../products/...` canonicals and WordPress tag/archive index bloat."
         },
         {
           title: "PDP Copy & Image Alt Templates",
@@ -167,7 +167,7 @@ export const SEO_SERVICES_CATEGORY: ServiceCategory = {
         {
           step: "03",
           title: "Template & Schema Updates",
-          desc: "Upgrade Liquid/Woo templates globally."
+          desc: "Upgrade Liquid/WordPress templates globally."
         },
         {
           step: "04",
@@ -185,7 +185,7 @@ export const SEO_SERVICES_CATEGORY: ServiceCategory = {
       ],
       techStack: [
         "SHOPIFY SEO",
-        "WOOCOMMERCE SEO",
+        "WORDPRESS SEO",
         "PRODUCT SCHEMA",
         "MERCHANT CENTER",
         "CANONICALS"
