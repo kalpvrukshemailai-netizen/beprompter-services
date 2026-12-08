@@ -77,17 +77,6 @@ const PRESENTATIONS: Record<string, React.ComponentType<any>> = {
   social: SocialMediaPresentation
 };
 
-const CARD_PREFIX: Record<string, string> = {
-  "veer-elegance": "veer",
-  kvatam: "kvatam",
-  "up-away": "upaway",
-  "hsk-builders": "hsk",
-  aaroh: "aaroh",
-  "advait-clinic": "advait",
-  "beprompter-ai": "beprompter",
-  "social-media-management": "social"
-};
-
 const PORTFOLIO_LIST = projects as PortfolioProjectRecord[];
 const TOTAL_COUNT = String(PORTFOLIO_LIST.length).padStart(2, "0");
 
@@ -177,13 +166,6 @@ function Progress({ current }: { current: number }) {
   );
 }
 
-const PORTFOLIO_FILTERS = [
-  { id: "all", label: "All Work" },
-  { id: "commerce", label: "Commerce & Retail" },
-  { id: "spaces", label: "Real Estate & Hardware" },
-  { id: "growth", label: "AI & Social Growth" }
-] as const;
-
 const HELIX_PROJECTS: HelixProject[] = [
   { src: "/assets/veer-home-desktop.webp", title: "Client 01", slug: "veer-elegance" },
   { src: "/assets/kvatam-home-desktop.webp", title: "Client 02", slug: "kvatam" },
@@ -198,234 +180,6 @@ const HELIX_PROJECTS: HelixProject[] = [
   { src: "/assets/aaroh-product-desktop.webp", title: "Studio", slug: "aaroh" },
   { src: "/assets/beprompter-studio-desktop.webp", title: "Archive", slug: "beprompter-ai" }
 ];
-
-function matchesFilter(slug: string, filterId: string) {
-  if (filterId === "all") return true;
-  if (filterId === "commerce")
-    return slug === "veer-elegance" || slug === "kvatam" || slug === "up-away";
-  if (filterId === "spaces")
-    return slug === "hsk-builders" || slug === "aaroh" || slug === "advait-clinic";
-  if (filterId === "growth")
-    return slug === "beprompter-ai" || slug === "social-media-management";
-  return true;
-}
-
-function IndexView({ onOpen }: { onOpen: (slug: string) => void }) {
-  const [activeFilter, setActiveFilter] = useState<string>("all");
-
-  const filteredProjects = useMemo(
-    () => PORTFOLIO_LIST.filter((p) => matchesFilter(p.slug, activeFilter)),
-    [activeFilter]
-  );
-
-  return (
-    <div className="index-view relative overflow-hidden">
-      {/* Subtle Ambient Floating Glow */}
-      <motion.div
-        aria-hidden
-        animate={{
-          scale: [1, 1.08, 1],
-          opacity: [0.35, 0.55, 0.35]
-        }}
-        transition={{ repeat: Infinity, duration: 9, ease: "easeInOut" }}
-        className="pointer-events-none absolute -top-24 right-[8%] w-[420px] h-[420px] rounded-full blur-3xl"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(180,138,86,0.22), rgba(113,60,27,0.06) 65%, transparent)"
-        }}
-      />
-
-      <section className="index-intro" style={{ paddingTop: "36px" }}>
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          className="eyebrow"
-        >
-          <span className="eyebrow-dot" /> BEPROMPTER · SELECTED WORK ({TOTAL_COUNT})
-        </motion.div>
-
-        <h1>
-          <span className="block overflow-hidden">
-            <motion.span
-              className="block"
-              initial={{ y: "105%", opacity: 0 }}
-              animate={{ y: "0%", opacity: 1 }}
-              transition={{ duration: 0.72, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            >
-              Work that
-            </motion.span>
-          </span>
-          <span className="block overflow-hidden">
-            <motion.span
-              className="block"
-              initial={{ y: "105%", opacity: 0 }}
-              animate={{ y: "0%", opacity: 1 }}
-              transition={{ duration: 0.78, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <em>moves ideas forward.</em>
-            </motion.span>
-          </span>
-        </h1>
-
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, delay: 0.34, ease: [0.16, 1, 0.3, 1] }}
-          className="intro-bottom"
-        >
-          <p>
-            A considered selection of digital experiences, platforms and ideas
-            brought to life.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-2">
-            {PORTFOLIO_FILTERS.map((f) => {
-              const selected = activeFilter === f.id;
-              return (
-                <button
-                  key={f.id}
-                  type="button"
-                  onClick={() => setActiveFilter(f.id)}
-                  className="relative px-3.5 py-1.5 rounded-full text-[11px] font-semibold tracking-wide transition-colors cursor-pointer"
-                  style={{
-                    color: selected ? "#fbf5ef" : "#74645a",
-                    border: "1px solid rgba(69, 45, 32, 0.16)"
-                  }}
-                >
-                  {selected && (
-                    <motion.span
-                      layoutId="portfolioFilterPill"
-                      className="absolute inset-0 rounded-full -z-10"
-                      style={{ background: "#211a16" }}
-                      transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                    />
-                  )}
-                  <span className="relative z-10">{f.label}</span>
-                </button>
-              );
-            })}
-            <motion.span
-              animate={{ y: [0, 4, 0] }}
-              transition={{ repeat: Infinity, duration: 2.2, ease: "easeInOut" }}
-              className="hidden sm:inline-block ml-3"
-            >
-              SCROLL TO EXPLORE ↓
-            </motion.span>
-          </div>
-        </motion.div>
-      </section>
-
-      <motion.section layout className="project-index-grid">
-        <AnimatePresence mode="popLayout">
-          {filteredProjects.map((project, idx) => {
-            const prefix = CARD_PREFIX[project.slug];
-            const isPriority = idx < 2;
-            const staggerDelay = (idx % 2) * 0.12;
-
-            if (prefix) {
-              const cardModifier = `${prefix}-index-card`;
-              const exploreModifier = `${prefix}-card-explore`;
-              return (
-                <motion.a
-                  key={project.slug}
-                  layout
-                  href={`/portfolio/${project.slug}`}
-                  className={`project-index-card featured ${cardModifier}`}
-                  initial={{ opacity: 0, y: 36, scale: 0.98 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{
-                    duration: 0.65,
-                    delay: staggerDelay,
-                    ease: [0.16, 1, 0.3, 1]
-                  }}
-                  whileHover={{ y: -6 }}
-                  onClick={(event) => {
-                    if (
-                      !event.metaKey &&
-                      !event.ctrlKey &&
-                      !event.shiftKey &&
-                      !event.altKey
-                    ) {
-                      event.preventDefault();
-                      onOpen(project.slug);
-                    }
-                  }}
-                >
-                  <div className="card-visual">
-                    <ProjectArtwork
-                      project={project}
-                      compact
-                      priority={isPriority}
-                    />
-                    <span className="card-arrow">↗</span>
-                  </div>
-                  <div className="card-meta">
-                    <span>
-                      {project.number} / {TOTAL_COUNT}
-                    </span>
-                    <span>{project.eyebrow}</span>
-                  </div>
-                  <div className="card-title-row">
-                    <h2>{project.name}</h2>
-                    <span className={`card-open ${exploreModifier}`}>
-                      EXPLORE <i>↗</i>
-                    </span>
-                  </div>
-                </motion.a>
-              );
-            }
-            return (
-              <motion.button
-                type="button"
-                key={project.slug}
-                layout
-                className={`project-index-card ${project.ready ? "featured" : ""}`}
-                initial={{ opacity: 0, y: 36, scale: 0.98 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{
-                  duration: 0.65,
-                  delay: staggerDelay,
-                  ease: [0.16, 1, 0.3, 1]
-                }}
-                whileHover={{ y: -6 }}
-                onClick={() => onOpen(project.slug)}
-              >
-                <div className="card-visual">
-                  <ProjectArtwork
-                    project={project}
-                    compact
-                    priority={isPriority}
-                  />
-                  <span className="card-arrow">↗</span>
-                </div>
-                <div className="card-meta">
-                  <span>
-                    {project.number} / {TOTAL_COUNT}
-                  </span>
-                  <span>{project.eyebrow}</span>
-                </div>
-                <div className="card-title-row">
-                  <h2>{project.name}</h2>
-                  <span className="card-open">EXPLORE ↗</span>
-                </div>
-              </motion.button>
-            );
-          })}
-        </AnimatePresence>
-      </motion.section>
-      <div className="index-footer">
-        <span>BEPROMPTER®</span>
-        <span>TECHNOLOGY. CREATIVITY. BUILT FOR BUSINESS.</span>
-        <span>END OF INDEX — {TOTAL_COUNT} PROJECTS</span>
-      </div>
-    </div>
-  );
-}
 
 function ProjectView({
   project,
@@ -683,8 +437,14 @@ export function PortfolioPage({
   }, [activeProject, currentIndex, isLightboxOpen, navigateProject]);
 
   return (
-    <div className="bp-portfolio-root">
-      <div className={`app-shell ${transition ? "is-transitioning" : ""}`}>
+    <div
+      className="bp-portfolio-root"
+      style={!activeProject ? { background: "#f2140c" } : undefined}
+    >
+      <div
+        className={`app-shell ${transition ? "is-transitioning" : ""}`}
+        style={!activeProject ? { background: "#f2140c" } : undefined}
+      >
         {activeProject && (
           <ProjectContextBar
             active={activeProject}
@@ -720,8 +480,8 @@ export function PortfolioPage({
                 height="calc(100svh - 64px)"
                 stickyTop="64px"
                 screens={4}
-                greeting="Selected Work"
-                name="BePrompter"
+                greeting="Work that moves"
+                name="ideas forward."
                 portrait={null}
                 projects={HELIX_PROJECTS}
                 count="( 12 projects )"
@@ -734,7 +494,6 @@ export function PortfolioPage({
                   if (proj.slug) navigateProject(proj.slug);
                 }}
               />
-              <IndexView onOpen={(nextSlug) => navigateProject(nextSlug)} />
             </motion.div>
           )}
         </AnimatePresence>
