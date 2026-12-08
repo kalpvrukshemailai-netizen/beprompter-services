@@ -1729,13 +1729,13 @@ const HeroSection = () => {
 
         <div className='ea-wrap ea-stage'>
           <div className='ea-canvas' style={canvasStyle}>
-            <div aria-hidden className='ea-liquid-aura'>
-              <span className='ea-liquid-blob ea-liquid-blob-1' />
-              <span className='ea-liquid-blob ea-liquid-blob-2' />
-              <span className='ea-liquid-ring' />
-            </div>
-
             <div className='ea-figure'>
+              <div aria-hidden className='ea-liquid-aura'>
+                <span className='ea-liquid-blob ea-liquid-blob-1' />
+                <span className='ea-liquid-blob ea-liquid-blob-2' />
+                <span className='ea-liquid-ring' />
+              </div>
+
               <div className='ea-layer ea-layer-name'>
                 <h1 className='ea-name font-ea-display font-black uppercase'>
                   <span className='sr-only'>{`${NAME.first} ${NAME.last}`}</span>
@@ -2201,7 +2201,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
  * the introduction, the writing pad, the book and the social links follow it
  */
 .ea-stage {
-  padding-block: 8px 28px;
+  padding-block: 6px 24px;
 }
 
 .ea-canvas {
@@ -2213,7 +2213,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
     'pad'
     'book'
     'socials';
-  row-gap: 24px;
+  row-gap: 18px;
 }
 
 .ea-figure {
@@ -2244,6 +2244,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 
 .ea-name {
   position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   line-height: 0.8;
@@ -2314,29 +2315,29 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 .ea-intro-roles {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75em;
-  font-size: 11px;
-  letter-spacing: 0.2em;
-  margin-bottom: 14px;
+  gap: 0.6em;
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  margin-bottom: 10px;
 }
 
 .ea-intro-headline {
-  font-size: 24px;
-  line-height: 1.14;
+  font-size: 22px;
+  line-height: 1.12;
   letter-spacing: -0.01em;
-  margin-bottom: 22px;
+  margin-bottom: 14px;
 }
 
 .ea-intro-rule {
-  width: 52px;
+  width: 48px;
   height: 2px;
-  margin-bottom: 22px;
+  margin-bottom: 14px;
 }
 
 .ea-intro-description {
   max-width: 100%;
-  font-size: 14.5px;
-  line-height: 1.55;
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 .ea-book {
@@ -2365,30 +2366,30 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 
 @media (max-width: 639px) {
   .ea-pad-inner {
-    min-height: 240px;
+    min-height: 205px;
+    padding: 4px 6px 8px;
   }
 
   .ea-letter-sheet {
-    padding: 18px 16px 14px;
-    transform: none !important;
+    padding: 16px 16px 14px;
   }
 
   .ea-letter-greeting {
-    margin-top: 12px;
-    font-size: 14px;
+    margin-top: 10px;
+    font-size: 13.5px;
   }
 
   .ea-letter-field {
-    min-height: 64px;
-    font-size: 14px;
-    line-height: 1.55;
+    min-height: 58px;
+    font-size: 13.5px;
+    line-height: 1.5;
   }
 
   .ea-letter-stamp {
-    top: 12px;
-    right: 12px;
-    width: 56px;
-    height: 56px;
+    top: 10px;
+    right: 10px;
+    width: 54px;
+    height: 54px;
     font-size: 8px;
   }
 
@@ -2407,14 +2408,15 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 
 @media (min-width: 640px) {
   .ea-canvas {
-    row-gap: 36px;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    row-gap: 28px;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     grid-template-areas:
       'figure figure'
       'intro book'
-      'pad pad'
+      'intro pad'
       'socials socials';
-    column-gap: 32px;
+    column-gap: 28px;
+    align-items: start;
   }
 
   .ea-figure::after {
@@ -3056,7 +3058,13 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 }
 
 .ea-hero.ea-no-nav {
-  padding-top: 64px;
+  padding-top: 82px;
+}
+
+@media (min-width: 640px) {
+  .ea-hero.ea-no-nav {
+    padding-top: 90px;
+  }
 }
 
 .ea-liquid-aura {
@@ -3065,17 +3073,6 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   z-index: 0;
   overflow: visible;
   pointer-events: none;
-}
-
-@media (max-width: 1023px), (max-aspect-ratio: 5/4) {
-  .ea-liquid-aura {
-    display: none;
-  }
-
-  .ea-centered-portrait .ea-figure::after {
-    width: 78cqw;
-    height: 52cqw;
-  }
 }
 
 .ea-liquid-blob {
@@ -3164,6 +3161,59 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 
 .ea-centered-portrait .ea-ink-portrait {
   filter: url(#ea-ink-duotone);
+}
+
+@media (max-width: 1023px), (max-aspect-ratio: 5/4) {
+  .ea-centered-portrait .ea-figure {
+    border-bottom: 1px solid rgba(10, 15, 29, 0.08);
+  }
+
+  .ea-centered-portrait .ea-name-first {
+    font-size: 23.2cqw;
+  }
+
+  .ea-centered-portrait .ea-name-last {
+    font-size: 16.8cqw;
+  }
+
+  .ea-centered-portrait .ea-portrait {
+    top: 5cqw;
+    height: calc(100% - 5cqw);
+  }
+
+  .ea-centered-portrait .ea-figure::after {
+    width: 100%;
+    height: 44cqw;
+    margin: 2cqw 0 0;
+    border: none;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .ea-liquid-blob {
+    top: 54%;
+  }
+
+  .ea-liquid-blob-1 {
+    width: 66cqw;
+    height: 66cqw;
+  }
+
+  .ea-liquid-blob-2 {
+    width: 54cqw;
+    height: 54cqw;
+  }
+
+  .ea-liquid-ring {
+    top: 56%;
+    width: 58cqw;
+    height: 58cqw;
+  }
+
+  .ea-intro-cta {
+    margin-top: 14px;
+  }
 }
 
 @media (min-width: 1024px) and (min-aspect-ratio: 5/4) {

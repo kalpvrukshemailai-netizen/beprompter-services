@@ -106,7 +106,7 @@ export function CoreTechnologyServicesSection({ onNavigate }: { onNavigate: (pag
       <div className="max-w-[1440px] mx-auto px-6 relative z-10">
 
         {/* Section Header: Pure High-End Agency Typography */}
-        <div className="text-center max-w-3xl mx-auto mb-16 lg:mb-20">
+        <div className="text-center max-w-3xl mx-auto mb-20">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -144,20 +144,28 @@ export function CoreTechnologyServicesSection({ onNavigate }: { onNavigate: (pag
               const isHovered = hoveredCard === col.id;
 
               return (
-                <motion.div
-                  key={col.id}
-                  onMouseEnter={() => setHoveredCard(col.id)}
-                  onMouseLeave={() => setHoveredCard(null)}
-                  initial={{ opacity: 0, y: 45, scale: 0.97 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{
-                    duration: 0.75,
-                    delay: idx * 0.18,
-                    ease: [0.16, 1, 0.3, 1]
-                  }}
-                  whileHover={{ y: -6 }}
-                  className={`group relative rounded-2xl bg-white border transition-colors duration-200 flex flex-col justify-between overflow-hidden ${isHovered
+                <div key={col.id} className="relative flex flex-col">
+                  {idx === 0 && (
+                    <Mascot
+                      variant="avi-peeking"
+                      glow="light"
+                      delay={0.12}
+                      className="lg:hidden absolute bottom-full right-9 sm:right-11 translate-y-[9px] w-[86px] sm:w-[98px] z-20"
+                    />
+                  )}
+                  <motion.div
+                    onMouseEnter={() => setHoveredCard(col.id)}
+                    onMouseLeave={() => setHoveredCard(null)}
+                    initial={{ opacity: 0, y: 45, scale: 0.97 }}
+                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{
+                      duration: 0.75,
+                      delay: idx * 0.18,
+                      ease: [0.16, 1, 0.3, 1]
+                    }}
+                    whileHover={{ y: -6 }}
+                    className={`group relative flex-1 rounded-2xl bg-white border transition-colors duration-200 flex flex-col justify-between overflow-hidden ${isHovered
                     ? "border-neutral-950 shadow-md"
                     : "border-neutral-200 shadow-xs"
                     }`}
@@ -262,7 +270,8 @@ export function CoreTechnologyServicesSection({ onNavigate }: { onNavigate: (pag
                       <ArrowUpRight size={14} className="group-hover/btn:scale-110 transition-transform duration-150" />
                     </button>
                   </div>
-                </motion.div>
+                  </motion.div>
+                </div>
               );
             })}
           </div>
